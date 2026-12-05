@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1829">
+<title>Darsh Patel — Portfolio Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#091422;--panel:#101f32;--panel2:#172b42;--line:#29435d;--text:#edf5fc;--muted:#9fb2c7;--cyan:#8bd7f4;--teal:#5ac9bd;--gold:#e7c88c;--danger:#ffb6bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% -5%,#1a3b57 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#153044 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.65 Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(16px,4vw,54px);background:#0a1728ed;border-bottom:1px solid #9dc5df24;backdrop-filter:blur(16px)}
+.brand{font:700 19px Space Grotesk,sans-serif;letter-spacing:-.7px;white-space:nowrap}.brand b{color:var(--cyan)}.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+main{max-width:1320px;margin:auto;padding:34px 20px 70px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:23px}.eyebrow{font:500 10px DM Mono,monospace;letter-spacing:.16em;color:var(--cyan)}h1,h2,h3{font-family:Space Grotesk,sans-serif;letter-spacing:-.04em}h1{font-size:clamp(32px,4vw,48px);line-height:1.08;margin:8px 0}h2{font-size:22px;margin:0 0 7px}h3{font-size:16px;margin:0}p{color:var(--muted);margin:5px 0}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #3c6a60;background:#102b29;color:#a4e5d2;padding:7px 11px;border-radius:99px;font-size:11px;white-space:nowrap}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:17px;align-items:start}.side,.panel{background:linear-gradient(155deg,#14263b,#0e1c2e);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 55px #020b1666}.side{padding:10px;position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto}.tab{display:flex;width:100%;align-items:center;gap:10px;border:0;background:transparent;color:#a9bbce;padding:11px 12px;text-align:left;border-radius:9px;font:600 12px Inter;cursor:pointer;transition:.2s}.tab .num{font:500 10px DM Mono,monospace;color:#7895ad}.tab.active,.tab:hover{background:#83d3f41b;color:#f2f8fd}.tab.active{box-shadow:inset 2px 0 var(--cyan)}.panel{padding:clamp(18px,3vw,30px);min-width:0}.section-panel{display:none}.section-panel.active{display:block;animation:rise .3s ease both}
+.panel-head{display:flex;align-items:start;justify-content:space-between;gap:14px;margin-bottom:22px}.panel-head p{font-size:12px;max-width:650px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}.field.full{grid-column:1/-1}label{font-size:10px;font-weight:700;color:#c6d6e5;letter-spacing:.08em}input,textarea,select{width:100%;background:#091727;border:1px solid #2a435e;border-radius:9px;padding:11px 12px;color:var(--text);font:13px/1.6 Inter;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #83d3f41b}textarea{min-height:95px;resize:vertical}small,.hint{color:#89a1b8;font-size:11px}
+button,.button{border:1px solid #365570;background:#182f48;color:var(--text);padding:9px 13px;border-radius:9px;font:600 11px Inter;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .2s,border-color .2s,background .2s}button:hover,.button:hover{border-color:var(--cyan);transform:translateY(-1px)}button.primary,.button.primary{background:var(--cyan);border-color:var(--cyan);color:#071726}.danger{border-color:#75424d;color:var(--danger);background:#3a202b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.status-line{margin-top:12px;color:#93aabe;font-size:11px}
+.note{border-left:3px solid var(--cyan);padding:11px 14px;background:#83d3f40c;color:#b8cadb;border-radius:0 9px 9px 0;font-size:12px;margin:14px 0}
+.item-list{display:grid;gap:10px}.item-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;background:#0a192a;border:1px solid #29415a;border-radius:11px}.item-row-main{min-width:0}.item-row strong{display:block;font-size:13px;overflow-wrap:anywhere}.item-row small{display:block;margin-top:3px;overflow-wrap:anywhere}.item-actions{display:flex;gap:6px;flex-shrink:0}.empty{padding:24px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+.editor{margin-top:18px;padding:18px;border:1px solid #34536f;background:#0b1a2b;border-radius:13px}.editor[hidden]{display:none}.editor h3{margin-bottom:15px}.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.upload{border:1px dashed #52718d;border-radius:12px;padding:18px;background:#0b1a2b}.upload input{background:transparent;border:0;padding:8px 0}
+.footer-note{margin-top:28px;text-align:center;color:#7890a8;font-size:10px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none;display:flex;overflow:auto;gap:4px}.tab{white-space:nowrap;width:auto;flex-shrink:0}.tab .num{display:none}}
+@media(max-width:620px){header{align-items:flex-start;flex-direction:column}.head-actions{width:100%}.head-actions button,.head-actions a{flex:1}.intro{display:block}.intro .status{margin-top:12px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{display:block}.item-row{align-items:flex-start;flex-direction:column}.item-actions{width:100%}.item-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">DARSH <b>/</b> PORTFOLIO STUDIO</div>
+  <div class="head-actions">
+    <a class="button" href="../index.html" target="_blank" rel="noopener">Preview website ↗</a>
+    <button id="importBtn">Import JSON</button>
+    <button class="primary" id="exportBtn">Export backup ↓</button>
+    <input id="fileInput" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div><div class="eyebrow">EMBEDDED SYSTEMS · IoT · ELECTRONICS</div><h1>Portfolio control room.</h1><p>Manage every public section from one place. Save updates directly to the website data file.</p></div>
+    <span class="status" id="saveStatus">Connecting to local server</span>
+  </div>
+  <div class="layout">
+    <aside class="side" aria-label="Portfolio sections">
+      <button class="tab active" data-tab="profile"><span class="num">01</span> Profile</button>
+      <button class="tab" data-tab="about"><span class="num">02</span> About</button>
+      <button class="tab" data-tab="skills"><span class="num">03</span> Skills</button>
+      <button class="tab" data-tab="projects"><span class="num">04</span> Projects</button>
+      <button class="tab" data-tab="experience"><span class="num">05</span> Experience</button>
+      <button class="tab" data-tab="education"><span class="num">06</span> Education</button>
+      <button class="tab" data-tab="contact"><span class="num">07</span> Contact & CV</button>
+      <button class="tab" data-tab="links"><span class="num">08</span> Links & Channels</button>
+      <button class="tab" data-tab="quotes"><span class="num">09</span> Engineering Quotes</button>
+      <button class="tab" data-tab="backup"><span class="num">10</span> Backup & Publish</button>
+    </aside>
+    <div class="panel">
+      <section class="section-panel active" id="panel-profile">
+        <div class="panel-head"><div><h2>Profile & hero</h2><p>Controls the hero title, introduction, location and personal links shown across the site.</p></div></div>
+        <div class="grid">
+          <div class="field"><label>FULL NAME</label><input id="name"></div>
+          <div class="field"><label>PROFESSIONAL TITLE</label><input id="role"></div>
+          <div class="field"><label>LOCATION</label><input id="location"></div>
+          <div class="field full"><label>HERO INTRODUCTION</label><textarea id="description"></textarea></div>
+        </div>
+        <div class="actions"><button class="primary" id="saveProfile">Save profile</button></div>
+      </section>
+      <section class="section-panel" id="panel-about">
+        <div class="panel-head"><div><h2>About section</h2><p>Edit the headline, story and quick facts shown in the About section.</p></div></div>
+        <div class="field"><label>ABOUT HEADLINE</label><input id="headline"></div>
+        <div class="field"><label>LEAD STATEMENT</label><textarea id="lead"></textarea></div>
+        <div class="field"><label>ABOUT DESCRIPTION</label><textarea id="aboutDescription" rows="5"></textarea></div>
+        <div class="split"><h3>About quick facts</h3><button id="addFact">＋ Add fact</button></div>
+        <div class="item-list" id="factsList"></div>
+        <div class="editor" id="factEditor" hidden><h3 id="factEditorTitle">Edit fact</h3><div class="grid"><div class="field"><label>VALUE</label><input id="factValue"></div><div class="field"><label>LABEL</label><input id="factLabel"></div></div><div class="actions"><button class="primary" id="saveFact">Save fact</button><button id="cancelFact">Cancel</button></div></div>
+        <div class="actions"><button class="primary" id="saveAbout">Save About section</button></div>
+      </section>
+      <section class="section-panel" id="panel-skills">
+        <div class="panel-head"><div><h2>Technical skills</h2><p>Create skill groups such as Embedded C, Microcontrollers, Protocols, IoT, Electronics and Development Tools. Separate skills with commas or new lines.</p></div><button class="primary" id="addSkill">＋ Add group</button></div>
+        <div class="grid"><div class="field"><label>SECTION HEADING</label><input id="skillsHeading"></div><div class="field"><label>SECTION INTRO</label><textarea id="skillsIntro"></textarea></div></div><div class="actions"><button class="primary" id="saveSkillsCopy">Save section text</button></div><div class="item-list" id="skillsList"></div>
+        <div class="editor" id="skillEditor" hidden><h3 id="skillEditorTitle">Add skill group</h3><div class="field"><label>GROUP TITLE</label><input id="skillTitle"></div><div class="field"><label>SKILLS (COMMA OR NEW LINE SEPARATED)</label><textarea id="skillItems"></textarea></div><div class="actions"><button class="primary" id="saveSkill">Save group</button><button id="cancelSkill">Cancel</button></div></div>
+      </section>
+      <section class="section-panel" id="panel-projects">
+        <div class="panel-head"><div><h2>Projects</h2><p>Add, edit, reorder and remove projects. They appear in the public Projects section.</p></div><button class="primary" id="addProject">＋ Add project</button></div>
+        <div class="grid"><div class="field"><label>SECTION HEADING</label><input id="projectsHeading"></div><div class="field"><label>SECTION INTRO</label><textarea id="projectsIntro"></textarea></div></div><div class="actions"><button class="primary" id="saveProjectsCopy">Save section text</button></div><div class="item-list" id="projectList"></div>
+        <div class="editor" id="projectEditor" hidden><h3 id="projectEditorTitle">Add project</h3><div class="grid">
+          <div class="field"><label>PROJECT TITLE</label><input id="pTitle"></div>
+          <div class="field"><label>CATEGORY</label><select id="pCategory"><option value="embedded">Embedded Systems</option><option value="iot">IoT</option><option value="electronics">Electronics</option><option value="c">C / Systems</option></select></div>
+          <div class="field full"><label>DESCRIPTION</label><textarea id="pDescription"></textarea></div>
+          <div class="field"><label>TECHNOLOGIES</label><input id="pTech" placeholder="Embedded C · SPI · UART"></div>
+          <div class="field"><label>GITHUB / PROJECT URL</label><input id="pUrl" type="url"></div>
+        </div><div class="actions"><button class="primary" id="saveProject">Save project</button><button id="cancelProject">Cancel</button></div></div>
+      </section>
+      <section class="section-panel" id="panel-experience">
+        <div class="panel-head"><div><h2>Experience & training</h2><p>Manage employment, internships, technical training and family-business experience displayed in the timeline.</p></div><button class="primary" id="addExperience">＋ Add experience</button></div>
+        <div class="grid"><div class="field"><label>SECTION HEADING</label><input id="experienceHeading"></div><div class="field"><label>SECTION INTRO</label><textarea id="experienceIntro"></textarea></div></div><div class="actions"><button class="primary" id="saveExperienceCopy">Save section text</button></div><div class="item-list" id="experienceList"></div>
+        <div class="editor" id="experienceEditor" hidden><h3 id="experienceEditorTitle">Add experience</h3><div class="grid">
+          <div class="field"><label>PERIOD</label><input id="ePeriod"></div><div class="field"><label>ROLE / PROGRAM</label><input id="eRole"></div>
+          <div class="field full"><label>ORGANIZATION / LOCATION</label><input id="eOrg"></div>
+          <div class="field full"><label>DESCRIPTION</label><textarea id="eDescription" rows="4"></textarea></div>
+          <div class="field full"><label>ADDITIONAL NOTE (OPTIONAL)</label><textarea id="eNote"></textarea></div>
+        </div><div class="actions"><button class="primary" id="saveExperience">Save experience</button><button id="cancelExperience">Cancel</button></div></div>
+      </section>
+      <section class="section-panel" id="panel-education">
+        <div class="panel-head"><div><h2>Education</h2><p>Manage qualifications and institutions. Keep dates and grades accurate.</p></div><button class="primary" id="addEducation">＋ Add education</button></div>
+        <div class="grid"><div class="field"><label>SECTION HEADING</label><input id="educationHeading"></div><div class="field"><label>SECTION INTRO</label><textarea id="educationIntro"></textarea></div></div><div class="actions"><button class="primary" id="saveEducationCopy">Save section text</button></div><div class="item-list" id="educationList"></div>
+        <div class="editor" id="educationEditor" hidden><h3 id="educationEditorTitle">Add education</h3><div class="grid">
+          <div class="field"><label>PERIOD</label><input id="edPeriod"></div><div class="field"><label>QUALIFICATION</label><input id="edQualification"></div>
+          <div class="field"><label>INSTITUTION</label><input id="edInstitution"></div><div class="field"><label>GRADE / RESULT (OPTIONAL)</label><input id="edResult"></div>
+        </div><div class="actions"><button class="primary" id="saveEducation">Save education</button><button id="cancelEducation">Cancel</button></div></div>
+        <div class="split" style="margin-top:30px"><h3>Certifications & courses</h3><button id="addCertification">＋ Add certification</button></div>
+        <div class="item-list" id="certificationList"></div>
+        <div class="editor" id="certificationEditor" hidden><h3 id="certificationEditorTitle">Add certification</h3><div class="field"><label>CERTIFICATION / COURSE</label><textarea id="certText"></textarea></div><div class="actions"><button class="primary" id="saveCertification">Save certification</button><button id="cancelCertification">Cancel</button></div></div>
+      </section>
+      <section class="section-panel" id="panel-contact">
+        <div class="panel-head"><div><h2>Contact details & CV</h2><p>These details control the public Contact section, social links and downloadable resume.</p></div></div>
+        <div class="grid">
+          <div class="field"><label>EMAIL ADDRESS</label><input id="cEmail" type="email"></div>
+          <div class="field"><label>PRIMARY PHONE</label><input id="cPhone1"></div>
+          <div class="field"><label>SECONDARY PHONE</label><input id="cPhone2"></div>
+          <div class="field"><label>LOCATION</label><input id="cLocation"></div>
+          <div class="field"><label>LINKEDIN URL</label><input id="cLinkedin" type="url"></div>
+          <div class="field"><label>GITHUB URL</label><input id="cGithub" type="url"></div>
+          <div class="field full"><label>CONTACT SECTION HEADING</label><input id="contactHeading"></div><div class="field full"><label>CONTACT MESSAGE</label><textarea id="cMessage"></textarea></div>
+        </div>
+        <div class="actions"><button class="primary" id="saveContact">Save contact details</button></div>
+        <div class="note">Upload a PDF resume to replace the current CV. The uploaded file is saved in the website's <code>files/</code> folder and the public Download CV links update automatically.</div>
+        <div class="upload"><div class="field"><label>UPLOAD NEW CV (PDF ONLY, MAX 10 MB)</label><input id="resumeFile" type="file" accept="application/pdf,.pdf"></div><div class="split"><small id="resumeCurrent">Current CV: files/Darsh_Patel_Resume.pdf</small><button class="primary" id="uploadResume">Upload & update CV</button></div></div>
+      </section>
+      <section class="section-panel" id="panel-links">
+        <div class="panel-head"><div><h2>Links & channels</h2><p>Add future destinations without editing the website: YouTube, company website, product pages, blog, LinkedIn, publications, or any external link. They appear under Contact → More places to find my work.</p></div><button class="primary" id="addLink">＋ Add link</button></div>
+        <div class="item-list" id="linksList"></div>
+        <div class="editor" id="linkEditor" hidden><h3 id="linkEditorTitle">Add link</h3><div class="grid">
+          <div class="field"><label>DISPLAY NAME</label><input id="linkLabel" placeholder="YouTube channel"></div>
+          <div class="field"><label>TYPE / CATEGORY</label><select id="linkCategory"><option>YouTube</option><option>Company</option><option>Website</option><option>Blog</option><option>Portfolio</option><option>Social</option><option>Publication</option><option>Other</option></select></div>
+          <div class="field full"><label>FULL URL (HTTPS)</label><input id="linkUrl" type="url" placeholder="https://www.youtube.com/@yourchannel"></div>
+          <div class="field"><label>SHORT ICON / SYMBOL (OPTIONAL)</label><input id="linkIcon" placeholder="▶ or ↗"></div>
+          <div class="field"><label>VISIBILITY</label><select id="linkEnabled"><option value="true">Visible on portfolio</option><option value="false">Hidden for now</option></select></div>
+        </div><div class="actions"><button class="primary" id="saveLink">Save link</button><button id="cancelLink">Cancel</button></div></div>
+      </section>
+      <section class="section-panel" id="panel-quotes">
+        <div class="panel-head"><div><h2>Engineering quotes</h2><p>Manage the original engineering notes shown in the hero. A different quote is selected when the page opens or reloads, and when visitors navigate between sections.</p></div><button class="primary" id="addQuote">＋ Add quote</button></div>
+        <div class="item-list" id="quotesList"></div>
+        <div class="editor" id="quoteEditor" hidden><h3 id="quoteEditorTitle">Add quote</h3><div class="field"><label>QUOTE TEXT</label><textarea id="quoteTextInput" rows="3"></textarea></div><div class="field"><label>SHORT CATEGORY LABEL</label><input id="quoteCategoryInput" placeholder="FIRMWARE / SYSTEM DESIGN"></div><div class="actions"><button class="primary" id="saveQuote">Save quote</button><button id="cancelQuote">Cancel</button></div></div>
+      </section>
+      <section class="section-panel" id="panel-backup">
+        <div class="panel-head"><div><h2>Backup & publish</h2><p>Export all editable content or restore the website data from the saved JSON file.</p></div></div>
+        <div class="note">All Save buttons write directly to <code>data/portfolio.json</code> using the local Python server. This does not publish to GitHub automatically.</div>
+        <ol style="color:var(--muted);padding-left:20px;line-height:2.1">
+          <li>Make and save edits in any section.</li><li>Use Export backup to download the complete portfolio JSON.</li>
+          <li>For GitHub Pages, commit the updated <code>data/portfolio.json</code> and any replaced CV PDF to your repository.</li>
+          <li>Refresh the public site to load the updated content.</li>
+        </ol>
+        <div class="actions"><button class="primary" id="exportBackup">Download JSON backup</button><button class="danger" id="restoreDefault">Reload saved website data</button></div>
+      </section>
+    </div>
+  </div>
+  <div class="footer-note">LOCAL PORTFOLIO STUDIO · EMBEDDED SYSTEMS / IoT / ELECTRONICS</div>
+</main>
+<script src="admin.js"></script>
+</body></html>

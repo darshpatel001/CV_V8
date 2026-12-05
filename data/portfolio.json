@@ -1,0 +1,322 @@
+{
+  "profile": {
+    "name": "Darsh Patel",
+    "role": "Embedded Systems & Firmware Engineer",
+    "location": "Gujarat, India",
+    "email": "darshpatel15092000@gmail.com",
+    "phone": "+91 95126 94263",
+    "linkedin": "https://www.linkedin.com/in/darsh-patel-b34365204/",
+    "github": "https://github.com/darshpatel001",
+    "description": "Electronics and Communication Engineering graduate focused on embedded systems, IoT and firmware development. I enjoy building reliable hardware-software solutions, developing microcontroller applications and connecting devices through practical communication interfaces.",
+    "resume": "files/Darsh_Patel_Resume.pdf"
+  },
+  "about": {
+    "headline": "Engineering ideas into working systems.",
+    "lead": "I enjoy working close to the hardware — understanding how a system behaves, writing firmware that controls it, and making devices communicate reliably.",
+    "description": "My foundation combines electronics hardware exposure with embedded C, microcontroller-based application development and Linux system programming. Through academic, training and internship projects, I have worked with microcontrollers, communication interfaces, sensors, displays, storage and cloud-connected applications.",
+    "facts": [
+      {
+        "value": "ECE",
+        "label": "Engineering background"
+      },
+      {
+        "value": "10+",
+        "label": "Projects documented"
+      },
+      {
+        "value": "MCU",
+        "label": "Firmware focus"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "category": "c",
+      "eyebrow": "01 / C PROGRAMMING ↗",
+      "title": "Image Steganography using LSB Encoding & Decoding",
+      "description": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
+      "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
+      "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C"
+    },
+    {
+      "category": "c",
+      "eyebrow": "02 / C PROGRAMMING ↗",
+      "title": "Address Book Contact Log",
+      "description": "Console-based contact manager with add, search, edit, delete, display, sort and file-based persistence features.",
+      "technologies": "Advanced C · Structures · File handling · Dynamic memory",
+      "url": "https://github.com/darshpatel001/AddressBook_Management_System_C"
+    },
+    {
+      "category": "c",
+      "eyebrow": "03 / C PROGRAMMING ↗",
+      "title": "Arbitrary Precision Calculator",
+      "description": "Arithmetic calculator for integers beyond native data type limits using doubly linked lists. Supports addition, subtraction, multiplication and division.",
+      "technologies": "Advanced C · Doubly linked list · DSA",
+      "url": "https://github.com/darshpatel001/Arbitrary_Precision_Calculator_Using_DLL_C"
+    },
+    {
+      "category": "c",
+      "eyebrow": "04 / C PROGRAMMING ↗",
+      "title": "Inverted Search Engine",
+      "description": "Built an inverted index to search words across multiple files using hashing and linked-list data structures.",
+      "technologies": "Advanced C · Hash tables · Linked lists · File handling",
+      "url": "https://github.com/darshpatel001/Inverted_Search_Using_Data_Structures_C"
+    },
+    {
+      "category": "embedded",
+      "eyebrow": "05 / EMBEDDED SYSTEMS ↗",
+      "title": "Car Black Box",
+      "description": "Automotive event logger on PIC16F877A, recording events with timestamps and speed information using RTC and EEPROM storage.",
+      "technologies": "PIC16F877A · EEPROM · RTC · I²C · UART · ADC",
+      "url": "https://github.com/darshpatel001/Car_Black_Box_PIC16F877A"
+    },
+    {
+      "category": "embedded",
+      "eyebrow": "06 / EMBEDDED SYSTEMS ↗",
+      "title": "Microwave Oven Simulator",
+      "description": "Simulated microwave, grill and convection modes with timer-based cooking control, keypad input and character LCD.",
+      "technologies": "PIC16F877A · CLCD · Matrix keypad · Timers",
+      "url": "https://github.com/darshpatel001/Microwave_Oven_Simulator_PIC16F877A"
+    },
+    {
+      "category": "iot",
+      "eyebrow": "07 / IoT & CLOUD ↗",
+      "title": "Home Automation using Firebase",
+      "description": "ESP32-based dual-mode home automation with offline local control, remote control through Firebase Realtime Database and environmental monitoring.",
+      "technologies": "ESP32 · Embedded C/C++ · Firebase · Wi-Fi · DHT11/22",
+      "url": "https://github.com/darshpatel001/Smart_Home_Automation_ESP32_Firebase"
+    },
+    {
+      "category": "embedded",
+      "eyebrow": "08 / INTERNSHIP PROJECT ↗",
+      "title": "I²C Smart Switch Module — WCH32V003",
+      "description": "Developed an I²C slave relay module that communicates with an external master controller to control multiple relay outputs.",
+      "technologies": "WCH32V003 · Embedded C · Relay · I²C slave",
+      "url": "https://github.com/darshpatel001/I2C_Smart_Switch_Module_WCH32V003"
+    },
+    {
+      "category": "embedded",
+      "eyebrow": "09 / INTERNSHIP PROJECT ↗",
+      "title": "Smart Capacitive Touch Module — WCH32V003",
+      "description": "Designed a TTP223 capacitive touch module that reports touch status over I²C slave communication, including interrupt-driven communication.",
+      "technologies": "WCH32V003 · TTP223 · Embedded C · I²C",
+      "url": "https://github.com/darshpatel001/I2C_Smart_Capacitive_Touch_Module_CH32V003"
+    },
+    {
+      "category": "embedded",
+      "eyebrow": "10 / INTERNSHIP PROJECT ↗",
+      "title": "Wireless Token System",
+      "description": "Wireless queue token management and customer notification system connecting controller and display units.",
+      "technologies": "Embedded C · STM8 · NRF24LNA · LCD · 7-segment · P10",
+      "url": "https://github.com/darshpatel001/Wireless_Token_Display_System_STM8_NRF24"
+    },
+    {
+      "category": "embedded",
+      "eyebrow": "11 / EMBEDDED SYSTEMS",
+      "title": "Minishell",
+      "description": "The Minishell project at Emertxe is a C-based command-line interpreter project focused on Linux internals, system calls, and inter-process communication (IPC). It also appears as an Embedded Linux Minishell project where you port the shell onto an ARM-based embedded target.",
+      "technologies": "Linux internals",
+      "url": "https://github.com/darshpatel001"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Embedded Programming & Systems",
+      "items": [
+        "Embedded C",
+        "C++ / OOP",
+        "Python",
+        "Shell scripting",
+        "Data Structures & Algorithms",
+        "Linux system programming",
+        "Embedded Linux"
+      ]
+    },
+    {
+      "title": "Microcontrollers & Platforms",
+      "items": [
+        "STM32",
+        "ESP32 / ESP32-C6",
+        "CH32V003",
+        "RP2040 Pico",
+        "PIC16F877A",
+        "STM8",
+        "Arduino boards",
+        "Linux Mint / Ubuntu"
+      ]
+    },
+    {
+      "title": "Industrial & IoT Communication",
+      "items": [
+        "UART",
+        "SPI",
+        "I²C",
+        "RS485",
+        "Wi-Fi",
+        "Firebase Realtime Database",
+        "Interrupts",
+        "Timers & Counters",
+        "Peripheral driver development / HAL"
+      ]
+    },
+    {
+      "title": "Electronics & Hardware",
+      "items": [
+        "SMPS",
+        "Audio Amplifiers",
+        "Power Electronics",
+        "PCB Wiring",
+        "Relay Modules",
+        "DHT11 / DHT22",
+        "DSO",
+        "Logic Analyzer",
+        "ST-Link"
+      ]
+    },
+    {
+      "title": "Development Tools",
+      "items": [
+        "GCC",
+        "XC8",
+        "ARM-Linux-gcc",
+        "GDB",
+        "STM32CubeIDE",
+        "MounRiver Studio",
+        "MPLAB X IDE",
+        "Arduino IDE",
+        "VS Code",
+        "Vim",
+        "Makefiles",
+        "Git & GitHub",
+        "Serial Terminal"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "period": "Advanced Training",
+      "role": "Advanced Embedded Systems Course",
+      "organization": "Emertxe Information Technologies · Bangalore",
+      "description": "Industry-oriented training in advanced embedded systems, including advanced C programming, DSA for embedded systems, Linux system programming, Embedded Linux and microcontroller-based application development. Project work includes Embedded C, Linux system calls, IPC and firmware development.",
+      "note": "Government of India certified programme — Skill India / NSDC aligned, ESSCI Embedded Software Engineer QP ELE/Q1501 (as stated in resume)"
+    },
+    {
+      "period": "Jan – May 2025",
+      "role": "Firmware Engineer Intern",
+      "organization": "Swasau Technology",
+      "description": "Firmware engineering internship. Related project work includes I²C smart switch and capacitive touch modules using WCH32V003.",
+      "note": ""
+    },
+    {
+      "period": "Family Business",
+      "role": "Jay Ambey Sound & Electronics",
+      "organization": "Electronics, audio and event equipment",
+      "description": "Assisted with installation, troubleshooting and maintenance of audio, electronics and event equipment. Gained practical exposure to SMPS, audio amplifiers, power electronics, PCB wiring and field-level electronics systems.",
+      "note": ""
+    }
+  ],
+  "education": [
+    {
+      "period": "2022 – 2025",
+      "qualification": "B.E. — Electronics & Communication Engineering",
+      "institution": "VGEC, Gujarat Technological University",
+      "result": "CGPA 7.34"
+    },
+    {
+      "period": "2019 – 2022",
+      "qualification": "Diploma — Electronics & Communication Engineering",
+      "institution": "GPG Gandhinagar, Gujarat Technological University",
+      "result": ""
+    },
+    {
+      "period": "2018 – 2019",
+      "qualification": "CHNA — Computer Hardware & Networking Administration",
+      "institution": "IANT",
+      "result": ""
+    }
+  ],
+  "certifications": [
+    "Embedded System Design with ARM — NPTEL (Jan–Apr 2024)",
+    "Introduction to Industry 4.0 & Industrial IoT — NPTEL (Jan–Mar 2024)",
+    "Embedded Systems (Arduino, ESP32) internship — Yhills (Apr–May 2023)",
+    "IoT (ESP32, ESP8266) internship — PanTech (Mar 2023)",
+    "Embedded Systems (Arduino) internship — PanTech (Feb 2023)",
+    "ARM7 Architecture — Bharat Acharya (Aug 2023)",
+    "E-waste Management webinar — Government of Gujarat (Oct 2021)",
+    "CHNA — IANT (2020)",
+    "CompTIA A+ (Hardware) and Network+ — 2019",
+    "CompTIA ITF, SCSU, MS Office 365 and Ethical Hacking — 2018–2020"
+  ],
+  "contacts": {
+    "email": "darshpatel15092000@gmail.com",
+    "phone_primary": "+91 95126 94263",
+    "phone_secondary": "+91 97732 18134",
+    "location": "Gujarat, India",
+    "linkedin": "https://www.linkedin.com/in/darsh-patel-b34365204/",
+    "github": "https://github.com/darshpatel001",
+    "message": "I'm interested in embedded firmware, IoT and electronics product development opportunities. Let's connect.",
+    "resume": "files/Darsh_Patel_Resume.pdf"
+  },
+  "sectionCopy": {
+    "skillsHeading": "Technical skills.",
+    "skillsIntro": "A practical toolkit across embedded programming, microcontrollers, industrial communication, IoT integration and electronics hardware.",
+    "projectsHeading": "Projects that make things happen.",
+    "projectsIntro": "Embedded systems, IoT, electronics and C programming projects that demonstrate hardware-software integration.",
+    "experienceHeading": "Learning by building.",
+    "experienceIntro": "Technical training, firmware internship and practical electronics experience.",
+    "educationHeading": "Foundations & certifications.",
+    "educationIntro": "Academic qualifications, technical courses and industry-oriented learning.",
+    "contactHeading": "Have a project in mind?"
+  },
+  "links": [],
+  "quotes": [
+    {
+      "text": "A reliable product begins where hardware, firmware and the real world meet.",
+      "category": "SYSTEM DESIGN"
+    },
+    {
+      "text": "Good firmware makes complex hardware behave predictably.",
+      "category": "FIRMWARE"
+    },
+    {
+      "text": "Every signal tells a story. Debugging is learning to read it.",
+      "category": "DEBUGGING"
+    },
+    {
+      "text": "Build for the noise, the edge cases and the day after deployment.",
+      "category": "RELIABILITY"
+    },
+    {
+      "text": "A prototype proves an idea. A well-engineered system earns trust.",
+      "category": "ENGINEERING"
+    },
+    {
+      "text": "The best interface is the one that makes the machine feel simple.",
+      "category": "PRODUCT THINKING"
+    },
+    {
+      "text": "Measure twice, inspect the waveform, then change the code.",
+      "category": "LAB NOTE"
+    },
+    {
+      "text": "Connected devices are only useful when their data can be trusted.",
+      "category": "IoT"
+    },
+    {
+      "text": "Hardware sets the boundaries. Thoughtful firmware finds the possibilities.",
+      "category": "EMBEDDED"
+    },
+    {
+      "text": "A clean state machine is a map through complexity.",
+      "category": "ARCHITECTURE"
+    },
+    {
+      "text": "Small experiments create strong engineering intuition.",
+      "category": "LEARNING"
+    },
+    {
+      "text": "Design the failure path as carefully as the happy path.",
+      "category": "ROBUSTNESS"
+    }
+  ]
+}
