@@ -109,14 +109,6 @@
       "description": "Wireless queue token management and customer notification system connecting controller and display units.",
       "technologies": "Embedded C · STM8 · NRF24LNA · LCD · 7-segment · P10",
       "url": "https://github.com/darshpatel001/Wireless_Token_Display_System_STM8_NRF24"
-    },
-    {
-      "category": "embedded",
-      "eyebrow": "11 / EMBEDDED SYSTEMS",
-      "title": "Minishell",
-      "description": "The Minishell project at Emertxe is a C-based command-line interpreter project focused on Linux internals, system calls, and inter-process communication (IPC). It also appears as an Embedded Linux Minishell project where you port the shell onto an ARM-based embedded target.",
-      "technologies": "Linux internals",
-      "url": "https://github.com/darshpatel001"
     }
   ],
   "skills": [
