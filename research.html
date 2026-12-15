@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1829">
+<meta name="description" content="Technical research, protocol studies and engineering architecture investigations by Darsh Patel.">
+<title>Technical Research & Engineering Studies | Darsh Patel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=43">
+<style>
+body.research-page{background:#0b1829;color:#edf5f3;min-height:100vh}
+.research-hero{position:relative;overflow:hidden;padding:clamp(75px,10vw,130px) max(24px,calc((100vw - 1120px)/2)) 58px;background:radial-gradient(circle at 82% 25%,#1c5360aa,transparent 32%),linear-gradient(135deg,#10263a,#0b1829)}
+.research-hero:after{content:"";position:absolute;right:-100px;top:-190px;width:540px;height:540px;border:1px solid #66c9c044;border-radius:50%;box-shadow:0 0 0 35px #66c9c00a,0 0 0 75px #66c9c008;pointer-events:none}
+.research-kicker{font:11px var(--mono);letter-spacing:.18em;color:#d6a45c}
+.research-hero h1{max-width:850px;margin:18px 0;font:700 clamp(42px,7vw,78px)/1.02 var(--display);letter-spacing:-.065em;color:#f4f6f1}
+.research-hero p{max-width:720px;color:#b7cbd0;font-size:16px;line-height:1.85}
+.research-content{max-width:1120px;margin:0 auto;padding:45px 24px 100px}
+.research-guidance{padding:17px 20px;margin-bottom:30px;border:1px solid #36566b;border-left:3px solid #d6a45c;border-radius:10px;background:#102337;color:#b9cbd2;font-size:13px;line-height:1.75}
+.research-guidance strong{color:#f1d29b}
+.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.research-card{min-width:0;padding:24px;border:1px solid #29475b;border-radius:14px;background:linear-gradient(145deg,#142b40,#0e2031);box-shadow:0 18px 45px #0002;transition:transform .25s,border-color .25s}
+.research-card:hover{transform:translateY(-4px);border-color:#68bdb8}
+.research-card.featured{border-color:#7c714f}
+.research-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.research-domain{font:10px var(--mono);letter-spacing:.12em;color:#85d4cc;text-transform:uppercase}
+.research-status{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid #456879;border-radius:30px;color:#c6dce0;background:#ffffff08;font:10px var(--mono)}
+.research-card h2{font:700 25px/1.2 var(--display);letter-spacing:-.04em;color:#f3f6f3;margin:18px 0 10px}
+.research-summary{color:#b8cbd2;font-size:13px;line-height:1.8}
+.research-meta{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.research-meta span{font:10px var(--mono);color:#a9c1c9;padding:6px 9px;border-radius:20px;background:#ffffff0a;border:1px solid #ffffff16}
+.research-card details{margin-top:18px;border-top:1px solid #ffffff18;padding-top:14px}
+.research-card summary{cursor:pointer;color:#83d5ce;font:11px var(--mono);letter-spacing:.04em}
+.research-detail{padding-top:12px;color:#b9cbd1;font-size:12px;line-height:1.8;white-space:pre-line}
+.research-detail h3{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#e4bd7b;margin:18px 0 5px}
+.research-detail p{margin:0}
+.research-refs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.research-refs a{color:#8adbd3;text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.research-empty{padding:32px;border:1px dashed #456879;border-radius:12px;color:#b7cbd0}
+.research-footer{padding:25px;text-align:center;border-top:1px solid #ffffff18;color:#90aab5;font:10px var(--mono)}
+@media(max-width:760px){.research-grid{grid-template-columns:1fr}.research-hero{padding-top:75px}}
+</style>
+<link rel="stylesheet" href="assets/css/theme-v23.css?v=43">
+<link rel="stylesheet" href="assets/css/electronics-v34.css?v=43">
+<style>
+/* Research page adapts to the V23 light editorial system too. */
+body.research-page{background:#f5f1e8;color:#17212b}
+.research-hero{background:radial-gradient(circle at 82% 25%,#c9d5ff99,transparent 34%),linear-gradient(135deg,#f5f1e8,#eae4d9);border-bottom:1px solid #d8d0c3}
+.research-kicker{color:#3157d5}.research-hero h1{color:#17212b}.research-hero p{color:#596570}
+.research-guidance{background:#fffdf8;border-color:#d8d0c3;border-left-color:#f06b42;color:#596570}.research-guidance strong{color:#17212b}
+.research-card{background:#fffdf8;border-color:#d8d0c3;box-shadow:0 14px 35px #17212b0c}.research-card:hover{border-color:#3157d5}.research-card.featured{border-color:#f0a28a}
+.research-domain{color:#3157d5}.research-status{border-color:#d8d0c3;color:#52606c;background:#f5f1e8}.research-card h2{color:#17212b}.research-summary,.research-detail{color:#596570}.research-meta span{color:#52606c;background:#f1eee7;border-color:#ddd5c9}.research-card details{border-color:#e2dbd0}.research-card summary{color:#3157d5}.research-detail h3{color:#d65330}.research-refs a{color:#3157d5}.research-empty{border-color:#c9c1b5;color:#596570}.research-footer{border-color:#d8d0c3;color:#68737c;background:#f5f1e8}
+</style><link id="electronicsLightTheme" rel="stylesheet" href="assets/css/electronics-light-v35.css?v=43">
+<link rel="stylesheet" href="assets/css/electronics-light-v36.css?v=43">
+
+<link rel="stylesheet" href="assets/css/electronics-light-v37.css?v=43">
+<link rel="stylesheet" href="assets/css/research-v38.css?v=43">
+<link rel="stylesheet" href="assets/css/pcb-theme-v39.css?v=43">
+<script src="assets/js/theme-init.js?v=43"></script>
+</head>
+<body class="research-page">
+<header class="site-header">
+ <a class="brand" href="index.html#home">Darsh Patel</a>
+ <nav aria-label="Main navigation" class="nav">
+  <a href="index.html#about">About</a>
+  <a href="index.html#skills">Skills</a>
+  <a href="index.html#projects">Projects</a>
+  <a aria-label="Research and Engineering Studies" aria-current="page" href="research.html">Research &amp; Engineering Studies</a>
+  <a class="nav-cv" href="cv/">CV</a>
+  <a href="index.html#experience">Experience</a>
+  <a href="index.html#education">Education</a>
+  <a href="index.html#certifications">Certifications</a>
+  <a href="index.html#media">Media</a>
+  <a href="index.html#contact">Contact</a>
+ </nav>
+ <div class="header-links">
+  <a aria-label="LinkedIn" href="https://www.linkedin.com/in/darsh-patel-b34365204/" target="_blank" rel="noreferrer">in</a>
+  <a aria-label="GitHub" href="https://github.com/darshpatel001" target="_blank" rel="noreferrer">⌘</a>
+  <a aria-label="Contact" href="index.html#contact">✉</a>
+ </div>
+</header>
+<section class="research-hero">
+  <div class="research-kicker">ENGINEERING KNOWLEDGE / TECHNICAL INVESTIGATIONS</div>
+  <h1>Technical Research & Engineering Studies</h1>
+  <p>Protocol studies, architecture investigations and engineering notes documenting the technical subjects I have explored, the concepts I have evaluated and the work that remains to be implemented.</p>
+</section>
+<main class="research-content">
+  <div class="research-guidance"><strong>Transparency in engineering:</strong> Entries on this page distinguish research and design work from prototypes and verified implementations. A study does not imply that a working product or production-ready implementation has been completed.</div>
+  <div id="researchGrid" class="research-grid"><div class="research-empty">Loading technical studies…</div></div>
+</main>
+<footer class="research-footer">DARSH PATEL · EMBEDDED SYSTEMS / INDUSTRIAL IoT / ELECTRONICS · <a href="index.html#home">RETURN TO PORTFOLIO ↑</a></footer>
+
+<script src="assets/js/research.js?v=43"></script>
+</body></html>

@@ -1,0 +1,11 @@
+V24 – ADDITIVE RESEARCH NAVIGATION FIX
+
+1. Added Research & Engineering Studies as a separate top-level homepage navigation link immediately after Projects.
+2. Preserved the existing Experience, Education, Media and Contact links; Education is not replaced.
+3. Added a runtime navigation guard that inserts the Research link only if missing.
+4. Added responsive navigation spacing for desktop widths so the additional link remains visible.
+5. Kept the dedicated research.html page and its shared data rendering.
+6. Updated the Admin Panel tab label to Research & Engineering Studies; the separate Education tab remains.
+7. Retained V23 CV, CV profile controls, one/two-page print CSS, theme settings, project data and media.
+
+Install this complete folder as a replacement for the previous portfolio folder, or copy all files over the existing root. Back up data/portfolio.json and media first if you have made new edits since V23.

@@ -1,0 +1,11 @@
+V36 — HEADER SPACING, RESEARCH THEME AND DP PREVIEW FIX
+
+- Reduced the oversized whitespace above the homepage hero content.
+- Increased desktop navigation text to 12px, improved spacing and adjusted header flex order.
+- Applied matching navigation and vertical rhythm corrections to research.html and project.html.
+- Added a named light-theme stylesheet that can be enabled/disabled according to the saved appearance.siteTheme.
+- Added Neo-Tech Light as an Admin Panel theme choice and set it as the selected default for this redesign.
+- Updated theme-init.js and public-page data application so the selected theme is respected instead of being overridden by the new light stylesheet.
+- Added local image preview on DP file selection in Admin Panel, before upload; preview updates both the DP preview and hero preview.
+- Kept uploaded profile photo rendering wired to profile.photo; the supplied V35 data currently has no profile photo path, so no actual portrait is bundled.
+- Preserved all portfolio data, project media architecture, certifications gallery, Admin Panel and generated monochrome CV.

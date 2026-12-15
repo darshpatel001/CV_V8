@@ -1,0 +1,10 @@
+V33 — GLOBAL SPACING AND ALIGNMENT REFINEMENT
+
+- Introduced shared responsive page gutter and content max-width tokens.
+- Aligned homepage sections, hero content, focus strip, footer and contact content to a consistent horizontal grid.
+- Normalized desktop/tablet header row heights and vertical alignment.
+- Kept logo and social controls aligned on the first row and navigation centered on the second row.
+- Reduced navigation text slightly to fit the full set of links while preserving readability.
+- Prevented horizontal overflow and normalized body width.
+- Preserved V32 font-size improvements, V31 dynamic CV and V30 certification gallery.
+- Updated asset cache versions to V33.

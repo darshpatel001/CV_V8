@@ -1,0 +1,7 @@
+Darsh Patel Embedded Systems Portfolio
+Release: V43 Final
+Release date: 15 December 2026
+Default website theme: PCB Circuit Teal
+Default website layout: Split Lab
+Layout choices: Split Lab, Centered Core, Engineering Dashboard, Editorial Circuit
+Generated CV: Dynamic, monochrome, data-driven

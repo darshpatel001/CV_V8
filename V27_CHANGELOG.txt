@@ -1,0 +1,9 @@
+V27 — Responsive Header Repair
+
+- Fixed tablet/intermediate-width header layout (761–1180px).
+- Kept the site brand visible and prevented it from shrinking or disappearing.
+- Kept header social links visible on the second page of the header instead of hiding them.
+- Moved navigation into a dedicated full-width row at intermediate widths so links can wrap cleanly.
+- Preserved the desktop layout and the existing mobile menu behavior on the main portfolio page.
+- Added cache-busting version 27 references for updated styles and scripts.
+- No portfolio data or project media was intentionally changed.

@@ -1,0 +1,11 @@
+V32 — HEADER, NAVIGATION AND TYPOGRAPHY REPAIR
+
+- Rebuilt the desktop/tablet header at 761–1500px as a stable two-row grid.
+- Kept brand/logo and social icons in the first row; all navigation links occupy a dedicated second row.
+- Increased navigation text from the tiny 10px styling to 12px and enlarged social icon hit areas.
+- Explicitly overrides the scrolled-header fixed 66px height that could clip the wrapped navigation.
+- Preserved the compact mobile menu and increased its link text size.
+- Increased general body, section heading, timeline and supporting text sizes.
+- Added section scroll offsets and explicit in-page navigation scrolling so clicking Certifications reaches the actual Certifications section rather than leaving the user near Experience.
+- Increased generated CV text sizes slightly and updated cache versions to V32.
+- Preserved V31 dynamic CV layout and V30 Certifications gallery.

@@ -1,0 +1,10 @@
+V34 — MODERN ELECTRONICS / EMBEDDED LAB VISUAL REDESIGN
+
+- Introduced a new electronics-focused visual system using deep navy PCB surfaces, cyan signal accents and restrained lime status highlights.
+- Reworked homepage hero hierarchy into a text-first engineering introduction with portrait/technical visual on the right at desktop widths.
+- Added blueprint grid, PCB trace/ring motifs, component-like portrait frame, signal/status chips and technical panel treatments.
+- Redesigned navigation, focus strip, skills, project cards, experience timeline, education, certification gallery, media cards and contact section.
+- Added responsive tablet/mobile layouts while preserving existing content, data bindings, navigation, filters, media, admin functionality and generated CV.
+- Applied the shared visual system to Research and Project detail pages.
+- Added `assets/css/electronics-v34.css`; original stylesheets retained for fallback and existing functionality.
+- Updated public page cache versions to V34.

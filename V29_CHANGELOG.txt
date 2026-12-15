@@ -1,0 +1,16 @@
+Darsh Patel Portfolio — V29
+Admin Project Card Contrast & Responsive Fix
+Date: 9 December 2026
+
+Changes:
+- Fixed project title text rendering dark-on-dark in the local Admin Panel.
+- Forced readable light title and metadata colors inside dark project cards.
+- Improved wrapping for long project names and technology metadata.
+- Prevented file upload controls from exceeding the project card width on narrow screens.
+- Improved project card actions and upload layout for tablet/mobile widths.
+- Preserved V28 monochrome generated CV, typography, portfolio content, and existing project features.
+
+Validation:
+- Admin HTML parsed successfully.
+- Admin JavaScript syntax checked separately.
+- ZIP integrity checked after packaging.

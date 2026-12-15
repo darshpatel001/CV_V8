@@ -1,0 +1,10 @@
+V42 — WEBSITE LAYOUT SELECTION
+
+- Added independent layout selection to Admin Panel → Appearance.
+- Four layouts are available: Split Lab, Centered Core, Engineering Dashboard and Editorial Circuit.
+- Each layout has a visual thumbnail, description, radio-card selection and dropdown selection.
+- Added Apply Layout action that saves appearance.siteLayout to the shared portfolio.json through the existing local server API.
+- Theme selection remains independent: changing layout does not change PCB/Atelier/Midnight/Monochrome/Neo-Tech Light theme.
+- Added early layout bootstrap to apply the saved layout on page load and avoid a layout flash.
+- Layout styles adapt the homepage hero and architecture map; centered/editorial choices also adjust Research hero alignment.
+- Existing project data, Admin Panel features, certification gallery, profile crop controls, and generated monochrome CV are preserved.

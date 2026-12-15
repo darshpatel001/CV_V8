@@ -1,0 +1,11 @@
+V41 — PCB THEME CONTENT CONTRAST AND SPACING REPAIR
+
+Based on the three user screenshots after V40:
+- Fixed dark-on-dark profile name and role text.
+- Reworked About section into a balanced two-column profile/content layout.
+- Replaced white stats tiles with deep-teal cards and high-contrast lime/white typography.
+- Reduced oversized vertical padding and removed minimum-height pressure from main content sections.
+- Fixed Education and Certifications text contrast, headings, borders and list typography.
+- Fixed washed-out Recent Builds placeholder and engineering quote card.
+- Retained DP fallback because the portfolio data currently has an empty profile.photo field; upload the actual photo in Admin Panel to display it.
+- Preserved project data, certifications, Admin Panel, all themes, crop controls and generated monochrome CV.

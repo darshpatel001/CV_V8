@@ -1,0 +1,9 @@
+V26 — NAVIGATION, THEME AND FIRST-LOAD REPAIR
+
+- Fixed homepage navigation responsively; Research & Engineering Studies is static
+  markup and remains visible alongside Education, Experience, Media and Contact.
+- Added early saved-theme bootstrap to prevent initial default-theme flash.
+- Made Atelier, Midnight and Monochrome full-site themes, including research page.
+- Synced Admin theme cards and dropdown; success message only after server save.
+- Updated asset cache versions.
+- Preserved CV, research, admin modules and portfolio data.

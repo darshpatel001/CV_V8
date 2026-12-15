@@ -1,0 +1,11 @@
+V28 — MONOCHROME CV + READABILITY REWORK
+
+- Reworked the generated /cv/ output into a restrained monochrome, black-and-white CV.
+- Removed the unprofessional “— CONTINUED” page heading; page two repeats the candidate name and role consistently.
+- Increased CV typography throughout: body text, project descriptions, skills, contact details, section headings and metadata.
+- Rebuilt page two as a full-width content layout with two-column project entries to use page space more efficiently and reduce large unused areas.
+- Increased general website body and supporting text sizes across the home, research and project pages while keeping navigation compact.
+- Preserved shared portfolio.json data, profile choices, one/two-page controls and browser print-to-PDF workflow.
+- Cache versions updated to V28.
+
+The uploaded two-page CV was reviewed directly: the content occupied only the upper portion of both pages, text was too small, and page two used the “DARSH PATEL — CONTINUED” heading. This update addresses those specific layout and typography issues.

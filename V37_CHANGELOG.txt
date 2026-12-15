@@ -1,0 +1,12 @@
+V37 — HERO ALIGNMENT, THEME CONSISTENCY AND DP CROPPING
+
+- Removed literal backslash-n text accidentally rendered at the top-left of public pages.
+- Aligned the interactive IoT architecture panel closer to the hero heading; the map no longer sits vertically far below the hero eyebrow/title.
+- Increased node, detail and map typography slightly for visual balance.
+- Kept the Neo-Tech base stylesheet enabled for every theme; theme switching now changes the palette without disabling the IoT layout/animation layer.
+- Added palette variants for Atelier, Midnight, Monochrome and Neo-Tech Light on homepage, Research and Project pages.
+- Removed competing inline theme scripts from Research and Project pages; shared theme-init.js is authoritative.
+- Added DP crop controls in Admin Panel: horizontal position, vertical position and zoom, with immediate preview updates.
+- Saved crop position/zoom are applied to the public profile photo.
+- Corrected Admin Panel script cache version.
+- Preserved portfolio records, project gallery, certifications, Admin Panel and generated monochrome CV.

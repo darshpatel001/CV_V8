@@ -1,0 +1,237 @@
+/* V23 — Atelier / Cobalt visual identity */
+:root{--ink:#17212b;--ink-2:#243341;--paper:#f5f1e8;--paper-2:#ebe5d9;--white:#fffdf8;--muted:#65717b;--line:#d8d0c3;--teal:#3157d5;--teal-light:#c9d5ff;--amber:#f06b42;--amber-light:#ffd1c2;--blue:#a7b8ff;--shadow:0 22px 60px rgba(29,39,52,.12)}
+body{background:var(--paper);color:var(--ink)}::selection{background:#c9d5ff;color:#17212b}
+.site-header{background:#fffdf8;color:#17212b;border-bottom:1px solid #d8d0c3;box-shadow:0 8px 30px #18283a0a}.site-header.is-scrolled{box-shadow:0 8px 30px #18283a18}.brand{color:#17212b}.brand:before{color:#3157d5}.nav{gap:clamp(8px,1.3vw,19px);flex-wrap:nowrap}.nav a{color:#58636f;font-size:10px;white-space:nowrap}.nav a:hover,.nav a.active{color:#3157d5}.nav a.nav-research{color:#3157d5;font-weight:700;border-bottom:2px solid #f06b42;padding:8px 0}.nav a.nav-cv{padding:7px 10px;border:1px solid #3157d5;color:#3157d5;border-radius:3px}.header-links a{border-color:#c8c2b8;color:#263441}.header-links a:hover{background:#3157d5;border-color:#3157d5;color:white}.menu-toggle{color:#17212b;border-color:#b9b1a5}
+.hero{background:#17212b;color:#fff}.hero-photo{background:radial-gradient(ellipse at 78% 42%,#526bdc77,transparent 35%),linear-gradient(115deg,#17212b 32%,#263342 100%)}.hero:before{border-color:#f06b4240;box-shadow:0 0 0 35px #f06b420b,0 0 0 80px #f06b4207}.hero:after{border-color:#8ea4ff66}.hero h1{color:#fff}.hero .eyebrow{color:#ffb49d}.hero-role{color:#e0e5f2}.hero-description{color:#c2c9d4}.hero .button-primary{background:#f06b42;border-color:#f06b42;color:#fff}.hero .button-primary:hover{background:#d94f2c}.button-secondary{border-color:#aeb9d877;color:#fff}.button-secondary:hover{border-color:#c9d5ff;background:#ffffff12}.hero-social a{color:#c7d0df}.quote-card{border-color:#ffffff2c;border-left-color:#f06b42;background:#ffffff0a}.quote-mark{color:#ff9b7d}.quote-label{color:#b8c6ff}.quote-category{color:#b8c0cd}.hero-bottom{border-color:#ffffff24;color:#b3bdca}
+.focus-strip{background:#3157d5;color:#fff}.focus-item{border-color:#ffffff30}.focus-number{border-color:#ffffff80}.section{background:var(--paper)}.section-heading h2,.contact-inner h2{color:#17212b}.section-heading h2 span{color:#3157d5}.eyebrow{color:#3157d5}.about-section{background:#f5f1e8}.about-content p{color:#626c76}.about-content .lead{color:#17212b}.about-facts div{border-color:#f06b42}.about-facts strong{color:#17212b}.skills-section{background:#fffdf8;border-color:#ded7cc}.skill-card{background:#f5f1e8;border-color:#d8d0c3;border-radius:8px}.skill-card:hover{border-color:#3157d5}.skill-number{color:#f06b42}.tags span{background:#e7e9f2;border-color:#d4d9ed;color:#33445d;border-radius:3px}.projects-section{background:#eae4d9}.filter{border-color:#c4bbae;color:#4e5a66;border-radius:3px}.filter:hover,.filter.active{background:#3157d5;border-color:#3157d5;color:#fff}.project-card{background:#fffdf8;border-color:#d8d0c3;border-radius:8px}.project-card:hover{border-color:#3157d5}.timeline-item{border-color:#d8d0c3}.timeline-date{color:#3157d5}.education-list article,.cert-list{border-color:#d8d0c3}.media-section{background:#f5f1e8;border-color:#d8d0c3}.media-card{background:#fffdf8;border-color:#d8d0c3;border-radius:8px}.contact-section{background:#17212b}.contact-inner h2{color:#fff}.contact-inner h2 span{color:#ff9878}.contact-copy{color:#c2c9d4}.contact-section .button-primary{background:#f06b42;border-color:#f06b42;color:white}.contact-details a,.contact-social a{color:#d4dbea}.more-links{border-color:#ffffff30}.footer{background:#101820;color:#c3cbd5;border-color:#ffffff18}.footer .brand{color:white}
+/* compact desktop navigation: research must never be pushed out of the header */
+@media(min-width:761px) and (max-width:1180px){.site-header{gap:12px;padding-left:18px;padding-right:18px}.brand{font-size:16px}.nav{flex:1;min-width:0;gap:9px}.nav a{font-size:9px;letter-spacing:0}.header-links{display:none}.header-links a{width:28px;height:28px}}
+@media(max-width:760px){.site-header{background:#fffdf8}.nav{background:#fffdf8;border-color:#d8d0c3}.nav a{color:#394653}.nav a.nav-research{border:0;padding:5px 0}.nav a.nav-cv{border:0;padding:5px 0}.menu-toggle{color:#17212b;border-color:#c7c0b6}}
+/* theme presets are persisted by Admin > Appearance */
+:root[data-theme="atelier"]{--teal:#3157d5;--amber:#f06b42}
+:root[data-theme="midnight"]{--teal:#58c8bd;--amber:#e6b96e}
+:root[data-theme="mono"]{--teal:#252525;--amber:#777}
+:root[data-theme="midnight"] .site-header{background:#17212b;color:#fff}:root[data-theme="midnight"] .brand{color:#fff}:root[data-theme="midnight"] .nav a{color:#d0d8e0}
+:root[data-theme="mono"] .site-header{background:#242424;color:#fff}:root[data-theme="mono"] .brand{color:#fff}:root[data-theme="mono"] .nav a{color:#ddd}
+
+/* V26 GLOBAL THEME SYSTEM — all major surfaces use the selected saved palette. */
+html:not(.theme-ready) body{visibility:hidden}
+html.theme-ready body{visibility:visible}
+.site-header{height:auto;min-height:76px;padding-top:10px;padding-bottom:10px}
+.nav{flex:1 1 auto;min-width:0;flex-wrap:wrap;row-gap:7px;column-gap:clamp(10px,1.5vw,22px)}
+.nav a{white-space:nowrap}
+.nav a.nav-research{white-space:normal;max-width:185px;line-height:1.25;text-align:center}
+@media(min-width:761px) and (max-width:1180px){
+ .site-header{height:auto;min-height:76px;flex-wrap:wrap;gap:10px 16px;padding:10px 22px}
+ .brand{flex:1 0 auto}
+ .nav{order:3;flex:1 0 100%;width:100%;margin:0;justify-content:center;gap:8px 18px}
+ .nav a{font-size:10px}
+ .nav a.nav-research{max-width:none}
+ .header-links{display:none}
+}
+@media(min-width:1181px) and (max-width:1450px){
+ .site-header{gap:18px;padding-left:28px;padding-right:28px}
+ .nav{gap:8px 14px}
+ .nav a{font-size:9.5px}
+}
+@media(max-width:760px){
+ .site-header{height:66px;min-height:66px;padding-top:0;padding-bottom:0}
+ .nav{order:initial;flex:initial;min-width:0;max-height:calc(100vh - 66px);overflow-y:auto;flex-wrap:nowrap;gap:10px}
+ .nav a.nav-research{max-width:100%;text-align:left}
+}
+
+/* Theme tokens */
+:root[data-theme="atelier"]{
+ --ink:#17212b;--ink-2:#243341;--paper:#f5f1e8;--paper-2:#ebe5d9;--white:#fffdf8;
+ --muted:#65717b;--line:#d8d0c3;--teal:#3157d5;--teal-light:#c9d5ff;
+ --amber:#f06b42;--amber-light:#ffd1c2;--blue:#a7b8ff;
+}
+:root[data-theme="midnight"]{
+ --ink:#e9f0f5;--ink-2:#c5d2dc;--paper:#101a27;--paper-2:#172638;--white:#1b2b3c;
+ --muted:#a9bac9;--line:#34485b;--teal:#58c8bd;--teal-light:#9ce8df;
+ --amber:#e6b96e;--amber-light:#f3d9a8;--blue:#8ebbd6;
+}
+:root[data-theme="mono"]{
+ --ink:#171717;--ink-2:#303030;--paper:#f0f0f0;--paper-2:#e5e5e5;--white:#fff;
+ --muted:#666;--line:#c9c9c9;--teal:#292929;--teal-light:#e2e2e2;
+ --amber:#777;--amber-light:#d6d6d6;--blue:#999;
+}
+
+/* Midnight palette — backgrounds, typography, cards, controls and navigation. */
+:root[data-theme="midnight"] body{background:#101a27;color:#e9f0f5}
+:root[data-theme="midnight"] .site-header{background:#0b1420;color:#f4f7fa;border-color:#34485b}
+:root[data-theme="midnight"] .brand,:root[data-theme="midnight"] .nav a{color:#dce7ee}
+:root[data-theme="midnight"] .nav a:hover,:root[data-theme="midnight"] .nav a.active,:root[data-theme="midnight"] .nav a.nav-research{color:#58c8bd}
+:root[data-theme="midnight"] .nav a.nav-cv{border-color:#58c8bd;color:#9ce8df}
+:root[data-theme="midnight"] .header-links a{color:#e9f0f5;border-color:#607487}
+:root[data-theme="midnight"] .hero{background:#0b1420}
+:root[data-theme="midnight"] .hero-photo{background:radial-gradient(ellipse at 78% 42%,#1b596577,transparent 38%),linear-gradient(115deg,#0b1420 32%,#142b3c 100%)}
+:root[data-theme="midnight"] .focus-strip{background:#173b4b;color:#e9f0f5}
+:root[data-theme="midnight"] .section,:root[data-theme="midnight"] .about-section,:root[data-theme="midnight"] .projects-section,:root[data-theme="midnight"] .media-section{background:#101a27;color:#e9f0f5}
+:root[data-theme="midnight"] .skills-section{background:#142233;border-color:#34485b}
+:root[data-theme="midnight"] .section-heading h2,:root[data-theme="midnight"] .contact-inner h2{color:#f0f5f8}
+:root[data-theme="midnight"] .section-heading h2 span{color:#58c8bd}
+:root[data-theme="midnight"] .about-content p,:root[data-theme="midnight"] .section-intro{color:#a9bac9}
+:root[data-theme="midnight"] .about-content .lead{color:#e9f0f5}
+:root[data-theme="midnight"] .skill-card,:root[data-theme="midnight"] .project-card,:root[data-theme="midnight"] .media-card{background:#1b2b3c;border-color:#34485b;color:#e9f0f5}
+:root[data-theme="midnight"] .skill-card h3,:root[data-theme="midnight"] .project-card h3,:root[data-theme="midnight"] .project-card p{color:#e9f0f5}
+:root[data-theme="midnight"] .tags span{background:#253a4d;border-color:#425a70;color:#dbe7ee}
+:root[data-theme="midnight"] .timeline-item,:root[data-theme="midnight"] .education-list article,:root[data-theme="midnight"] .cert-list{border-color:#34485b;color:#e9f0f5}
+:root[data-theme="midnight"] .contact-section{background:#0b1420}
+:root[data-theme="midnight"] .footer{background:#080f18;color:#b8c7d2;border-color:#34485b}
+:root[data-theme="midnight"] .appearance-preview{background:#0b1420}
+
+/* Monochrome palette — deliberately neutral across every major section. */
+:root[data-theme="mono"] body{background:#f0f0f0;color:#171717}
+:root[data-theme="mono"] .site-header{background:#171717;color:#fff;border-color:#444}
+:root[data-theme="mono"] .brand,:root[data-theme="mono"] .nav a{color:#eee}
+:root[data-theme="mono"] .nav a:hover,:root[data-theme="mono"] .nav a.active,:root[data-theme="mono"] .nav a.nav-research{color:#fff;border-color:#aaa}
+:root[data-theme="mono"] .nav a.nav-cv{border-color:#aaa;color:#fff}
+:root[data-theme="mono"] .hero{background:#171717}
+:root[data-theme="mono"] .hero-photo{background:radial-gradient(ellipse at 78% 42%,#5558,transparent 38%),linear-gradient(115deg,#171717 32%,#303030 100%)}
+:root[data-theme="mono"] .focus-strip{background:#333;color:#fff}
+:root[data-theme="mono"] .section,:root[data-theme="mono"] .about-section,:root[data-theme="mono"] .projects-section,:root[data-theme="mono"] .media-section{background:#f0f0f0;color:#171717}
+:root[data-theme="mono"] .skills-section{background:#fff;border-color:#ccc}
+:root[data-theme="mono"] .section-heading h2,:root[data-theme="mono"] .contact-inner h2{color:#171717}
+:root[data-theme="mono"] .section-heading h2 span{color:#555}
+:root[data-theme="mono"] .about-content p,:root[data-theme="mono"] .section-intro{color:#555}
+:root[data-theme="mono"] .about-content .lead{color:#171717}
+:root[data-theme="mono"] .skill-card,:root[data-theme="mono"] .project-card,:root[data-theme="mono"] .media-card{background:#fff;border-color:#ccc;color:#171717}
+:root[data-theme="mono"] .skill-card h3,:root[data-theme="mono"] .project-card h3,:root[data-theme="mono"] .project-card p{color:#222}
+:root[data-theme="mono"] .tags span{background:#eee;border-color:#ccc;color:#333}
+:root[data-theme="mono"] .timeline-item,:root[data-theme="mono"] .education-list article,:root[data-theme="mono"] .cert-list{border-color:#ccc;color:#222}
+:root[data-theme="mono"] .contact-section{background:#222}
+:root[data-theme="mono"] .footer{background:#111;color:#ddd;border-color:#444}
+:root[data-theme="mono"] .appearance-preview{background:#222}
+
+/* V26 research page theme integration (its legacy inline styles are overridden here). */
+:root[data-theme="atelier"] body.research-page{background:#f5f1e8;color:#17212b}
+:root[data-theme="atelier"] .research-hero{background:radial-gradient(circle at 82% 25%,#c9d5ff99,transparent 34%),linear-gradient(135deg,#f5f1e8,#eae4d9);border-bottom:1px solid #d8d0c3}
+:root[data-theme="atelier"] .research-kicker{color:#3157d5}
+:root[data-theme="atelier"] .research-hero h1{color:#17212b}
+:root[data-theme="atelier"] .research-hero p{color:#596570}
+:root[data-theme="atelier"] .research-guidance{background:#fffdf8;border-color:#d8d0c3;border-left-color:#f06b42;color:#596570}
+:root[data-theme="atelier"] .research-guidance strong{color:#17212b}
+:root[data-theme="atelier"] .research-card{background:#fffdf8;border-color:#d8d0c3}
+:root[data-theme="atelier"] .research-domain,:root[data-theme="atelier"] .research-card summary,:root[data-theme="atelier"] .research-refs a{color:#3157d5}
+:root[data-theme="atelier"] .research-status{border-color:#d8d0c3;color:#52606c;background:#f5f1e8}
+:root[data-theme="atelier"] .research-card h2{color:#17212b}
+:root[data-theme="atelier"] .research-summary,:root[data-theme="atelier"] .research-detail{color:#596570}
+:root[data-theme="atelier"] .research-meta span{color:#52606c;background:#f1eee7;border-color:#ddd5c9}
+:root[data-theme="atelier"] .research-card details{border-color:#e2dbd0}
+:root[data-theme="atelier"] .research-detail h3{color:#d65330}
+:root[data-theme="atelier"] .research-footer{border-color:#d8d0c3;color:#68737c;background:#f5f1e8}
+:root[data-theme="midnight"] body.research-page{background:#101a27;color:#e9f0f5}
+:root[data-theme="midnight"] .research-hero{background:radial-gradient(circle at 82% 25%,#1b596577,transparent 34%),linear-gradient(135deg,#142b3c,#0b1420);border-color:#34485b}
+:root[data-theme="midnight"] .research-kicker,:root[data-theme="midnight"] .research-domain,:root[data-theme="midnight"] .research-card summary,:root[data-theme="midnight"] .research-refs a{color:#58c8bd}
+:root[data-theme="midnight"] .research-hero h1,:root[data-theme="midnight"] .research-card h2{color:#f0f5f8}
+:root[data-theme="midnight"] .research-hero p,:root[data-theme="midnight"] .research-summary,:root[data-theme="midnight"] .research-detail{color:#a9bac9}
+:root[data-theme="midnight"] .research-guidance,:root[data-theme="midnight"] .research-card{background:#1b2b3c;border-color:#34485b;color:#dce7ee}
+:root[data-theme="midnight"] .research-guidance strong,:root[data-theme="midnight"] .research-detail h3{color:#e6b96e}
+:root[data-theme="midnight"] .research-status,:root[data-theme="midnight"] .research-meta span{background:#253a4d;border-color:#425a70;color:#dce7ee}
+:root[data-theme="midnight"] .research-card details,:root[data-theme="midnight"] .research-footer{border-color:#34485b}
+:root[data-theme="midnight"] .research-footer{background:#0b1420;color:#a9bac9}
+:root[data-theme="mono"] body.research-page{background:#f0f0f0;color:#171717}
+:root[data-theme="mono"] .research-hero{background:linear-gradient(135deg,#f0f0f0,#ddd);border-color:#ccc}
+:root[data-theme="mono"] .research-kicker,:root[data-theme="mono"] .research-domain,:root[data-theme="mono"] .research-card summary,:root[data-theme="mono"] .research-refs a{color:#333}
+:root[data-theme="mono"] .research-hero h1,:root[data-theme="mono"] .research-card h2{color:#171717}
+:root[data-theme="mono"] .research-hero p,:root[data-theme="mono"] .research-summary,:root[data-theme="mono"] .research-detail{color:#555}
+:root[data-theme="mono"] .research-guidance,:root[data-theme="mono"] .research-card{background:#fff;border-color:#ccc;color:#222}
+:root[data-theme="mono"] .research-guidance strong,:root[data-theme="mono"] .research-detail h3{color:#222}
+:root[data-theme="mono"] .research-status,:root[data-theme="mono"] .research-meta span{background:#eee;border-color:#ccc;color:#333}
+:root[data-theme="mono"] .research-card details,:root[data-theme="mono"] .research-footer{border-color:#ccc}
+:root[data-theme="mono"] .research-footer{background:#e5e5e5;color:#555}
+
+
+/* V27 responsive header repair: preserve brand and keep navigation accessible. */
+@media (min-width:761px) and (max-width:1180px){
+  .site-header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 24px;height:auto;min-height:0;}
+  .site-header > .brand{display:inline-flex;align-items:center;flex:0 0 auto;min-width:max-content;visibility:visible;opacity:1;order:1;font-size:18px;}
+  .site-header > .header-links{display:flex;align-items:center;flex:0 0 auto;order:2;margin-left:auto;gap:8px;}
+  .site-header > .header-links a{display:grid;place-items:center;width:32px;height:32px;white-space:nowrap;}
+  .site-header > .nav{display:flex;position:static;order:3;flex:1 0 100%;width:100%;min-width:0;max-width:none;margin:0;padding:8px 0 2px;justify-content:center;align-items:center;flex-direction:row;flex-wrap:wrap;gap:8px 18px;border:0;background:transparent;overflow:visible;}
+  .site-header > .nav a{display:inline-flex;align-items:center;flex:0 0 auto;font-size:10px;line-height:1.35;white-space:nowrap;}
+  .site-header > .nav a.nav-research{max-width:none;text-align:center;padding:6px 0;}
+  .site-header > .menu-toggle{display:none;}
+}
+@media (min-width:1181px){
+  .site-header > .brand{display:inline-flex;flex:0 0 auto;min-width:max-content;visibility:visible;opacity:1;}
+  .site-header > .nav{min-width:0;}
+}
+@media (max-width:760px){
+  .site-header > .brand{display:inline-flex;flex:0 0 auto;min-width:max-content;visibility:visible;opacity:1;}
+  .site-header > .menu-toggle{display:block;flex:0 0 auto;margin-left:auto;}
+  .site-header > .nav{display:none;position:absolute;top:66px;left:0;right:0;order:initial;flex:initial;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:10px;padding:15px 20px 20px;background:#fffdf8;border-top:1px solid #d8d0c3;max-height:calc(100vh - 66px);overflow-y:auto;}
+  .site-header > .nav.open{display:flex;}
+  .site-header > .header-links{display:none;}
+}
+
+
+/* V28 readability pass: increase body and supporting text without changing compact navigation */
+body{font-size:17px;line-height:1.72}
+p{font-size:inherit}
+.section-kicker,.eyebrow,.section-label{font-size:13px}
+.section-title,.section-heading{line-height:1.2}
+.card p,.project-card p,.research-card p,.study-card p,.experience-card p,.education-card p{font-size:15.5px;line-height:1.65}
+.card small,.project-card small,.research-card small,.study-card small,.meta,.metadata,.date-label{font-size:12.5px}
+button,.button,.btn{font-size:14px}
+@media(max-width:760px){
+ body{font-size:16.5px;line-height:1.68}
+ .card p,.project-card p,.research-card p,.study-card p,.experience-card p,.education-card p{font-size:15px}
+}
+
+/* V30: the additional Certifications link must not compress the desktop header. */
+@media (min-width:1181px) and (max-width:1450px){
+  .site-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;height:auto;min-height:76px;padding-top:10px;padding-bottom:10px}
+  .site-header>.brand{order:1;flex:0 0 auto}
+  .site-header>.header-links{order:2;margin-left:auto;flex:0 0 auto}
+  .site-header>.nav{order:3;flex:1 0 100%;width:100%;margin:0;justify-content:center;flex-wrap:wrap;gap:8px 17px}
+}
+
+/* V32 — responsive header repair: keep brand, legible navigation and social links visible. */
+@media (min-width:761px) and (max-width:1500px){
+  .site-header,
+  .site-header.is-scrolled{
+    height:auto!important;min-height:112px;max-height:none;
+    display:grid!important;
+    grid-template-columns:minmax(max-content,1fr) auto;
+    grid-template-rows:auto auto;
+    align-items:center;column-gap:18px;row-gap:8px;
+    padding:10px clamp(22px,4vw,58px) 9px!important;
+  }
+  .site-header>.brand{grid-column:1;grid-row:1;display:inline-flex!important;align-items:center;justify-self:start;min-width:max-content;visibility:visible;opacity:1;font-size:21px;line-height:1.2}
+  .site-header>.header-links{grid-column:2;grid-row:1;display:flex!important;justify-self:end;align-items:center;margin:0;gap:9px}
+  .site-header>.header-links a{width:36px;height:36px;font-size:13px}
+  .site-header>.nav{grid-column:1/-1;grid-row:2;display:flex!important;position:static!important;width:100%;min-width:0;max-width:none;margin:0!important;padding:5px 0 1px!important;justify-content:center;align-items:center;flex-direction:row;flex-wrap:wrap;gap:8px clamp(13px,1.6vw,23px);overflow:visible;border:0;background:transparent}
+  .site-header>.nav a{display:inline-flex;align-items:center;flex:0 0 auto;font-size:12px!important;line-height:1.45;letter-spacing:.035em;white-space:nowrap;padding-top:4px;padding-bottom:4px}
+  .site-header>.nav a.nav-research{font-size:12px!important;max-width:none;padding:5px 0}
+  .site-header>.nav a.nav-cv{padding:7px 11px}
+  .site-header>.menu-toggle{display:none!important}
+}
+@media(min-width:1501px){
+ .site-header>.nav a{font-size:12px}
+}
+@media(max-width:760px){
+ .site-header,.site-header.is-scrolled{height:66px!important;min-height:66px}
+ .site-header>.nav{top:66px}
+ .site-header>.nav a{font-size:14px!important;line-height:1.5}
+}
+
+/* V33 — align brand, navigation and social controls to one predictable header grid */
+@media(min-width:761px) and (max-width:1500px){
+ .site-header,.site-header.is-scrolled{
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:42px 34px!important;
+  row-gap:5px!important;
+  min-height:91px!important;
+  padding-top:5px!important;padding-bottom:5px!important;
+ }
+ .site-header>.brand{align-self:center!important;justify-self:start!important}
+ .site-header>.header-links{align-self:center!important;justify-self:end!important}
+ .site-header>.nav{align-self:center!important;justify-content:center!important;gap:6px clamp(12px,1.45vw,20px)!important;padding:0!important}
+ .site-header>.nav a{font-size:11.5px!important;line-height:1.35!important}
+ .site-header>.nav a.nav-research{font-size:11.5px!important}
+}
+@media(min-width:1501px){
+ .site-header{padding-left:clamp(48px,6vw,96px)!important;padding-right:clamp(48px,6vw,96px)!important}
+}

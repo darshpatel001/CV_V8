@@ -1,0 +1,10 @@
+V30 — CERTIFICATIONS GALLERY
+
+- Added a dedicated Certifications tab to the public navigation.
+- Added a responsive certificate image gallery with title, issuer and date metadata.
+- Preserved the existing text-based certification records in data/portfolio.json and the generated CV.
+- Added a Certifications image management area to the Admin Panel.
+- Admin upload supports JPG, PNG and WEBP images, multiple files, visibility control, metadata editing and deletion.
+- Certificate images use the existing media upload/delete API and are stored in the media folder.
+- Added certificationMedia array to portfolio.json; existing certification entries were preserved.
+- Updated cache versions to V30.

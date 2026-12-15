@@ -1,0 +1,12 @@
+V40 — PCB THEME UI REPAIR
+
+Fixed from the user's V39 browser screenshot:
+- Removed literal escaped newline text (\\n\\n) accidentally emitted between head tags and displayed at the top-left of the page.
+- Reduced the PCB SVG linework and via-pad opacity and scaled the pattern up to reduce visual noise.
+- Removed duplicated hero circuit overlays so the page background and hero do not compete.
+- Rebalanced the hero background and architecture panel using darker, more opaque surfaces.
+- Fixed dark-on-dark node labels by enforcing readable white primary text and muted mint secondary text.
+- Reduced the central MCU glow and made the connection paths and lime highlights more restrained.
+- Improved Research page card contrast to match the corrected PCB palette.
+- Bumped public CSS/JS cache versions to V40.
+- Preserved project data, certification gallery, Admin Panel, theme choices, DP crop feature and generated monochrome CV.

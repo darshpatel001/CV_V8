@@ -1,0 +1,9 @@
+V39 — PCB CIRCUIT TEAL THEME
+
+- Added a custom repeating SVG PCB trace and via pattern based on the user's supplied reference screenshot.
+- Introduced PCB Circuit Teal theme: deep teal-green substrate, fine turquoise circuit traces and via pads, white typography and restrained lime highlights.
+- Applied the theme consistently to homepage, Research page and Project detail page, including translucent content surfaces so the circuit pattern remains visible.
+- Added PCB Circuit Teal to Admin Panel → Appearance → Website Theme.
+- Set PCB Circuit Teal as the selected default in portfolio.json.
+- Updated theme-init.js and main.js fallback to recognize/use the PCB theme while preserving Atelier, Midnight, Monochrome and Neo-Tech Light as selectable alternatives.
+- Left the generated monochrome CV and Admin Panel base appearance independent of the public-site theme.

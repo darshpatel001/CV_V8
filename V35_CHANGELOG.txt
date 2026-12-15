@@ -1,0 +1,14 @@
+V35 — LIGHT NEO-TECH + IoT ECOSYSTEM REDESIGN
+
+- Implemented the approved light white/graphite/electric-blue visual direction.
+- Reworked the homepage hero into a text-first engineering introduction with a connected-systems architecture map.
+- Added four keyboard-accessible, clickable IoT architecture nodes (MCU/DSP, industrial networks, IoT integration, HMI/OTA) with descriptive detail text.
+- Added subtle animated signal paths and orbit rings; animations respect prefers-reduced-motion.
+- Moved the profile photo slot into a dedicated profile card in the About section. Existing profilePhoto binding and Admin Panel photo upload are preserved.
+- Kept the portfolio data source, projects, skills, experience, education, certifications, media, Research page, project details, Admin Panel and dynamic monochrome CV.
+- Removed the avionics-style fabricated telemetry and numerical dashboard metrics; the new system map is a descriptive architecture visualization, not live device telemetry.
+- Applied the light visual system to the homepage, Research page and Project detail page.
+- Updated cache versions to V35.
+
+PROFILE PHOTO NOTE
+The V34 package's data/portfolio.json has profile.photo empty and media/ contains no uploaded profile image. The available Library image is a stylized/generated mockup or edited portrait, not a verified original portrait photograph. V35 therefore keeps the profile photo slot ready and shows the DP initials fallback until the owner uploads their actual photo in Admin Panel → Profile / Appearance → Profile Photo.

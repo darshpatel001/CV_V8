@@ -1,0 +1,10 @@
+V38 — RESEARCH PAGE LAYOUT AND NAVIGATION REPAIR
+
+- Fixed excessive vertical whitespace above the Research page hero by overriding the legacy inline 75–130px top padding.
+- Rebuilt the Research page header to match the homepage navigation, including Education, Certifications, Media and Contact links plus LinkedIn/GitHub/contact shortcuts.
+- Increased navigation text size and aligned brand, navigation and social links on desktop; tablet and mobile layouts wrap/scroll cleanly.
+- Reworked Research hero typography, spacing and decorative rings so decoration stays behind the content.
+- Reworked research content width, guidance panel and two-column cards with a one-column mobile breakpoint.
+- Added theme-specific palettes while keeping layout rules independent of theme-loading timing.
+- Windows Snip & Sketch notification visible in the supplied screenshot is an OS overlay, not a website element.
+- Preserved research data, portfolio data, Admin Panel, certification gallery and generated CV.

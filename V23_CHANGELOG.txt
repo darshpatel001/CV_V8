@@ -1,0 +1,28 @@
+DARSH PATEL PORTFOLIO — V23 FULL PACKAGE
+
+This is a complete standalone website package, including the Admin Panel and current portfolio JSON/media files.
+
+V23 changes:
+1. Rebuilt the CV print stylesheet around two explicit A4 page containers. Two-page mode prints page one and page two only; one-page mode hides page two. Print layout uses A4, zero margins, fixed page height and overflow containment to prevent content creating extra sheets.
+2. Reworked the main navigation and gave Research & Engineering Studies a distinct, visible navigation treatment. The research page remains a separate page at research.html.
+3. Replaced the previous dark navy/teal/amber site look with a new Atelier visual identity: warm ivory surfaces, cobalt blue, coral accents and editorial typography.
+4. Updated the Admin Panel to a matching light control-room style and added Appearance > Website theme controls. Theme selection is saved in data/portfolio.json and applied to the public home/research pages.
+5. Kept existing CV profile/length controls, project/research selection settings, shared JSON data and media directory.
+6. Kept the portfolio footer's Last updated date.
+
+INSTALL:
+- Extract the complete Darsh_Patel_Portfolio folder.
+- Run Start-Preview.bat (Python required).
+- Open the local URL shown in the terminal.
+- Admin Panel: /admin-local/
+- Research & Engineering Studies: /research.html
+- CV: /cv/
+
+PDF EXPORT:
+- Select Two pages in the CV Length control.
+- Print / Save PDF.
+- In the print dialog choose A4, Scale 100%, Margins None, and turn off browser headers/footers.
+- The CV uses two fixed A4 page containers in two-page mode. Check the preview before saving, especially if you have added unusually long custom content.
+
+DATA SAFETY:
+This full package includes the V22 data snapshot. If you have made newer edits after V22, back up your current data/portfolio.json and media/ folder first, then copy those updated files into this package after extraction. Do not replace the V23 code files with older versions.

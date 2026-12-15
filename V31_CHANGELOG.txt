@@ -1,0 +1,10 @@
+V31 — DYNAMIC CV CONTENT BALANCING
+
+- Reworked the generated CV into a content-balanced two-page layout.
+- Page 1 contains contact, education, technical expertise, professional profile, experience and a dynamically balanced share of selected projects.
+- Page 2 contains certifications and professional links in the sidebar, with remaining selected projects and research in the main column.
+- Project distribution is calculated from the selected projects' title, technologies and description lengths rather than a hard-coded 2/3 split.
+- Removed the old continuation-header structure; both pages use the same professional name/title header.
+- Increased CV typography and spacing for improved readability.
+- Preserved one-page/two-page selection, profile selection and dynamic portfolio.json source data.
+- Updated CV asset cache versions to V31.

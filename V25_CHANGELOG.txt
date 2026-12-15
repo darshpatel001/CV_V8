@@ -1,0 +1,11 @@
+V25 — GENERATED CV REBALANCE + ADMIN THEME CONTROL + NAVIGATION REPAIR
+
+- Repaired homepage navigation HTML; Research & Engineering Studies is additive
+  and Education remains independently visible.
+- Rebuilt CV page composition for two A4 pages with balanced sections.
+- Selected five embedded-focused projects already present in portfolio data.
+- Included current AMTECH R&D Embedded Systems Engineer entry without inventing
+  a start date or specific achievements.
+- Promoted the Website Theme selector to the top of Admin > Appearance & Hero.
+- Added clear theme cards and synchronized them with the dropdown.
+- Kept existing portfolio content, research, project media and local admin tools.
