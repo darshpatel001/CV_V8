@@ -1,11 +1,37 @@
-/* Set this to your deployed Cloudflare Worker URL. Keep the trailing slash off. */
-window.PORTFOLIO_API_BASE = 'https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev';
+
+/*
+ * Darsh Patel Portfolio Admin
+ * Cloudflare Worker API Configuration
+ */
+
+window.PORTFOLIO_API_BASE =
+  'https://cv-v8.darshpatel5092000.workers.dev';
+
 window.PORTFOLIO_API = async function(path, options = {}) {
   const base = String(window.PORTFOLIO_API_BASE || '').replace(/\/$/, '');
-  if (!base || base.includes('YOUR-WORKER-NAME')) throw new Error('Admin backend is not configured. Set PORTFOLIO_API_BASE in admin-local/api-config.js.');
+
+  if (!base) {
+    throw new Error('Admin backend URL is not configured.');
+  }
+
   const token = sessionStorage.getItem('darshAdminToken') || '';
+
   const headers = new Headers(options.headers || {});
-  if (token) headers.set('Authorization', 'Bearer ' + token);
-  if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
-  return fetch(base + path, { ...options, headers, mode: 'cors', cache: 'no-store' });
+
+  if (token) {
+    headers.set('Authorization', 'Bearer ' + token);
+  }
+
+  if (options.body && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  const response = await fetch(base + path, {
+    ...options,
+    headers,
+    mode: 'cors',
+    cache: 'no-store'
+  });
+
+  return response;
 };
