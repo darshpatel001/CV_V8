@@ -4,7 +4,7 @@ compatibility_date = "2026-12-18"
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGIN = "https://darshpatel001.github.io/CV_V8"
+ALLOWED_ORIGIN = "https://darshpatel001.github.io"
 GITHUB_OWNER = "darshpatel001"
 GITHUB_REPO = "CV_V8"
 GITHUB_BRANCH = "main"
