@@ -1,0 +1,25 @@
+CV_V8 Cloudflare configuration audit
+
+Changes in this corrected package:
+1. Removed the plaintext GITHUB_TOKEN value from cloudflare-worker/wrangler.toml.
+   Store the replacement token only as a Cloudflare Worker secret.
+2. Corrected deployment instructions to target darshpatel001/CV_V8 and the
+   /CV_V8/ GitHub Pages path, matching this repository's README and Worker vars.
+3. Kept the existing admin API URL in admin-local/api-config.js. Verify it matches
+   the exact workers.dev URL shown in your Cloudflare dashboard / Wrangler deploy output.
+
+IMPORTANT SECURITY ACTION:
+The token previously embedded in wrangler.toml must be revoked. Do not reuse it.
+Generate a new fine-grained token restricted to CV_V8 with Contents: Read and write,
+then run: npx wrangler secret put GITHUB_TOKEN
+
+Worker secrets also required:
+SESSION_SECRET
+ADMIN_PASSWORD_SALT
+ADMIN_PASSWORD_HASH
+
+Non-secret Worker vars in wrangler.toml:
+ALLOWED_ORIGIN=https://darshpatel001.github.io
+GITHUB_OWNER=darshpatel001
+GITHUB_REPO=CV_V8
+GITHUB_BRANCH=main

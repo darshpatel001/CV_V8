@@ -3,15 +3,15 @@
 This release removes Python from the live admin workflow. GitHub Pages serves the portfolio and admin UI; a Cloudflare Worker (JavaScript) handles login, sessions and authenticated GitHub writes.
 
 ## 1. Publish the website
-1. Extract this folder and upload/commit its contents to `darshpatel001/cv` on branch `main`.
+1. Extract this folder and upload/commit its contents to `darshpatel001/CV_V8` on branch `main`.
 2. Keep GitHub Pages configured to publish from `main` / root.
-3. The site URL remains `https://darshpatel001.github.io/cv/`.
+3. The site URL remains `https://darshpatel001.github.io/CV_V8/`.
 
 ## 2. Create a GitHub token
 1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
-2. Resource owner: `darshpatel001`; repository access: only `cv`.
+2. Resource owner: `darshpatel001`; repository access: only `CV_V8`.
 3. Repository permissions: **Contents: Read and write**. No other permissions.
-4. Copy the token once. Never put it in this repository or any browser JavaScript.
+4. Copy the token once. Never put it in this repository, `wrangler.toml`, or browser JavaScript. The repository configuration intentionally contains no GitHub token; add it only with `wrangler secret put GITHUB_TOKEN`.
 
 ## 3. Deploy the Worker (free tier)
 Install Node.js (LTS) on your PC if it is not already installed. This is only a one-time deployment tool; it is not a server you must keep running. No Python is used.
@@ -46,7 +46,7 @@ Deploy:
 npx wrangler deploy
 ```
 
-Copy the resulting `https://...workers.dev` URL.
+Copy the exact `https://...workers.dev` URL printed by Wrangler. Confirm that the Worker is named `cv-v8` (or update the API URL below if you chose another name).
 
 ## 4. Connect Admin Panel to Worker
 Edit `admin-local/api-config.js` and replace the placeholder with your deployed Worker URL:
@@ -59,7 +59,7 @@ Commit and push this one file. Wait for GitHub Pages to publish.
 
 ## 5. Admin access
 Open:
-`https://darshpatel001.github.io/cv/admin-local/login.html`
+`https://darshpatel001.github.io/CV_V8/admin-local/login.html`
 
 Login session is stored in `sessionStorage` and expires after 8 hours. Sign out clears it. Admin write operations go through the Worker; public pages remain static.
 
