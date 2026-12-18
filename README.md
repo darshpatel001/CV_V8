@@ -13,8 +13,8 @@ A responsive embedded-systems engineering portfolio with a content-management da
 Follow [`DEPLOY_GITHUB_PAGES_CLOUDFLARE.md`](DEPLOY_GITHUB_PAGES_CLOUDFLARE.md). It explains the one-time Cloudflare Worker deployment, GitHub fine-grained token, password verifier generation and Admin API URL configuration.
 
 ## URLs
-- Portfolio: https://darshpatel001.github.io/cv/
-- Admin login: https://darshpatel001.github.io/cv/admin-local/login.html
+- Portfolio: https://darshpatel001.github.io/CV_V8/
+- Admin login: https://darshpatel001.github.io/CV_V8/admin-local/login.html
 
 ## Important security notes
 - Never commit GitHub tokens, session secrets, password hashes or salts.
