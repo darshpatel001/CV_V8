@@ -1,0 +1,8 @@
+V52.13 — Blog and technical studies consolidated
+
+- Public navigation label is Blog (replaces Journal).
+- Blog page is the single public destination for blog articles, technical studies and engineering research.
+- The Blog listing continues to combine data.blog and enabled data.research entries in one feed.
+- Removed the standalone research.html page and its page-only stylesheet.
+- Admin retains the technical study editor within the Blog content management area; research records remain editable and can also be included in the CV.
+- Updated Admin wording so study visibility refers to the Blog page.

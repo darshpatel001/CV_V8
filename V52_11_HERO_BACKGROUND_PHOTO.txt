@@ -1,0 +1,7 @@
+V52.11 — Hero background photo update
+
+- Selected the uploaded industrial electronics laboratory photo (1344x756) as the homepage hero background.
+- Added it at assets/backgrounds/embedded-engineering-lab.webp.
+- Updated appearance.slides and fallback hero carousel to use this image as a single background slide.
+- Set overlay opacity to 48% so the laboratory remains visible while foreground text stays readable.
+- Other uploaded chip images were not used.

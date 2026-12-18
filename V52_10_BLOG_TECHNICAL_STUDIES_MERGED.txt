@@ -1,0 +1,8 @@
+V52.10 — Unified Engineering Journal
+
+- Blog listing now combines published blog articles and enabled technical research/study entries from data/portfolio.json.
+- Technical studies use the same card grid as blog articles, with domain, status, update date and expandable scope/findings/next-steps/reference details.
+- Existing blog article detail pages and blog data model are preserved.
+- Legacy research.html redirects to blog.html#technical-studies.
+- Admin data remains separated by content type (blog and research) so existing editors are not broken; both appear together on the public Journal page.
+- Navigation label changed from Blog to Journal.

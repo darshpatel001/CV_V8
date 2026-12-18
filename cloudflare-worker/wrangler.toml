@@ -1,0 +1,10 @@
+name = "darsh-portfolio-admin"
+main = "src/index.js"
+compatibility_date = "2026-12-18"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://darshpatel001.github.io"
+GITHUB_OWNER = "darshpatel001"
+GITHUB_REPO = "cv"
+GITHUB_BRANCH = "main"

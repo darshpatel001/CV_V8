@@ -1,0 +1,10 @@
+V52.8 – Engineering Background Refresh
+
+Replaced the previous generic/amber SVG hero backgrounds with five original, portfolio-relevant vector scenes:
+- DSP real-time control loop
+- MCU / embedded architecture
+- Power electronics switching topology
+- Industrial Ethernet topology
+- Signal analysis / oscilloscope waveform
+
+All visuals use the existing navy, cyan and teal palette and are intentionally low-contrast behind hero content. Updated homepage, Admin defaults and portfolio.json slide paths. Removed the obsolete background SVGs. Updated the PCB decorative pattern to the portfolio palette.

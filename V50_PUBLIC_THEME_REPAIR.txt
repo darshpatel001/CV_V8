@@ -1,0 +1,9 @@
+V50 — PUBLIC LIGHT / DARK NAVY THEME REPAIR
+
+- Implemented real Light and Dark Navy theme styling for the Felipe-inspired public homepage.
+- Added readable light/dark treatment for navigation, hero overlays, typography, sections, cards, filters, forms, contact area, and project detail modal.
+- Kept the four composition layouts independent of colour themes.
+- Theme bootstrap now accepts only Light and Dark Navy, defaults safely to Dark Navy, and runs before the first stylesheet paint.
+- Added the shared theme bootstrap to project, blog, and blog-post pages.
+- Added matching theme treatment to the Admin Appearance hero preview; selecting a theme updates that preview immediately.
+- Preserved the existing dynamic monochrome CV and existing portfolio data/media.

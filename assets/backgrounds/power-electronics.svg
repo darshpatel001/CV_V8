@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081522"/><stop offset=".55" stop-color="#0b1b2b"/><stop offset="1" stop-color="#10263a"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#38bdf8" stop-opacity=".19"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="trace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38bdf8" stop-opacity=".05"/><stop offset=".5" stop-color="#38bdf8" stop-opacity=".42"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".14"/></linearGradient>
+ <pattern id="microgrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#7dd3fc" stroke-opacity=".045" stroke-width="1"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#base)"/><rect width="1920" height="1080" fill="url(#microgrid)"/>
+<ellipse cx="1500" cy="520" rx="700" ry="650" fill="url(#glow)"/>
+<g stroke="url(#trace)" stroke-width="4" stroke-linecap="round" fill="none" opacity=".78">
+<path d="M1120 190H1770M1120 890H1770M1200 190V330M1450 190V330M1700 190V330M1200 750V890M1450 750V890M1700 750V890"/>
+<path d="M1200 330V420M1450 330V420M1700 330V420M1200 660V750M1450 660V750M1700 660V750"/>
+</g>
+<g fill="#102a40" stroke="#38bdf8" stroke-opacity=".7" stroke-width="3">
+<rect x="1135" y="420" width="130" height="240" rx="12"/><rect x="1385" y="420" width="130" height="240" rx="12"/><rect x="1635" y="420" width="130" height="240" rx="12"/>
+</g>
+<g stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" opacity=".65"><path d="M1165 470l70 70-70 70M1415 470l70 70-70 70M1665 470l70 70-70 70"/></g>
+<g stroke="#38bdf8" stroke-width="3" stroke-opacity=".6" fill="none"><path d="M1070 540h65M1265 540h120M1515 540h120M1765 540h90"/><path d="M1090 970h100l20-30 20 60 20-60 20 60 20-30h130"/></g>
+<g fill="#38bdf8" opacity=".72"><circle cx="1200" cy="190" r="8"/><circle cx="1450" cy="190" r="8"/><circle cx="1700" cy="190" r="8"/></g></svg>

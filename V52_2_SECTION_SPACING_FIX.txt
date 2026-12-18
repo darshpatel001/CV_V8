@@ -1,0 +1,5 @@
+V52.2 section spacing fix
+- Reduced top padding in the Tech Stack section.
+- Tightened Experience timeline date/card columns and horizontal gap.
+- Slightly reduced timeline card padding and row spacing.
+- Preserved existing theme colors, typography, card styling, content, and responsive layout.

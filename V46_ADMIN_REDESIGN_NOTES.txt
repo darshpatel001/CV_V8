@@ -1,0 +1,9 @@
+V46 — ADMIN PANEL REDESIGN
+
+- Reworked Admin Panel visual hierarchy: cleaner header, wider workspace, consistent surfaces, improved forms, navigation and responsive behaviour.
+- Added persistent Admin Panel appearance toggle: Light / Dark Navy. This is an Admin-only preference stored in the browser and does not modify public site theme.
+- Reduced public website colour theme choices in Admin → Appearance to exactly two: Light and Dark Navy.
+- Existing legacy theme values (PCB, Atelier, Monochrome, etc.) are normalized to Dark Navy when loading portfolio data.
+- Kept the four website layout choices independent of the two colour themes.
+- Preserved all Admin sections and existing CRUD/upload workflows.
+- Default public theme normalized to Dark Navy.

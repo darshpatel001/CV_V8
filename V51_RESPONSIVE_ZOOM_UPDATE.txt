@@ -1,0 +1,15 @@
+V51 — FLUID PAGE SIZE / BROWSER ZOOM RESPONSIVENESS
+
+The portfolio uses fluid sizing and viewport-based breakpoints so its layout adapts when the browser zoom changes the available CSS viewport width.
+
+Updated:
+- Main homepage: hero, nav, sections, grids, buttons, cards, image/media and project dialog.
+- Research & Engineering Studies page.
+- Project detail page.
+- Blog listing and blog post pages.
+- Admin Panel: responsive header, side navigation becomes a horizontal tab strip at narrower widths, panels and forms reflow.
+- CV screen view: fluid width and stacked columns on narrow screens.
+
+The CV's print stylesheet remains A4-oriented so browser zoom responsiveness does not change printed page dimensions.
+
+Validation completed: JS syntax, HTML parsing, CSS parsing, viewport metadata and ZIP integrity. Actual visual testing at multiple browser zoom levels should be done in a desktop browser.

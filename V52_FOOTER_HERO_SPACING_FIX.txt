@@ -1,0 +1,8 @@
+V52 — FOOTER BRAND / HERO SPACING / TYPOGRAPHY
+
+- Removed the decorative // prefix from the footer brand; header brand remains unchanged.
+- Increased footer brand, tagline, location, focus labels, social links and copyright typography.
+- Rebalanced footer columns and responsive stacking so the footer content uses the available width.
+- Reduced excessive top padding and minimum height in the homepage hero to bring the introduction closer to the navigation.
+- Increased hero heading, role, description, greeting and button typography.
+- Preserved V51 fluid responsive behaviour and Light / Dark Navy theme support.

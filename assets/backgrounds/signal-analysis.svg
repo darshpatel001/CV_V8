@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081522"/><stop offset=".55" stop-color="#0b1b2b"/><stop offset="1" stop-color="#10263a"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#38bdf8" stop-opacity=".19"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="trace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38bdf8" stop-opacity=".05"/><stop offset=".5" stop-color="#38bdf8" stop-opacity=".42"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".14"/></linearGradient>
+ <pattern id="microgrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#7dd3fc" stroke-opacity=".045" stroke-width="1"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#base)"/><rect width="1920" height="1080" fill="url(#microgrid)"/>
+<ellipse cx="1500" cy="520" rx="700" ry="650" fill="url(#glow)"/>
+<g fill="#0d2234" stroke="#38bdf8" stroke-opacity=".45" stroke-width="2"><rect x="1060" y="210" width="760" height="650" rx="24"/></g>
+<g stroke="#7dd3fc" stroke-opacity=".16" stroke-width="1"><path d="M1120 290H1760M1120 390H1760M1120 490H1760M1120 590H1760M1120 690H1760M1120 790H1760"/><path d="M1200 260V820M1300 260V820M1400 260V820M1500 260V820M1600 260V820M1700 260V820"/></g>
+<g fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"><path d="M1120 480h45l25-100 45 200 45-200 45 200 45-100h60l25-100 45 200 45-200 45 200 45-100h80"/></g>
+<g fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M1120 680h40v-100h80v100h80v-100h80v100h80v-100h80v100h80v-100h80v100h40"/></g>
+<g fill="#38bdf8" opacity=".75"><circle cx="1260" cy="480" r="7"/><circle cx="1500" cy="480" r="7"/><circle cx="1740" cy="480" r="7"/></g></svg>

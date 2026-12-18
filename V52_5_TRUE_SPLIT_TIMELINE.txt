@@ -1,0 +1,3 @@
+V52.5 — True split experience timeline
+
+Replaced the experience section layout with a desktop organisation-card | central timeline axis | duration-and-achievements-card structure. Mobile stacks organisation, duration and achievements in that order. Expanded Admin Panel fields for logo, fallback text, domain, location, description and newline-separated achievements. Preserved existing theme and unrelated sections.

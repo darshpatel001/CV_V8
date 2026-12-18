@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b1623">
+  <title>Admin Login · Darsh Patel</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 15% 0,#183b55,transparent 42%),#0b1623;color:#eaf4ff;font:15px Inter,system-ui,sans-serif}
+    .card{width:min(92vw,420px);padding:34px;border:1px solid rgba(56,189,248,.25);border-radius:18px;background:#112236;box-shadow:0 24px 70px #0008}
+    small{color:#38bdf8;letter-spacing:.16em;font:11px monospace}
+    h1{margin:12px 0 8px;font-size:28px}
+    p{color:#a9bfd4;line-height:1.6}
+    label{display:block;margin:24px 0 8px;font-size:12px;color:#a9bfd4}
+    input{width:100%;padding:14px;border:1px solid #34516a;border-radius:9px;background:#0b1623;color:#eaf4ff;font-size:16px}
+    button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:9px;background:#38bdf8;color:#082033;font-weight:800;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}
+    #error{min-height:22px;color:#fda4af;font-size:13px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <small>PORTFOLIO STUDIO / PRIVATE ACCESS</small>
+    <h1>Admin sign in</h1>
+    <p>Sign in to manage portfolio content, technical studies, media and settings.</p>
+    <form id="login">
+      <label for="password">ADMIN PASSWORD</label>
+      <input id="password" type="password" autocomplete="current-password" required autofocus>
+      <button id="submit" type="submit">Sign in securely</button>
+      <div id="error" role="alert" aria-live="polite"></div>
+    </form>
+  </main>
+  <script src="./api-config.js"></script>
+  <script src="./login.js" defer></script>
+</body>
+</html>

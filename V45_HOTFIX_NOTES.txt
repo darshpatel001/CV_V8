@@ -1,0 +1,15 @@
+V45 HOTFIX — EMPTY PROJECT MODAL ON INITIAL PAGE LOAD
+
+Cause:
+The project-detail overlay has the HTML `hidden` attribute, but its author CSS sets
+`.project-detail-overlay { display: grid; }`. Author CSS overrides the browser's
+default hidden rendering, so the empty placeholder dialog was visible immediately.
+
+Fix:
+Added an explicit `[hidden] { display: none !important; }` rule, including the
+project detail overlay and project source link. The modal remains available to
+JavaScript when a project is intentionally opened.
+
+Also bumped the redesign stylesheet cache key to v45.
+
+No portfolio data, project records, media, Admin Panel or CV content was changed.

@@ -1,0 +1,15 @@
+V52.15 — Rich editorial Blog and engineering-study media
+
+- Added category selection for technical studies in Admin.
+- Added cover image upload/path field for studies.
+- Added full Markdown study body field.
+- Added multi-file study media uploader for JPG/PNG/WebP/GIF, MP4/WebM and PDF; uploads insert Markdown references into the study body.
+- Public Blog study cards show cover images and expandable full study content with diagrams, GIFs, videos and PDF/reference links.
+- Improved rich-content typography, image sizing, video controls and mobile responsiveness.
+- Existing blog article editor media upload remains supported.
+
+Supported Markdown examples:
+![Board photo](media/board.webp)
+![Logic capture](media/can-frame.gif)
+![video](media/demo.mp4)
+[Download datasheet](media/datasheet.pdf)

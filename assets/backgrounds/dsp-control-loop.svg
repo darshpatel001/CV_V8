@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081522"/><stop offset=".55" stop-color="#0b1b2b"/><stop offset="1" stop-color="#10263a"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#38bdf8" stop-opacity=".19"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="trace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38bdf8" stop-opacity=".05"/><stop offset=".5" stop-color="#38bdf8" stop-opacity=".42"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".14"/></linearGradient>
+ <pattern id="microgrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#7dd3fc" stroke-opacity=".045" stroke-width="1"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#base)"/><rect width="1920" height="1080" fill="url(#microgrid)"/>
+<ellipse cx="1500" cy="520" rx="700" ry="650" fill="url(#glow)"/>
+<g opacity=".78" stroke="url(#trace)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1060 170H1320V310H1510V430H1830M1060 250H1240V390H1450V520H1830M1060 730H1300V610H1510V700H1830"/>
+<path d="M1120 870H1330V760H1510V850H1830M1190 80V210H1390V290H1590V360H1830"/>
+</g>
+<g stroke="#38bdf8" stroke-opacity=".58" fill="#102a40"><rect x="1300" y="380" width="270" height="180" rx="18" stroke-width="2"/><rect x="1360" y="430" width="150" height="80" rx="8" stroke="#2dd4bf" stroke-opacity=".7"/><path d="M1330 405h-55m295 0h55M1330 535h-55m295 0h55M1340 380v-35m190 35v-35M1340 560v35m190-35v35" stroke-width="3"/></g>
+<g stroke="#2dd4bf" stroke-width="3" stroke-opacity=".55" fill="none"><path d="M1080 650h65l20-35 28 70 28-70 28 70 28-35h95"/><path d="M1580 220h40v-40h45v80h45v-40h80"/></g>
+<g fill="#38bdf8" opacity=".72"><circle cx="1300" cy="380" r="7"/><circle cx="1570" cy="560" r="7"/><circle cx="1830" cy="430" r="7"/></g></svg>

@@ -1,0 +1,16 @@
+V44 — FELIPE CORDERO-INSPIRED DARK PORTFOLIO REDESIGN
+
+- Rebuilt the public homepage structure rather than recolouring the old IoT architecture landing page.
+- Added fixed dark navigation in the requested nine-item order. Removed public Research and Media navigation tabs.
+- Added a cinematic photographic engineering hero with circular profile image/fallback, professional introduction, location, social links and action buttons.
+- Rebuilt About as two professional cards and retained dynamic quick facts.
+- Refreshed Skills and added a Tech Stack section generated from the existing Admin-managed Skills groups.
+- Refreshed project gallery cards and added first-media thumbnails where project media exists; retained dedicated project detail routes.
+- Added a CV section with the dynamic monochrome CV preview and resume PDF download.
+- Combined Education and Certifications into one section and kept the certificate gallery in that section.
+- Added a functional contact form that opens a prefilled email draft in the visitor's email application.
+- Added dedicated Blog listing and individual article pages.
+- Added Admin Panel Blog CRUD with draft/publish state, cover upload, article media upload and Markdown body. Only published posts are public; no fake articles were inserted.
+- Added PDF upload support to the local media API for project and certificate documentation.
+- Preserved the existing JSON data, Admin Panel, profile photo upload/crop, project media management, research data, backup flow, and GitHub Pages-oriented public file structure.
+- Preserved existing content counts: 10 projects, 5 skills groups, 4 experience entries, 3 education entries, 10 certifications.

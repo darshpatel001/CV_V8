@@ -1,0 +1,6 @@
+V53.0 — Python-free GitHub Pages Admin
+- Fixed login script path and made all admin scripts use relative paths for GitHub Pages project hosting.
+- Added Cloudflare Worker JavaScript API for PBKDF2 password verification, signed sessions, portfolio JSON writes, media uploads/deletes and resume uploads.
+- Added browser-based PBKDF2 password verifier generator.
+- Added deployment instructions.
+- No Python is required for the live site or admin workflow.

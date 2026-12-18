@@ -1,0 +1,11 @@
+V52.7 — GLOBAL THEME CONSISTENCY AND CONTRAST FIX
+
+- Added a shared theme compatibility stylesheet to index, blog, blog-post, project and research pages.
+- Blog listing and article pages now style the header, hero, content area, cards and footer from the same saved data-theme value used by the homepage.
+- Fixed light-theme contrast on the Tech Stack section so dark headings are no longer placed over a dark background.
+- Added explicit light/dark text, card, form-label, input and placeholder colors for the Contact section.
+- Added explicit readable text and surface colors for blog empty states, cards, post headings, article body and blockquotes.
+- Bumped theme-init and stylesheet cache versions to 52.7.
+- No portfolio content or Admin Panel data was changed in this patch.
+
+Validation: HTML parser, CSS presence checks, and ZIP integrity check passed. Live browser testing was not performed.

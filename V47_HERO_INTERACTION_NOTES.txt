@@ -1,0 +1,8 @@
+V47 — HERO INTERACTION & BRAND CLEANUP
+
+- Added subtle pointer-responsive parallax to the homepage hero background only. Hero copy, portrait, buttons and navigation remain stationary for readability.
+- Respects touch devices and prefers-reduced-motion.
+- Removed the decorative // mark from the public site brand across homepage, research, project and blog pages.
+- Added a narrowly scoped cleanup for an accidental leading text node containing escaped newline markers.
+- Updated public page stylesheet cache versions to V47.
+- No portfolio data, project content, media, Admin Panel workflows, CV content, or public theme choices were intentionally changed.

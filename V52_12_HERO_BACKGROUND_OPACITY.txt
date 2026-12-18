@@ -1,0 +1,5 @@
+V52.12 — Hero background visibility adjustment
+
+- Reduced the hero image dark overlay from 48% to 18%.
+- Lowered the JavaScript overlay clamp minimum from 25% to 8%, so future Admin settings below 25% are respected.
+- Kept the industrial electronics laboratory background and all other V52.11 content unchanged.

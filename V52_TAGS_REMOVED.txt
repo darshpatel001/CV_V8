@@ -1,0 +1,6 @@
+V52 RESTORE — FLOATING PROFILE TAGS REMOVED
+
+Base: Darsh_Patel_Portfolio_V52_Hero_Footer_Refinement.zip
+
+Preserved the V52 hero/footer layout, typography, spacing, light/dark themes, responsive sizing, portfolio data, Admin Panel, certification gallery and dynamic monochrome CV.
+Removed the floating UART / MCU / IoT orbit tag feature and its Admin editor controls. The employment-status badge and its Admin controls remain.
