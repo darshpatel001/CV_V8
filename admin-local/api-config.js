@@ -4,7 +4,7 @@
  * Cloudflare Worker API Configuration
  */
 
-window.PORTFOLIO_API_BASE = 'https://cv-v8.darshpatel5092000.workers.dev';
+window.PORTFOLIO_API_BASE = 'https://cv-v8.darshpatel15092000.workers.dev';
 
 window.PORTFOLIO_API = async function(path, options = {}) {
   const base = String(window.PORTFOLIO_API_BASE || '').replace(/\/$/, '');
