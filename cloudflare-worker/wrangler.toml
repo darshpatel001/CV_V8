@@ -1,4 +1,4 @@
-name = "cv-v8"
+name = "cv-v8-api"
 main = "src/index.js"
 compatibility_date = "2026-12-18"
 workers_dev = true
