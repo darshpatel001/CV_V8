@@ -9,7 +9,7 @@
     "github": "https://github.com/darshpatel001",
     "description": "Electronics and Communication Engineering graduate focused on embedded systems, IoT and firmware development. I enjoy building reliable hardware-software solutions, developing microcontroller applications and connecting devices through practical communication interfaces.",
     "resume": "files/Darsh_Patel_Resume.pdf",
-    "photo": "",
+    "photo": "media/73ef8fd65d204af4.jpeg",
     "heroTags": [
       {
         "label": "UART",
@@ -61,7 +61,8 @@
       "title": "Image Steganography using LSB Encoding & Decoding",
       "description": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
       "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
-      "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C"
+      "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
+      "media": []
     },
     {
       "category": "c",
@@ -69,7 +70,8 @@
       "title": "Address Book Contact Log",
       "description": "Console-based contact manager with add, search, edit, delete, display, sort and file-based persistence features.",
       "technologies": "Advanced C · Structures · File handling · Dynamic memory",
-      "url": "https://github.com/darshpatel001/AddressBook_Management_System_C"
+      "url": "https://github.com/darshpatel001/AddressBook_Management_System_C",
+      "media": []
     },
     {
       "category": "c",
@@ -77,7 +79,8 @@
       "title": "Arbitrary Precision Calculator",
       "description": "Arithmetic calculator for integers beyond native data type limits using doubly linked lists. Supports addition, subtraction, multiplication and division.",
       "technologies": "Advanced C · Doubly linked list · DSA",
-      "url": "https://github.com/darshpatel001/Arbitrary_Precision_Calculator_Using_DLL_C"
+      "url": "https://github.com/darshpatel001/Arbitrary_Precision_Calculator_Using_DLL_C",
+      "media": []
     },
     {
       "category": "c",
@@ -85,7 +88,8 @@
       "title": "Inverted Search Engine",
       "description": "Built an inverted index to search words across multiple files using hashing and linked-list data structures.",
       "technologies": "Advanced C · Hash tables · Linked lists · File handling",
-      "url": "https://github.com/darshpatel001/Inverted_Search_Using_Data_Structures_C"
+      "url": "https://github.com/darshpatel001/Inverted_Search_Using_Data_Structures_C",
+      "media": []
     },
     {
       "category": "embedded",
@@ -93,7 +97,8 @@
       "title": "Car Black Box",
       "description": "Automotive event logger on PIC16F877A, recording events with timestamps and speed information using RTC and EEPROM storage.",
       "technologies": "PIC16F877A · EEPROM · RTC · I²C · UART · ADC",
-      "url": "https://github.com/darshpatel001/Car_Black_Box_PIC16F877A"
+      "url": "https://github.com/darshpatel001/Car_Black_Box_PIC16F877A",
+      "media": []
     },
     {
       "category": "embedded",
@@ -101,7 +106,8 @@
       "title": "Microwave Oven Simulator",
       "description": "Simulated microwave, grill and convection modes with timer-based cooking control, keypad input and character LCD.",
       "technologies": "PIC16F877A · CLCD · Matrix keypad · Timers",
-      "url": "https://github.com/darshpatel001/Microwave_Oven_Simulator_PIC16F877A"
+      "url": "https://github.com/darshpatel001/Microwave_Oven_Simulator_PIC16F877A",
+      "media": []
     },
     {
       "category": "iot",
@@ -109,7 +115,8 @@
       "title": "Home Automation using Firebase",
       "description": "ESP32-based dual-mode home automation with offline local control, remote control through Firebase Realtime Database and environmental monitoring.",
       "technologies": "ESP32 · Embedded C/C++ · Firebase · Wi-Fi · DHT11/22",
-      "url": "https://github.com/darshpatel001/Smart_Home_Automation_ESP32_Firebase"
+      "url": "https://github.com/darshpatel001/Smart_Home_Automation_ESP32_Firebase",
+      "media": []
     },
     {
       "category": "embedded",
@@ -117,7 +124,8 @@
       "title": "I²C Smart Switch Module — WCH32V003",
       "description": "Developed an I²C slave relay module that communicates with an external master controller to control multiple relay outputs.",
       "technologies": "WCH32V003 · Embedded C · Relay · I²C slave",
-      "url": "https://github.com/darshpatel001/I2C_Smart_Switch_Module_WCH32V003"
+      "url": "https://github.com/darshpatel001/I2C_Smart_Switch_Module_WCH32V003",
+      "media": []
     },
     {
       "category": "embedded",
@@ -125,7 +133,8 @@
       "title": "Smart Capacitive Touch Module — WCH32V003",
       "description": "Designed a TTP223 capacitive touch module that reports touch status over I²C slave communication, including interrupt-driven communication.",
       "technologies": "WCH32V003 · TTP223 · Embedded C · I²C",
-      "url": "https://github.com/darshpatel001/I2C_Smart_Capacitive_Touch_Module_CH32V003"
+      "url": "https://github.com/darshpatel001/I2C_Smart_Capacitive_Touch_Module_CH32V003",
+      "media": []
     },
     {
       "category": "embedded",
@@ -133,7 +142,8 @@
       "title": "Wireless Token System",
       "description": "Wireless queue token management and customer notification system connecting controller and display units.",
       "technologies": "Embedded C · STM8 · NRF24LNA · LCD · 7-segment · P10",
-      "url": "https://github.com/darshpatel001/Wireless_Token_Display_System_STM8_NRF24"
+      "url": "https://github.com/darshpatel001/Wireless_Token_Display_System_STM8_NRF24",
+      "media": []
     }
   ],
   "skills": [
@@ -366,7 +376,8 @@
       }
     ],
     "siteTheme": "midnight",
-    "siteLayout": "split"
+    "siteLayout": "split",
+    "profilePhotoZoom": 1
   },
   "research": [
     {
