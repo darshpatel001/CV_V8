@@ -218,3 +218,51 @@ html[data-theme="light"] .blog-quick-link{color:#075985!important;background:#e8
 .post-body .mermaid{max-width:100%;}
 @media(max-width:900px){.blog-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important}.blog-card{max-width:none}}
 @media(max-width:650px){.blog-grid{grid-template-columns:1fr!important}.blog-card{max-width:none}.blog-quick-link{padding:7px 9px!important}}
+
+
+/* V55.2 — precise blog toolbar, card scale, and title contrast repair */
+html[data-theme="midnight"] .blog-toolbar .blog-search{
+  width:min(100%,620px)!important; min-height:46px!important;
+  display:flex!important; align-items:center!important; gap:10px!important;
+  padding:0 14px!important; box-sizing:border-box!important;
+  background:#14283a!important; border:1px solid #35536b!important;
+  border-radius:10px!important; color:#9fb6c9!important; box-shadow:none!important;
+}
+html[data-theme="midnight"] .blog-toolbar .blog-search span{
+  display:inline-flex!important; flex:0 0 auto!important;
+  align-items:center!important; justify-content:center!important;
+  width:20px!important; height:20px!important; color:#83cce9!important;
+  background:transparent!important; border:0!important; font-size:21px!important;
+}
+html[data-theme="midnight"] .blog-toolbar .blog-search input,
+html[data-theme="midnight"] .blog-toolbar .blog-search input[type="search"]{
+  appearance:none!important; -webkit-appearance:none!important;
+  display:block!important; flex:1 1 auto!important; width:100%!important;
+  min-width:0!important; height:44px!important; margin:0!important;
+  padding:0!important; border:0!important; border-radius:0!important;
+  outline:0!important; background:transparent!important;
+  color:#edf7ff!important; -webkit-text-fill-color:#edf7ff!important;
+  font:13px 'Inter',sans-serif!important; box-shadow:none!important;
+}
+html[data-theme="midnight"] .blog-toolbar .blog-search input::placeholder{color:#8fa7ba!important;opacity:1!important}
+html[data-theme="midnight"] .blog-toolbar .blog-search input::-webkit-search-cancel-button{filter:invert(1);opacity:.65}
+html[data-theme="midnight"] .blog-toolbar .blog-type{
+  background:#14283a!important;border:1px solid #35536b!important;color:#c7d8e7!important;min-height:34px!important;
+}
+html[data-theme="midnight"] .blog-toolbar .blog-type.is-active{background:#0c4961!important;border-color:#38bdf8!important;color:#f0fbff!important}
+html[data-theme="midnight"] .blog-categories .blog-category{background:#12283a!important;color:#bcd3e4!important}
+html[data-theme="midnight"] .blog-categories .blog-category.is-active{background:#10445a!important;color:#effbff!important}
+/* Compact, predictable desktop cards; a single article remains card-sized. */
+.blog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),360px))!important;justify-content:start!important;align-items:stretch!important;gap:22px!important}
+.blog-card{max-width:360px!important;width:100%!important}
+.blog-cover{height:clamp(165px,15vw,205px)!important}
+html[data-theme="midnight"] .blog-card h2,html[data-theme="midnight"] .blog-card h2 a{
+  color:#f1f7ff!important;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.35)!important;
+}
+html[data-theme="midnight"] .blog-card .blog-meta,html[data-theme="midnight"] .blog-card .blog-meta span,html[data-theme="midnight"] .blog-card .blog-meta time{color:#8fd5f4!important;opacity:1!important}
+html[data-theme="midnight"] .blog-card p{color:#c9d8e6!important}
+@media(max-width:760px){
+ .blog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))!important}
+ .blog-card{max-width:none!important}
+ html[data-theme="midnight"] .blog-toolbar .blog-search{width:100%!important}
+}
