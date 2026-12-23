@@ -1,4 +1,5 @@
-name = "cv-v8-api"
+
+name = "cv-v8"
 main = "src/index.js"
 compatibility_date = "2026-12-18"
 workers_dev = true
@@ -8,4 +9,15 @@ ALLOWED_ORIGIN = "https://darshpatel001.github.io"
 GITHUB_OWNER = "darshpatel001"
 GITHUB_REPO = "CV_V8"
 GITHUB_BRANCH = "main"
+
+# Secrets cannot be defined with secret values in wrangler.toml.
+# Configure these separately in Cloudflare Worker Settings.
+GITHUB_TOKEN = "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"
+SESSION_SECRET = "MhGtqNAkf5JbmZC5M044PESuVD44Ad8mRE3TNAhJ4Nw="
+ADMIN_PASSWORD_SALT = "8af929b0127ab99e8482885d1305d369"
+ADMIN_PASSWORD_HASH = "f9362dda3dd8f62f548d2023a06b223c8e8b7fae09dc15ef612bd9bdb4023a8a"
+
+
+
+
 
