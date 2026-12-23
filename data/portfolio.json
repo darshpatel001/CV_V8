@@ -363,18 +363,11 @@
   ],
   "media": [],
   "appearance": {
-    "background": "assets/backgrounds/embedded-engineering-lab.webp",
-    "backgroundType": "image",
+    "background": "",
+    "backgroundType": "",
     "overlayOpacity": 90,
     "profilePhotoPosition": "50% 35%",
-    "slides": [
-      {
-        "path": "assets/backgrounds/embedded-engineering-lab.webp",
-        "kind": "background",
-        "projectName": "",
-        "enabled": true
-      }
-    ],
+    "slides": [],
     "siteTheme": "midnight",
     "siteLayout": "dashboard",
     "profilePhotoZoom": 1
