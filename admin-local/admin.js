@@ -664,7 +664,7 @@ $('addBlog').addEventListener('click',()=>openBlog(-1));$('saveBlog').addEventLi
 $('blogMarkdownFile')?.addEventListener('change',async event=>{const file=event.target.files?.[0];await importBlogMarkdown(file);event.target.value='';});
 $('uploadBlogCover').addEventListener('click',async()=>{
   const file=$('blogCoverFile').files?.[0];if(!file)return alert('Choose an image file first.');
-  if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))return alert('Choose JPG, PNG, WebP or GIF.');
+  if(!['image/jpeg','image/png','image/webp','image/gif','image/svg+xml'].includes(file.type))return alert('Choose JPG, PNG, WebP, GIF or SVG.');
   try{status('Uploading blog cover…');const result=await uploadMediaFile(file);$('blogCover').value=result.path;$('blogCoverStatus').textContent=`Uploaded: ${result.path}`;status('Blog cover uploaded · save the article to publish the path');}
   catch(error){alert(error.message);status('Blog cover upload failed');}
 });
@@ -675,7 +675,7 @@ $('uploadBlogMedia').addEventListener('click',async()=>{
   let inserted=0;
   for(const file of files){
     try{const result=await uploadMediaFile(file);const path=result.path;const ext='.'+file.name.split('.').pop().toLowerCase();
-      let markdown='';if(['.mp4','.webm'].includes(ext))markdown=`\n\n![video](${path})\n\n`;else if(ext==='.pdf')markdown=`\n\n[Download ${file.name}](${path})\n\n`;else markdown=`\n\n![${file.name}](${path})\n\n`;
+      let markdown='';if(['.mp4','.webm'].includes(ext))markdown=`\n\n![Video: ${file.name}](${path})\n\n`;else if(ext==='.pdf')markdown=`\n\n[Open PDF: ${file.name}](${path})\n\n`;else markdown=`\n\n![${file.name}](${path})\n\n`;
       $('blogBody').value+=$('blogBody').value.trim()?markdown:markdown.trimStart();inserted++;
     }catch(error){alert(`${file.name}: ${error.message}`);}
   }
@@ -683,7 +683,7 @@ $('uploadBlogMedia').addEventListener('click',async()=>{
 });
 $('uploadResearchCover').addEventListener('click',async()=>{
   const file=$('rCoverFile').files?.[0];if(!file)return alert('Choose a cover image first.');
-  if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))return alert('Choose JPG, PNG, WebP or GIF.');
+  if(!['image/jpeg','image/png','image/webp','image/gif','image/svg+xml'].includes(file.type))return alert('Choose JPG, PNG, WebP, GIF or SVG.');
   try{status('Uploading study cover…');const result=await uploadMediaFile(file);$('rCover').value=result.path;$('rCoverStatus').textContent=`Uploaded: ${result.path}`;status('Study cover uploaded · save the study to keep the path');}
   catch(error){alert(error.message);status('Study cover upload failed');}
 });
