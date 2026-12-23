@@ -49,3 +49,29 @@ $("restartButton").addEventListener("click",()=>show(0));
 $("shareButton").addEventListener("click",async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:"My LeetCode Rewind 2026",text:"My 2026 coding year in review",url});else{await navigator.clipboard.writeText(url);$("shareButton").textContent="Link copied ✓";}}catch(e){}});
 document.addEventListener("keydown",e=>{if(["ArrowRight","Enter"," "].includes(e.key)&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();show(current+1);}if(e.key==="ArrowLeft"){e.preventDefault();show(current-1);}if(e.key==="Home")show(0);if(e.key==="End")show(7);});
 buildProgress();show(0);loadData();
+// Interactive terminal command input
+const terminalForm = $("terminalForm");
+const terminalCommand = $("terminalCommand");
+const commandFeedback = $("commandFeedback");
+function runTerminalCommand(raw) {
+  const cmd = raw.trim().toLowerCase();
+  if (!cmd) return;
+  const commands = {
+    help: "Commands: next, prev, home, end, restart, whoami, stats, clear.",
+    next: () => { show(current + 1); return `Opened slide ${current + 1} of ${slides.length}.`; },
+    prev: () => { show(current - 1); return `Opened slide ${current + 1} of ${slides.length}.`; },
+    home: () => { show(0); return "Returned to the beginning."; },
+    end: () => { show(slides.length - 1); return "Jumped to the final slide."; },
+    restart: () => { show(0); return "Rewind restarted."; },
+    whoami: () => `Player: ${data?.displayName || "Darsh Patel"} · year 2026.`,
+    stats: () => `Solved: ${data?.solved ?? 10} · Easy: ${data?.easy ?? 5} · Medium: ${data?.medium ?? 3} · Hard: ${data?.hard ?? 2}.`,
+    clear: () => "Terminal cleared. Type help for commands."
+  };
+  const action = commands[cmd];
+  commandFeedback.textContent = action ? (typeof action === "function" ? action() : action) : `Command not found: ${cmd}. Type help for available commands.`;
+}
+terminalForm.addEventListener("submit", event => {
+  event.preventDefault();
+  runTerminalCommand(terminalCommand.value);
+  terminalCommand.value = "";
+});
