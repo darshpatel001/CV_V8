@@ -383,13 +383,16 @@
     {
       "title": "EtherNet/IP Adapter Architecture Study",
       "domain": "Industrial Communication",
-      "type": "Protocol & Architecture Study",
+      "category": "Industrial Communication",
+      "type": "",
       "status": "research",
+      "cover": "",
+      "body": "\n## 12. Conclusion\n\nThis demo article checks:\n\n-   Front matter metadata.\n-   Headings and paragraph spacing.\n-   Bold, italic, inline code, links, and blockquotes.\n-   Ordered, unordered, and task lists.\n-   Remote and local images.\n-   Tables.\n-   Mermaid flowcharts, sequence diagrams, pie charts, and XY charts.\n-   C, Python, and shell code highlighting.\n-   Mathematical notation.\n-   Optional HTML and footnotes.\n\nIf any section appears as raw Markdown instead of rendered content, that\nidentifies a feature the current blog renderer may not support yet.\n\n[^1]: This is a demo footnote to test whether the Markdown renderer\n    supports footnotes.\n",
       "summary": "Technical study of the EtherNet/IP Adapter role, CIP communication model and the architecture required to evaluate an embedded implementation.",
       "scope": "Reviewed the distinction between Explicit Messaging and Implicit I/O communication; explored CIP object concepts, connection management, adapter responsibilities and the role of an industrial PLC such as Rockwell CompactLogix.",
       "findings": "The study identified the main software and integration areas that would need to be addressed: Ethernet interface and socket handling, encapsulation and CIP services, identity and communication objects, I/O assembly data, connection configuration, timing behaviour and interoperability testing.",
       "nextSteps": "Implementation has not yet been completed. Potential next steps include selecting or evaluating a suitable stack, preparing a target-specific porting plan, implementing a minimal adapter profile, and validating it against a PLC or conformance test setup.",
-      "references": "",
+      "references": [],
       "updated": "2026-12",
       "featured": true,
       "enabled": true
