@@ -366,7 +366,7 @@
     "background": "assets/backgrounds/embedded-engineering-lab.webp",
     "backgroundType": "image",
     "overlayOpacity": 25,
-    "profilePhotoPosition": "81% 42%",
+    "profilePhotoPosition": "42% 42%",
     "slides": [
       {
         "path": "assets/backgrounds/embedded-engineering-lab.webp",
