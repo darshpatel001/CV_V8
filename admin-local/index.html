@@ -426,7 +426,7 @@ html[data-admin-theme="light"] .experience-preview-wrap{background:#f7f4ed}html[
 <div class="panel-head"><div><span class="merged-kicker">CONTENT MANAGEMENT</span><h2>Blog &amp; Technical Notes</h2><p>Manage public articles, technical investigations, protocol studies and engineering notes from one workspace.</p></div><button class="primary" id="addBlog">＋ New article</button></div>
 <div class="merged-content-heading"><div><span class="merged-kicker">CONTENT TYPE 01</span><h3>Blog articles</h3><p>Articles published on your Blog page. Drafts remain private.</p></div></div>
 <div class="notice" style="margin:12px 0;padding:12px;border:1px solid #36546a;border-radius:9px;color:#b6cbd5;background:#102337;font-size:12px">Import Markdown, attach images/GIFs/videos/PDFs, then preview and publish. Uploaded media is stored in the repository and referenced automatically. Only Published articles appear publicly.</div>
-<div class="md-import-panel"><div><strong>Import a Markdown article</strong><p>Upload a <code>.md</code> file. The editor will read its front matter and article content, then format it using the public blog theme.</p></div><label class="md-import-picker" for="blogMarkdownFile">Choose .md file</label><input id="blogMarkdownFile" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden><small id="blogMarkdownStatus" aria-live="polite">Supports YAML-style front matter and regular Markdown.</small></div>
+<div class="md-import-panel"><div><strong>Import a Markdown article</strong><p>Upload a <code>.md</code> file. The editor will read its front matter and article content, then format it using the public blog theme.</p></div><label class="md-import-picker" for="blogMarkdownFile">Choose .md file</label><input id="blogMarkdownFile" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden><small id="blogMarkdownStatus" aria-live="polite">Supports YAML front matter (title, category, date, excerpt, cover, tags, published) and regular Markdown. Metadata is removed from the article body automatically.</small></div>
 <div class="item-list" id="blogList"></div>
 <div class="editor" hidden="" id="blogEditor"><h3 id="blogEditorTitle">New blog article</h3><div class="grid">
 <div class="field"><label>ARTICLE TITLE</label><input id="blogTitle" maxlength="140"/></div>
@@ -673,5 +673,5 @@ Separate verified results from planned work."></textarea><small>Supports heading
 </div>
 <div class="footer-note">LOCAL PORTFOLIO STUDIO · EMBEDDED SYSTEMS / IoT / ELECTRONICS</div>
 </main>
-<script src="./api-config.js"></script><script src="./admin-theme.js?v=46"></script><script src="./admin.js?v=53.0"></script>
+<script src="./api-config.js"></script><script src="./admin-theme.js?v=46"></script><script src="./admin.js?v=55.1"></script>
 <script src="./admin-auth.js?v=53.0"></script></body></html>

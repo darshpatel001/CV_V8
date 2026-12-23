@@ -593,23 +593,32 @@ function blogSlug(value){return String(value||'').toLowerCase().normalize('NFKD'
 function parseBlogMarkdownFile(raw,fileName){
   let source=String(raw||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
   const meta={};
-  if(source.startsWith('---\n')){
-    const end=source.indexOf('\n---',4);
-    if(end!==-1){
-      const block=source.slice(4,end);source=source.slice(end+4).replace(/^\s*\n/,'');
-      for(const line of block.split('\n')){
-        const m=line.match(/^([A-Za-z][\w-]*)\s*:\s*(.*)$/);if(!m)continue;
-        let value=m[2].trim();
-        if((value.startsWith('"')&&value.endsWith('"'))||(value.startsWith("'")&&value.endsWith("'")))value=value.slice(1,-1);
-        if(/^\[.*\]$/.test(value))value=value.slice(1,-1).split(',').map(x=>x.trim().replace(/^['"]|['"]$/g,'')).filter(Boolean);
-        meta[m[1].toLowerCase()]=value;
+  // Accept strict YAML front matter at the start, including CRLF/BOM and blank lines.
+  const fm=source.match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/);
+  if(fm){
+    const lines=fm[1].split('\n');
+    for(let i=0;i<lines.length;i++){
+      const m=lines[i].match(/^([A-Za-z][\w-]*)\s*:\s*(.*)$/);if(!m)continue;
+      const key=m[1].toLowerCase();let value=m[2].trim();
+      if(value==='|'||value==='>'){
+        const block=[];while(i+1<lines.length&&/^\s+/.test(lines[i+1]))block.push(lines[++i].trim());
+        meta[key]=value==='>'?block.join(' '):block.join('\n');continue;
       }
+      if(value===''){
+        const items=[];let j=i+1;while(j<lines.length&&/^\s*-\s+/.test(lines[j]))items.push(lines[j++].replace(/^\s*-\s+/, '').trim().replace(/^['"]|['"]$/g,''));
+        if(items.length){meta[key]=items;i=j-1;}else meta[key]='';continue;
+      }
+      if((value.startsWith('"')&&value.endsWith('"'))||(value.startsWith("'")&&value.endsWith("'")))value=value.slice(1,-1);
+      if(/^\[.*\]$/.test(value))value=value.slice(1,-1).split(',').map(x=>x.trim().replace(/^['"]|['"]$/g,'')).filter(Boolean);
+      else { const continuation=[]; while(i+1<lines.length && /^\s{2,}\S/.test(lines[i+1]) && !/^\s+-\s+/.test(lines[i+1])) continuation.push(lines[++i].trim()); if(continuation.length)value += ' ' + continuation.join(' '); }
+      meta[key]=value;
     }
+    source=source.slice(fm[0].length).replace(/^\s*\n/,'');
   }
   const h1=source.match(/^#\s+(.+)$/m);
   const title=String(meta.title||h1?.[1]||fileName.replace(/\.(md|markdown)$/i,'')).trim();
   if(h1 && !meta.title)source=source.replace(h1[0]+'\n','');
-  const firstParagraph=source.split(/\n\s*\n/).map(x=>x.trim()).find(x=>x&&!/^#{1,6}\s/.test(x)&&!/^```/.test(x));
+  const firstParagraph=source.split(/\n\s*\n/).map(x=>x.trim()).find(x=>x&&!/^#{1,6}\s/.test(x)&&!/^```/.test(x)&&!/^\|/.test(x)&&!/^>/.test(x));
   const excerpt=String(meta.excerpt||meta.description||firstParagraph||'').replace(/[*_`>#\[\]]/g,'').replace(/\s+/g,' ').trim().slice(0,260);
   const tags=Array.isArray(meta.tags)?meta.tags:String(meta.tags||'').split(',').map(x=>x.trim()).filter(Boolean);
   const published=String(meta.published||'').toLowerCase()==='true';

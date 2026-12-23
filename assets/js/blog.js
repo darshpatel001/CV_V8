@@ -2,8 +2,10 @@
   'use strict';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const slug = value => String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  const safeUrl = value => /^(https?:\/\/|\/|\.\.?\/|media\/|files\/)/i.test(String(value || '')) ? String(value) : '#';
+  const safeUrl = value => /^(https?:\/\/|\/|\.\.?\/|media\/|files\/|assets\/)/i.test(String(value || '')) ? String(value) : '#';
   const mediaType = value => { const clean=String(value||'').split('?')[0].toLowerCase(); return /\.(mp4|webm)$/.test(clean)?'video':/\.pdf$/.test(clean)?'pdf':/\.gif$/.test(clean)?'gif':'image'; };
+  function stripFrontMatter(source){const text=String(source||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');const match=text.match(/^---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|$)/);return match?text.slice(match[0].length).replace(/^\s*\n/,''):text;}
+  function cleanExcerpt(source){return stripFrontMatter(source).split(/\n\s*\n/).map(x=>x.trim()).find(x=>x&&!/^#{1,6}\s/.test(x)&&!/^```/.test(x))?.replace(/[*_`>#\[\]]/g,'').replace(/\s+/g,' ').slice(0,240)||'';}
   function inline(source) {
     let out=esc(source);
     out=out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,(_m,alt,url,title)=>{
@@ -62,8 +64,8 @@
       const params=new URLSearchParams(location.search),wanted=slug(params.get('slug')||''),kind=params.get('kind');
       const item=kind==='study'?studies.find(x=>x._slug===wanted):articles.find(x=>x._slug===wanted);
       if(!item){articleHost.innerHTML='<div class="blog-empty"><span>ARTICLE NOT FOUND</span><h1>This article is unavailable.</h1><p>It may be a draft or the link may have changed.</p><a class="button button-primary" href="blog.html">Back to Blog</a></div>';return;}
-      const body=item._kind==='study'?studyBody(item):item.body; document.title=`${item.title} | Darsh Patel`;
-      document.getElementById('postCategory').textContent=item._category;document.getElementById('postTitle').textContent=item.title;document.getElementById('postDate').textContent=item.date||item.updated||'';document.getElementById('postExcerpt').textContent=item.excerpt||item.summary||'';
+      const body=stripFrontMatter(item._kind==='study'?studyBody(item):item.body); document.title=`${item.title} | Darsh Patel`;
+      document.getElementById('postCategory').textContent=item._category;document.getElementById('postTitle').textContent=item.title;document.getElementById('postDate').textContent=item.date||item.updated||'';document.getElementById('postExcerpt').textContent=item.excerpt||item.summary||cleanExcerpt(body)||'';
       const cover=document.getElementById('postCover');if(item.cover){cover.src=item.cover;cover.hidden=false;}else cover.hidden=true;
       document.getElementById('postBody').innerHTML=markdown(body);document.getElementById('postTags').innerHTML=(item.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('');
       const read=document.createElement('span');read.className='post-reading-time';read.textContent=`${readingTime(body)} min read`;document.getElementById('postDate').after(read);initDiagrams();return;
