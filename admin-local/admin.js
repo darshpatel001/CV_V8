@@ -590,6 +590,44 @@ async function uploadResume(){
 }
 
 function blogSlug(value){return String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function parseBlogMarkdownFile(raw,fileName){
+  let source=String(raw||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const meta={};
+  if(source.startsWith('---\n')){
+    const end=source.indexOf('\n---',4);
+    if(end!==-1){
+      const block=source.slice(4,end);source=source.slice(end+4).replace(/^\s*\n/,'');
+      for(const line of block.split('\n')){
+        const m=line.match(/^([A-Za-z][\w-]*)\s*:\s*(.*)$/);if(!m)continue;
+        let value=m[2].trim();
+        if((value.startsWith('"')&&value.endsWith('"'))||(value.startsWith("'")&&value.endsWith("'")))value=value.slice(1,-1);
+        if(/^\[.*\]$/.test(value))value=value.slice(1,-1).split(',').map(x=>x.trim().replace(/^['"]|['"]$/g,'')).filter(Boolean);
+        meta[m[1].toLowerCase()]=value;
+      }
+    }
+  }
+  const h1=source.match(/^#\s+(.+)$/m);
+  const title=String(meta.title||h1?.[1]||fileName.replace(/\.(md|markdown)$/i,'')).trim();
+  if(h1 && !meta.title)source=source.replace(h1[0]+'\n','');
+  const firstParagraph=source.split(/\n\s*\n/).map(x=>x.trim()).find(x=>x&&!/^#{1,6}\s/.test(x)&&!/^```/.test(x));
+  const excerpt=String(meta.excerpt||meta.description||firstParagraph||'').replace(/[*_`>#\[\]]/g,'').replace(/\s+/g,' ').trim().slice(0,260);
+  const tags=Array.isArray(meta.tags)?meta.tags:String(meta.tags||'').split(',').map(x=>x.trim()).filter(Boolean);
+  const published=String(meta.published||'').toLowerCase()==='true';
+  return {title,slug:blogSlug(meta.slug||title),category:String(meta.category||'Embedded Firmware'),date:String(meta.date||new Date().toISOString().slice(0,10)).slice(0,10),excerpt,cover:String(meta.cover||meta.image||''),tags,body:source.trim(),published,updated:new Date().toISOString()};
+}
+async function importBlogMarkdown(file){
+  if(!file)return;
+  if(!/\.(md|markdown)$/i.test(file.name))return alert('Choose a Markdown .md file.');
+  if(file.size>2*1024*1024)return alert('Markdown file must be 2 MB or smaller.');
+  try{
+    const item=parseBlogMarkdownFile(await file.text(),file.name);
+    openBlog(-1);
+    $('blogTitle').value=item.title;$('blogSlug').value=item.slug;$('blogCategory').value=item.category;$('blogDate').value=item.date;$('blogExcerpt').value=item.excerpt;$('blogCover').value=item.cover;$('blogTags').value=item.tags.join(', ');$('blogBody').value=item.body;$('blogPublished').checked=item.published;
+    $('blogMarkdownStatus').textContent=`Imported “${item.title}”. Review the details, then click Save article.`;
+    $('blogEditorTitle').textContent='Review imported Markdown article';
+    $('blogEditor').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(error){alert(`Markdown import failed: ${error.message}`);}
+}
 function renderBlogs(){
   data.blog ||= [];
   renderList('blogList',data.blog,(item,i)=>row(item.title||'Untitled article',`${item.category||'Technical'} · ${item.published?'Published':'Draft'} · ${item.date||'No date'}`,()=>openBlog(i),()=>{if(confirm(`Delete blog article "${item.title||'Untitled'}"?`)){data.blog.splice(i,1);renderBlogs();saveData();}}));
@@ -623,6 +661,7 @@ $('addFact').addEventListener('click',()=>openFact(-1));$('saveFact').addEventLi
 $('addSkill').addEventListener('click',()=>openSkill(-1));$('saveSkill').addEventListener('click',saveSkill);$('cancelSkill').addEventListener('click',()=>closeEditor('skillEditor'));
 $('addProject').addEventListener('click',()=>openProject(-1));$('saveProject').addEventListener('click',saveProject);$('cancelProject').addEventListener('click',()=>closeEditor('projectEditor'));
 $('addBlog').addEventListener('click',()=>openBlog(-1));$('saveBlog').addEventListener('click',saveBlog);$('cancelBlog').addEventListener('click',()=>{$('blogEditor').hidden=true;});
+$('blogMarkdownFile')?.addEventListener('change',async event=>{const file=event.target.files?.[0];await importBlogMarkdown(file);event.target.value='';});
 $('uploadBlogCover').addEventListener('click',async()=>{
   const file=$('blogCoverFile').files?.[0];if(!file)return alert('Choose an image file first.');
   if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))return alert('Choose JPG, PNG, WebP or GIF.');

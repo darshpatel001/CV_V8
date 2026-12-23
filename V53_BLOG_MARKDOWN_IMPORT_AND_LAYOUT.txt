@@ -1,0 +1,24 @@
+CV_V8 — V53 Blog improvements
+
+- Added Markdown (.md/.markdown) import to Admin → Blog & Technical Notes.
+- Parses optional YAML-style front matter: title, slug, category, date, excerpt/description, cover/image, tags, published.
+- Imported Markdown is loaded into the existing article editor for review before saving.
+- Improved public blog listing and article layout with responsive cards and light/dark theme support.
+- Expanded Markdown rendering for ordered lists, tables, horizontal rules, headings, fenced code, links, images, video, and emphasis.
+- Removed the stale loading placeholder from article pages after content loads.
+
+Markdown front matter example:
+---
+title: STM32 DMA Architecture
+category: Embedded Firmware
+date: 2026-12-23
+excerpt: A practical look at DMA on STM32.
+tags: [STM32, DMA, Firmware]
+published: false
+cover: media/stm32-dma.webp
+---
+
+# STM32 DMA Architecture
+Write the article here...
+
+Imported articles remain drafts unless published: true is specified. Review and click Save article in Admin.

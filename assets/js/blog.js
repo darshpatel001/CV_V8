@@ -3,16 +3,27 @@
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const slug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   function markdown(source){
-    const lines=String(source||'').replace(/\r/g,'').split('\n');const out=[];let code=false,codeLines=[];let list=[];let para=[];
+    const lines=String(source||'').replace(/\r/g,'').split('\n');const out=[];let code=false,codeLines=[],listType='',para=[];
     const flushPara=()=>{if(para.length){out.push(`<p>${para.map(inline).join('<br>')}</p>`);para=[];}};
-    const flushList=()=>{if(list.length){out.push('<ul>'+list.map(x=>`<li>${inline(x)}</li>`).join('')+'</ul>');list=[];}};
-    for(const line of lines){
-      if(line.trim().startsWith('```')){flushPara();flushList();if(code){out.push(`<pre><code>${esc(codeLines.join('\n'))}</code></pre>`);codeLines=[];code=false;}else code=true;continue;}
+    const flushList=()=>{if(listType){out.push(`<${listType}>${listItems.map(x=>`<li>${inline(x)}</li>`).join('')}</${listType}>`);listType='';listItems=[];}};
+    let listItems=[];
+    const isTableRule=line=>/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
+    for(let i=0;i<lines.length;i++){
+      const line=lines[i],trim=line.trim();
+      if(trim.startsWith('```')){flushPara();flushList();if(code){out.push(`<pre><code>${esc(codeLines.join('\n'))}</code></pre>`);codeLines=[];code=false;}else code=true;continue;}
       if(code){codeLines.push(line);continue;}
-      if(!line.trim()){flushPara();flushList();continue;}
-      if(/^#{1,3}\s/.test(line)){flushPara();flushList();const n=line.match(/^#+/)[0].length;out.push(`<h${n+1}>${inline(line.replace(/^#{1,3}\s*/,''))}</h${n+1}>`);continue;}
-      if(/^[-*]\s/.test(line)){flushPara();list.push(line.replace(/^[-*]\s*/,''));continue;}
-      if(/^>\s?/.test(line)){flushPara();flushList();out.push(`<blockquote>${inline(line.replace(/^>\s?/,''))}</blockquote>`);continue;}
+      if(!trim){flushPara();flushList();continue;}
+      if(/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line)){flushPara();flushList();out.push('<hr>');continue;}
+      if(/^#{1,6}\s/.test(line)){flushPara();flushList();const n=line.match(/^#+/)[0].length;const tag=`h${Math.min(n+1,6)}`;out.push(`<${tag}>${inline(line.replace(/^#+\s*/,''))}</${tag}>`);continue;}
+      if(/^\s*>/.test(line)){flushPara();flushList();out.push(`<blockquote>${inline(line.replace(/^\s*>\s?/,''))}</blockquote>`);continue;}
+      if(/^\s*[-*+]\s+/.test(line)||/^\s*\d+[.)]\s+/.test(line)){
+        flushPara();const type=/^\s*\d+[.)]\s+/.test(line)?'ol':'ul';if(listType&&listType!==type)flushList();if(!listType){listType=type;listItems=[];}listItems.push(line.replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/,''));continue;
+      }
+      if(line.includes('|')&&i+1<lines.length&&isTableRule(lines[i+1])){
+        flushPara();flushList();const cells=x=>x.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(v=>v.trim());
+        const headers=cells(line);i+=1;const rows=[];while(i+1<lines.length&&lines[i+1].includes('|')&&lines[i+1].trim()){i++;rows.push(cells(lines[i]));}
+        out.push(`<div class="blog-table-wrap"><table><thead><tr>${headers.map(x=>`<th>${inline(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${headers.map((_,j)=>`<td>${inline(row[j]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);continue;
+      }
       flushList();para.push(line);
     }
     flushPara();flushList();if(code)out.push(`<pre><code>${esc(codeLines.join('\n'))}</code></pre>`);return out.join('\n');
@@ -25,7 +36,7 @@
       return `<img loading="lazy" alt="${alt}" src="${src}">`;
     });
     out=out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,label,url)=>/^(https?:\/\/|\/|\.\.?\/|media\/|files\/)/i.test(url)?`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`:label);
-    return out.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+    return out.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/~~([^~]+)~~/g,'<del>$1</del>');
   }
   async function load(){
     const res=await fetch(`data/portfolio.json?v=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error('Blog data could not be loaded');
@@ -33,7 +44,7 @@
     const query=new URLSearchParams(location.search),current=slug(query.get('slug')||'');
     const listing=document.getElementById('blogGrid'),article=document.getElementById('blogArticle');
     if(article){const post=posts.find(p=>slug(p.slug||p.title)===current);if(!post){article.innerHTML='<div class="blog-empty"><span>ARTICLE NOT FOUND</span><h1>This article is unavailable.</h1><p>It may be a draft or the link may have changed.</p><a class="button button-primary" href="blog.html">Back to Blog</a></div>';return;}
-      document.title=`${post.title} | Darsh Patel`;document.getElementById('postCategory').textContent=post.category||'Engineering';document.getElementById('postTitle').textContent=post.title;document.getElementById('postDate').textContent=post.date||'';document.getElementById('postExcerpt').textContent=post.excerpt||'';
+      article.querySelector(':scope > p')?.remove();document.title=`${post.title} | Darsh Patel`;document.getElementById('postCategory').textContent=post.category||'Engineering';document.getElementById('postTitle').textContent=post.title;document.getElementById('postDate').textContent=post.date||'';document.getElementById('postExcerpt').textContent=post.excerpt||'';
       const cover=document.getElementById('postCover');if(post.cover){cover.src=post.cover;cover.hidden=false;}else cover.hidden=true;
       document.getElementById('postBody').innerHTML=markdown(post.body);const tags=document.getElementById('postTags');tags.innerHTML=(post.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('');return;
     }

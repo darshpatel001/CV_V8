@@ -331,6 +331,11 @@ img,video,iframe{max-width:100%;height:auto}
 html[data-admin-theme="light"] .experience-preview-wrap{background:#f7f4ed}html[data-admin-theme="light"] .experience-admin-org,html[data-admin-theme="light"] .experience-admin-achievement-card{background:#fff;border-color:#d5dce5}html[data-admin-theme="light"] .experience-admin-org h5,html[data-admin-theme="light"] .experience-admin-org>strong{color:#17263a}html[data-admin-theme="light"] .experience-admin-org>p,html[data-admin-theme="light"] .experience-admin-achievement-card li{color:#526982}html[data-admin-theme="light"] .experience-preview-heading h4{color:#17263a}
 </style>
 
+
+<style id="v53-markdown-import-style">
+.md-import-panel{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 20px;padding:16px 18px;border:1px solid var(--adm-line,#cbd5e1);border-radius:12px;background:var(--adm-surface-2,#f8fafc)}
+.md-import-panel>div{flex:1 1 280px;min-width:0}.md-import-panel strong{display:block;color:var(--adm-text,#1e293b);font-size:13px}.md-import-panel p{margin:5px 0;color:var(--adm-muted,#64748b);font-size:11px;line-height:1.6}.md-import-panel small{flex-basis:100%;color:var(--adm-muted,#64748b);font-size:10px}.md-import-picker{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid var(--adm-accent,#2786cf);border-radius:8px;background:var(--adm-accent,#2786cf);color:#fff;font-size:11px;font-weight:700;cursor:pointer}.md-import-picker:hover{filter:brightness(1.08)}
+</style>
 </head>
 <body>
 <header>
@@ -421,6 +426,7 @@ html[data-admin-theme="light"] .experience-preview-wrap{background:#f7f4ed}html[
 <div class="panel-head"><div><span class="merged-kicker">CONTENT MANAGEMENT</span><h2>Blog &amp; Technical Notes</h2><p>Manage public articles, technical investigations, protocol studies and engineering notes from one workspace.</p></div><button class="primary" id="addBlog">＋ New article</button></div>
 <div class="merged-content-heading"><div><span class="merged-kicker">CONTENT TYPE 01</span><h3>Blog articles</h3><p>Articles published on your Blog page. Drafts remain private.</p></div></div>
 <div class="notice" style="margin:12px 0;padding:12px;border:1px solid #36546a;border-radius:9px;color:#b6cbd5;background:#102337;font-size:12px">Use plain Markdown in the article body. For a cover image, upload it from Photos &amp; Videos first and paste its media path below. Only Published articles appear publicly.</div>
+<div class="md-import-panel"><div><strong>Import a Markdown article</strong><p>Upload a <code>.md</code> file. The editor will read its front matter and article content, then format it using the public blog theme.</p></div><label class="md-import-picker" for="blogMarkdownFile">Choose .md file</label><input id="blogMarkdownFile" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden><small id="blogMarkdownStatus" aria-live="polite">Supports YAML-style front matter and regular Markdown.</small></div>
 <div class="item-list" id="blogList"></div>
 <div class="editor" hidden="" id="blogEditor"><h3 id="blogEditorTitle">New blog article</h3><div class="grid">
 <div class="field"><label>ARTICLE TITLE</label><input id="blogTitle" maxlength="140"/></div>
