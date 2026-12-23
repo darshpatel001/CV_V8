@@ -1,0 +1,28 @@
+{
+  "profileId": "1rBz9C2ypg",
+  "displayName": "Darsh Patel",
+  "year": 2026,
+  "snapshot": true,
+  "solved": 10,
+  "easy": 5,
+  "medium": 3,
+  "hard": 2,
+  "accepted": 13,
+  "submissions": 22,
+  "percentile": 53.3,
+  "mostAttempted": "Median of Two Sorted Arrays",
+  "language": "C",
+  "topTags": [
+    "Hash Table",
+    "Array",
+    "String",
+    "Math",
+    "Divide and Conquer"
+  ],
+  "longestStreak": 1,
+  "dailyChallenges": 3,
+  "solutions": 0,
+  "upvotes": 0,
+  "contestRank": "\u2014",
+  "daysSinceStart": 615
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080a09">
+  <title>LeetCode Rewind 2026 | Darsh Patel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rewind.css">
+  <script src="rewind.js" defer></script>
+</head>
+<body>
+  <main class="shell" aria-label="LeetCode Rewind presentation">
+    <header class="terminal-bar"><a href="../" aria-label="Back to portfolio">↶</a><span id="chapterName">~/rewind</span><span class="sound-mark" aria-hidden="true">♫</span></header>
+    <section class="stage" id="stage" tabindex="0">
+      <article class="slide active" data-slide="0">
+        <p class="command"><b>$</b> leetcode rewind --year 2026</p>
+        <p class="muted">loading your 2026...</p>
+        <p class="ready">✓ data ready</p>
+        <h1 class="year">2026</h1><h2>LeetCode Rewind</h2><p class="muted">Your Year in Review</p><p class="prompt">$ <span class="cursor"></span></p>
+        <div class="start-actions"><button class="primary" data-next>▸ Press Enter to start</button><a href="https://leetcode.com/u/1rBz9C2ypg/" target="_blank" rel="noopener">View My Progress ↗</a></div>
+      </article>
+      <article class="slide" data-slide="1">
+        <p class="command"><b>$</b> whoami</p>
+        <div class="avatar">DP</div><p class="player">PLAYER 1 · 2026</p>
+        <p>Hi, <strong id="displayName">Darsh Patel</strong></p>
+        <p class="muted">It's been</p><div class="big-number" id="daysSinceStart">615</div><p class="muted">days since you began LeetCoding.</p><p class="prompt">$ <span class="cursor"></span></p>
+      </article>
+      <article class="slide" data-slide="2">
+        <p class="command"><b>$</b> stats --solved</p><p class="muted">You solved</p><div class="big-number" id="solved">10</div><p class="muted">questions this year</p>
+        <div class="difficulty"><div><span>Easy</span><i class="bar easy"><em id="easyBar"></em></i><b id="easy">5</b></div><div><span>Medium</span><i class="bar medium"><em id="mediumBar"></em></i><b id="medium">3</b></div><div><span>Hard</span><i class="bar hard"><em id="hardBar"></em></i><b id="hard">2</b></div></div>
+        <div class="stat-line"><span>AC / submissions</span><b><span id="accepted">13</span> / <span id="submissions">22</span></b></div><div class="stat-line"><span>above</span><strong id="percentile">53.3% of LeetCoders</strong></div><p class="prompt">$</p>
+      </article>
+      <article class="slide" data-slide="3">
+        <p class="command"><b>$</b> top --attempted</p><p class="muted">Most attempted question</p><h2 class="feature-title" id="mostAttempted">Median of Two Sorted Arrays</h2>
+        <div class="rule"></div><p class="command"><b>$</b> lang</p><span class="chip hot" id="language">C</span>
+        <div class="rule"></div><p class="command"><b>$</b> tags --top 5</p><div class="tags" id="tags"></div><p class="prompt">$ <span class="cursor"></span></p>
+      </article>
+      <article class="slide" data-slide="4">
+        <p class="command"><b>$</b> streak</p><p class="muted">Longest daily streak</p><div class="big-number" id="longestStreak">1</div><p class="muted">days · completed <strong class="green" id="dailyChallenges">3</strong> daily challenges</p>
+        <div class="heatmap" id="heatmap" aria-label="Illustrative activity grid"></div><div class="months"><span>Jan</span><span>·····················································</span><span>Dec</span></div>
+        <div class="stat-line"><span>Solutions</span><b id="solutions">0</b></div><div class="stat-line"><span>Upvotes</span><b id="upvotes">0</b></div><p class="prompt">$ <span class="cursor"></span></p>
+      </article>
+      <article class="slide" data-slide="5">
+        <p class="command"><b>$</b> contest --rank</p><p class="muted">Contest ranking</p><div class="big-number compact" id="contestRank">—</div>
+        <p class="muted">Keep showing up. Every submission compounds.</p><div class="terminal-card"><span class="green">✓</span> Consistency is a skill. Build it one problem at a time.</div>
+        <p class="command"><b>$</b> next --mission</p><h2 class="feature-title">Improve problem-solving depth.</h2><p class="muted">Arrays · Hashing · Binary Search · Dynamic Programming</p>
+      </article>
+      <article class="slide" data-slide="6">
+        <p class="command"><b>$</b> cat rewind.json</p><div class="summary-card">
+          <div class="summary-head"><div class="mini-avatar">DP</div><div><h2 id="summaryName">DARSH PATEL</h2><p class="player">PLAYER 1 · 2026</p></div></div>
+          <div class="summary-numbers"><div><small>SUBMITTED</small><strong id="summaryAccepted">13</strong></div><div><small>SOLVED</small><strong id="summarySolved">10</strong></div></div>
+          <div class="difficulty summary-difficulty"><div><span>Easy</span><i class="bar easy"><em id="summaryEasyBar"></em></i><b id="summaryEasy">5</b></div><div><span>Medium</span><i class="bar medium"><em id="summaryMediumBar"></em></i><b id="summaryMedium">3</b></div><div><span>Hard</span><i class="bar hard"><em id="summaryHardBar"></em></i><b id="summaryHard">2</b></div></div>
+          <div class="summary-grid"><div><small>Streak</small><b>♟ <span id="summaryStreak">1</span></b></div><div><small>DCC</small><b>▣ <span id="summaryDcc">3</span></b></div><div><small>Contest rank</small><b id="summaryRank">—</b></div><div><small>Solutions</small><b id="summarySolutions">0</b></div><div><small>Upvotes</small><b id="summaryUpvotes">0</b></div><div><small>Language</small><b id="summaryLanguage">C</b></div></div>
+          <p class="snapshot-note" id="snapshotNote">2026 snapshot · supplied profile rewind data</p>
+        </div>
+        <p class="prompt">$</p><button class="primary share" id="shareButton">Share this rewind</button>
+      </article>
+      <article class="slide" data-slide="7">
+        <p class="command"><b>$</b> rewind --complete</p><p class="ready">✓ 2026 session saved</p><h1 class="year">NEXT</h1><h2>Keep building.</h2><p class="muted">One problem. One concept. One better engineer.</p><div class="terminal-card">2027 mission: stronger algorithms, cleaner C, and consistent practice.</div>
+        <a class="primary link-button" href="https://leetcode.com/u/1rBz9C2ypg/" target="_blank" rel="noopener">Open LeetCode profile ↗</a>
+        <button class="restart" id="restartButton">↻ Replay rewind</button>
+      </article>
+    </section>
+    <footer class="controls"><button id="prevButton" aria-label="Previous slide">‹ prev</button><div class="progress" id="progress"></div><button id="nextButton" aria-label="Next slide">next ›</button><span id="counter">1/8</span></footer>
+    <p class="status" id="status" role="status">Profile snapshot loaded</p>
+  </main>
+</body>
+</html>
