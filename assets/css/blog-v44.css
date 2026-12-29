@@ -266,3 +266,17 @@ html[data-theme="midnight"] .blog-card p{color:#c9d8e6!important}
  .blog-card{max-width:none!important}
  html[data-theme="midnight"] .blog-toolbar .blog-search{width:100%!important}
 }
+
+/* V56 — Markdown-first CMS and readable editorial cards */
+.blog-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),360px));justify-content:start;align-items:stretch;gap:22px}
+.blog-card h2,.blog-card h2 a{color:var(--heading,#152b40)!important;opacity:1!important;text-shadow:none!important}
+.blog-card .blog-meta,.blog-card .blog-card-foot{opacity:1}
+.blog-card{width:100%;max-width:360px}
+.blog-search-row{width:min(100%,680px)}
+.post-body figure,.blog-rich-content figure{margin:24px auto;max-width:100%}
+.post-body figure img,.blog-rich-content figure img{display:block;width:auto;max-width:100%;height:auto;max-height:680px;margin:0 auto}
+.post-body figcaption,.blog-rich-content figcaption{margin-top:8px;text-align:center;color:var(--muted,#718096);font-size:12px}
+.post-body video,.blog-rich-content video{width:100%;height:auto;max-height:640px;background:#071321}
+.post-body table,.blog-rich-content table{width:100%;border-collapse:collapse}
+.post-body .blog-table-wrap,.blog-rich-content .blog-table-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:700px){.blog-grid{grid-template-columns:minmax(0,1fr)}.blog-card{max-width:none}}

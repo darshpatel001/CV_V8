@@ -229,7 +229,7 @@ async function saveProject(){
 }
 
 function renderResearch(){
-  renderList('researchList',data.research,(item,i)=>row(item.title,`${item.domain||'Technical'} · ${researchStatusLabel(item.status)} · ${item.enabled===false?'Hidden':'Visible'}`,()=>openResearch(i),()=>{
+  renderList('researchList',data.research,(item,i)=>row(item.title,`${item.domain||'Technical'} · ${researchStatusLabel(item.status)} · ${item.enabled===false?'Hidden':'Visible'}`,()=>{const slug=blogSlug(item.slug||item.title||'');location.href=`markdown-cms.html?type=study&slug=${encodeURIComponent(slug)}`;},()=>{
     if(confirm(`Delete study "${item.title}"?`)){data.research.splice(i,1);renderResearch();saveData();}
   }));
 }
@@ -639,7 +639,7 @@ async function importBlogMarkdown(file){
 }
 function renderBlogs(){
   data.blog ||= [];
-  renderList('blogList',data.blog,(item,i)=>row(item.title||'Untitled article',`${item.category||'Technical'} · ${item.published?'Published':'Draft'} · ${item.date||'No date'}`,()=>openBlog(i),()=>{if(confirm(`Delete blog article "${item.title||'Untitled'}"?`)){data.blog.splice(i,1);renderBlogs();saveData();}}));
+  renderList('blogList',data.blog,(item,i)=>row(item.title||'Untitled article',`${item.category||'Technical'} · ${item.published?'Published':'Draft'} · ${item.date||'No date'}`,()=>{const slug=blogSlug(item.slug||item.title||'');location.href=`markdown-cms.html?type=blog&slug=${encodeURIComponent(slug)}`;},()=>{if(confirm(`Delete blog article "${item.title||'Untitled'}"?`)){data.blog.splice(i,1);renderBlogs();saveData();}}));
 }
 function openBlog(i){
   editors.blog=i;const item=i<0?{title:'',slug:'',category:'Embedded Firmware',date:new Date().toISOString().slice(0,10),excerpt:'',cover:'',tags:[],body:'',published:false}:data.blog[i];
@@ -669,7 +669,7 @@ $('saveEducationCopy').addEventListener('click',()=>saveSectionCopy('education')
 $('addFact').addEventListener('click',()=>openFact(-1));$('saveFact').addEventListener('click',saveFact);$('cancelFact').addEventListener('click',()=>closeEditor('factEditor'));
 $('addSkill').addEventListener('click',()=>openSkill(-1));$('saveSkill').addEventListener('click',saveSkill);$('cancelSkill').addEventListener('click',()=>closeEditor('skillEditor'));
 $('addProject').addEventListener('click',()=>openProject(-1));$('saveProject').addEventListener('click',saveProject);$('cancelProject').addEventListener('click',()=>closeEditor('projectEditor'));
-$('addBlog').addEventListener('click',()=>openBlog(-1));$('saveBlog').addEventListener('click',saveBlog);$('cancelBlog').addEventListener('click',()=>{$('blogEditor').hidden=true;});
+$('addBlog').addEventListener('click',()=>{location.href='markdown-cms.html?type=blog';});$('saveBlog').addEventListener('click',saveBlog);$('cancelBlog').addEventListener('click',()=>{$('blogEditor').hidden=true;});
 $('blogMarkdownFile')?.addEventListener('change',async event=>{const file=event.target.files?.[0];await importBlogMarkdown(file);event.target.value='';});
 $('uploadBlogCover').addEventListener('click',async()=>{
   const file=$('blogCoverFile').files?.[0];if(!file)return alert('Choose an image file first.');
@@ -708,7 +708,7 @@ $('uploadResearchMedia').addEventListener('click',async()=>{
   $('researchMediaFiles').value='';$('rMediaStatus').textContent=`Uploaded and inserted ${inserted} media file(s). Save the study to keep the references.`;
 });
 $('cvProfile').addEventListener('change',renderCvPanel);$('saveCvSettings').addEventListener('click',saveCvSettings);
-$('addResearch').addEventListener('click',()=>openResearch(-1));$('saveResearch').addEventListener('click',saveResearch);$('cancelResearch').addEventListener('click',()=>closeEditor('researchEditor'));
+$('addResearch').addEventListener('click',()=>{location.href='markdown-cms.html?type=study';});$('saveResearch').addEventListener('click',saveResearch);$('cancelResearch').addEventListener('click',()=>closeEditor('researchEditor'));
 $('addExperience').addEventListener('click',()=>openExperience(-1));$('saveExperience').addEventListener('click',saveExperience);$('cancelExperience').addEventListener('click',()=>closeEditor('experienceEditor'));['ePeriod','eRole','eOrg','eLogo','eLogoFallback','eDomain','eLocation','eDescription','eAchievements','eNote'].forEach(id=>$(id).addEventListener('input',updateExperiencePreview));
 $('addEducation').addEventListener('click',()=>openEducation(-1));$('saveEducation').addEventListener('click',saveEducation);$('cancelEducation').addEventListener('click',()=>closeEditor('educationEditor'));
 $('addCertification').addEventListener('click',()=>openCertification(-1));$('saveCertification').addEventListener('click',saveCertification);$('cancelCertification').addEventListener('click',()=>closeEditor('certificationEditor'));

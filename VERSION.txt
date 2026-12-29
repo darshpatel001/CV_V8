@@ -1,3 +1,1 @@
-CV_V8
-Version: V53.0
-Update: Blog editorial layout and Markdown article import
+V56.0 — Markdown-first CMS migration foundation

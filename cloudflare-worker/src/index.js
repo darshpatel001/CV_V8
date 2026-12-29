@@ -377,6 +377,65 @@ export default {
         }, 200, origin);
       }
 
+
+      // Markdown-first content API. Content paths are restricted to approved folders.
+      if (path === "/api/content" && request.method === "GET") {
+        const file = await github(env, "content-index.json");
+        const decoded = new TextDecoder().decode(decodeBase64(file.content.replace(/\n/g, "")));
+        return response(JSON.parse(decoded), 200, origin);
+      }
+
+      if (path === "/api/content" && request.method === "POST") {
+        const body = await request.json();
+        const type = String(body.type || "blog");
+        const slug = String(body.slug || "").toLowerCase();
+        const markdown = String(body.markdown || "");
+        const meta = body.metadata && typeof body.metadata === "object" ? body.metadata : {};
+        const folders = { blog: "content/blog", study: "content/studies", project: "content/projects", research: "content/research" };
+        if (!folders[type] || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+          return response({ error: "Invalid content type or slug." }, 400, origin);
+        }
+        if (!markdown.trim() || markdown.length > 500000) {
+          return response({ error: "Markdown must be non-empty and no larger than 500 KB." }, 413, origin);
+        }
+        const pathName = `${folders[type]}/${slug}.md`;
+        const bytes = enc.encode(markdown);
+        let binary = "";
+        for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+        await putFile(env, pathName, btoa(binary), `Publish ${type} Markdown: ${slug}`);
+        let index = { version: 1, items: [] };
+        try {
+          const current = await github(env, "content-index.json");
+          index = JSON.parse(new TextDecoder().decode(decodeBase64(current.content.replace(/\n/g, ""))));
+        } catch (error) { if (!String(error.message).includes("Not Found")) throw error; }
+        index.items = Array.isArray(index.items) ? index.items : [];
+        const item = { ...meta, slug, type, path: pathName, published: meta.status !== "draft" };
+        const at = index.items.findIndex(x => x.type === type && x.slug === slug);
+        if (at >= 0) index.items[at] = item; else index.items.push(item);
+        index.generated = new Date().toISOString();
+        const indexBytes = enc.encode(JSON.stringify(index, null, 2));
+        let indexBinary = "";
+        for (let i = 0; i < indexBytes.length; i += 32768) indexBinary += String.fromCharCode(...indexBytes.subarray(i, i + 32768));
+        await putFile(env, "content-index.json", btoa(indexBinary), `Update Markdown content index: ${slug}`);
+        return response({ ok: true, path: pathName, item }, 200, origin);
+      }
+
+      if (path === "/api/content/delete" && request.method === "POST") {
+        const body = await request.json();
+        const type = String(body.type || "blog"), slug = String(body.slug || "");
+        const folders = { blog: "content/blog", study: "content/studies", project: "content/projects", research: "content/research" };
+        if (!folders[type] || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return response({ error: "Invalid content identifier." }, 400, origin);
+        const pathName = `${folders[type]}/${slug}.md`;
+        await deleteFile(env, pathName, `Delete Markdown content: ${slug}`);
+        const current = await github(env, "content-index.json");
+        const index = JSON.parse(new TextDecoder().decode(decodeBase64(current.content.replace(/\n/g, ""))));
+        index.items = (index.items || []).filter(x => !(x.type === type && x.slug === slug));
+        const bytes = enc.encode(JSON.stringify(index, null, 2)); let binary = "";
+        for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+        await putFile(env, "content-index.json", btoa(binary), `Remove Markdown index entry: ${slug}`);
+        return response({ ok: true, deleted: pathName }, 200, origin);
+      }
+
       // Upload media
       if (path === "/api/media" && request.method === "POST") {
         const body = await request.json();

@@ -9,16 +9,36 @@
   function inline(source) {
     let out=esc(source);
     out=out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,(_m,alt,url,title)=>{
-      const src=esc(safeUrl(url)); if(src==='#') return esc(alt);
+      const raw=String(url||''); const src=esc(/^(https?:|data:|blob:|\/)/i.test(raw)?safeUrl(raw):resolveContentPath(raw)); if(src==='#') return esc(alt);
       const type=mediaType(url); const caption=title?`<figcaption>${esc(title)}</figcaption>`:'';
       if(type==='video') return `<figure class="blog-media"><video controls preload="metadata" playsinline src="${src}"></video>${caption}</figure>`;
       if(type==='pdf') return `<figure class="blog-pdf"><a href="${src}" target="_blank" rel="noopener">Open PDF: ${esc(alt||'Document')} ↗</a><iframe loading="lazy" title="${esc(alt||'PDF document')}" src="${src}"></iframe></figure>`;
       return `<figure class="blog-media"><img loading="lazy" alt="${esc(alt)}" src="${src}">${caption}</figure>`;
     });
-    out=out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_m,label,url)=>{const href=esc(safeUrl(url));return href==='#'?label:`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;});
+    out=out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_m,label,url)=>{const href=esc(/^(https?:|mailto:|tel:|\/)/i.test(url)?safeUrl(url):resolveContentPath(url));return href==='#'?label:`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;});
     return out.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/~~([^~]+)~~/g,'<del>$1</del>');
   }
   function markdown(source) {
+    if (window.marked && window.DOMPurify) {
+      const renderer = new window.marked.Renderer();
+      renderer.code = ({ text, lang }) => lang === 'mermaid'
+        ? `<pre class="mermaid">${esc(text)}</pre>`
+        : `<pre><code class="language-${esc(lang || 'text')}">${esc(text)}</code></pre>`;
+      window.marked.setOptions({ gfm: true, breaks: false, renderer });
+      const template = document.createElement('template');
+      template.innerHTML = window.DOMPurify.sanitize(window.marked.parse(String(source || '')), {
+        ADD_TAGS: ['video','source','figure','figcaption'],
+        ADD_ATTR: ['controls','playsinline','preload','src','type','loading','allowfullscreen']
+      });
+      template.content.querySelectorAll('[src],[href]').forEach(node => {
+        for (const attr of ['src','href']) {
+          const value = node.getAttribute(attr);
+          if (!value || /^(https?:|mailto:|tel:|#|\/)/i.test(value)) continue;
+          node.setAttribute(attr, resolveContentPath(value));
+        }
+      });
+      return template.innerHTML;
+    }
     const lines=String(source||'').replace(/\r/g,'').split('\n'), out=[]; let code=false,lang='',codeLines=[],listType='',listItems=[],para=[];
     const flushPara=()=>{if(para.length){out.push(`<p>${para.map(inline).join('<br>')}</p>`);para=[];}};
     const flushList=()=>{if(listType){out.push(`<${listType}>${listItems.map(x=>`<li>${inline(x)}</li>`).join('')}</${listType}>`);listType='';listItems=[];}};
@@ -40,25 +60,38 @@
   const readingTime = body => Math.max(1,Math.ceil(String(body||'').trim().split(/\s+/).length/220));
   function coverMarkup(item){
     if(!item.cover)return '<div class="blog-cover-placeholder"><b>DP</b><span>ENGINEERING JOURNAL</span></div>';
-    const src=esc(item.cover),type=mediaType(item.cover);
+    const src=esc(/^(https?:|\/)/i.test(item.cover)?item.cover:resolveContentPath(item.cover)),type=mediaType(item.cover);
     if(type==='video')return `<video class="blog-card-video" muted playsinline preload="metadata" src="${src}"></video>`;
     return `<img src="${src}" alt="${esc(item.title||'Article cover')}" loading="lazy">`;
   }
   function initDiagrams(){
     if(window.mermaid){try{window.mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme==='light'?'default':'dark'});window.mermaid.run({querySelector:'.post-body .mermaid, .blog-rich-content .mermaid'});}catch(_){}}
     if(window.hljs)document.querySelectorAll('pre code[class*="language-"]').forEach(node=>{try{window.hljs.highlightElement(node);}catch(_){}});
+    if(window.renderMathInElement){try{document.querySelectorAll('.post-body,.blog-rich-content').forEach(node=>window.renderMathInElement(node,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false}));}catch(_){}}
   }
   function studyBody(study){
     const parts=[]; if(study.scope)parts.push(`## Scope of study\n\n${study.scope}`); if(study.findings)parts.push(`## Key findings & engineering notes\n\n${study.findings}`); if(study.nextSteps)parts.push(`## Implementation boundary & next steps\n\n${study.nextSteps}`); if(study.body)parts.push(study.body);
     const refs=Array.isArray(study.references)?study.references:String(study.references||'').split(/\r?\n/); if(refs.length)parts.push('## References\n\n'+refs.filter(x=>/^https?:\/\//i.test(String(x).trim())).map((x,i)=>`${i+1}. [Reference ${i+1}](${String(x).trim()})`).join('\n'));
     return parts.join('\n\n');
   }
+  const basePath = new URL('.', location.href);
+  const resolveContentPath = path => new URL(String(path||'').replace(/^\//,''), basePath).href;
   async function load(){
-    const response=await fetch(`data/portfolio.json?v=${Date.now()}`,{cache:'no-store'});if(!response.ok)throw new Error('Blog data could not be loaded');const data=await response.json();
-    const posts=(data.blog||[]).filter(p=>p&&p.published===true&&p.title&&p.body).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-    const studies=(data.research||[]).filter(x=>x&&x.enabled!==false).map((x,i)=>({...x,_kind:'study',_date:String(x.updated||''),_slug:slug(x.slug||x.title||`technical-study-${i}`),_category:String(x.category||x.domain||'Engineering Research')}));
-    const articles=posts.map(x=>({...x,_kind:'article',_date:String(x.date||''),_slug:slug(x.slug||x.title),_category:String(x.category||'Engineering')}));
-    const entries=[...articles,...studies].sort((a,b)=>b._date.localeCompare(a._date));
+    let data={}, entries=[];
+    try {
+      const indexResponse=await fetch(new URL('content-index.json',basePath).href+`?v=${Date.now()}`,{cache:'no-store'});
+      if(!indexResponse.ok) throw new Error('Markdown index unavailable');
+      const index=await indexResponse.json();
+      entries=(index.items||[]).filter(x=>x.type!=='project'&&x.published!==false&&x.status!=='draft').map(x=>({...x,_kind:x.type==='study'?'study':'article',_date:String(x.date||x.updated||''),_slug:slug(x.slug||x.title),_category:String(x.category||x.domain||'Engineering')}));
+      await Promise.all(entries.map(async item=>{const r=await fetch(resolveContentPath(item.path),{cache:'no-store'});if(!r.ok)throw new Error(`Unable to load ${item.path}`);item.body=stripFrontMatter(await r.text());}));
+    } catch (markdownError) {
+      const response=await fetch(`data/portfolio.json?v=${Date.now()}`,{cache:'no-store'});if(!response.ok)throw new Error('Neither Markdown index nor legacy portfolio data could be loaded');data=await response.json();
+      const posts=(data.blog||[]).filter(p=>p&&p.published===true&&p.title&&p.body).map(x=>({...x,_kind:'article',_date:String(x.date||''),_slug:slug(x.slug||x.title),_category:String(x.category||'Engineering')}));
+      const studies=(data.research||[]).filter(x=>x&&x.enabled!==false).map((x,i)=>({...x,_kind:'study',_date:String(x.updated||''),_slug:slug(x.slug||x.title||`technical-study-${i}`),_category:String(x.category||x.domain||'Engineering Research')}));
+      entries=[...posts,...studies];
+    }
+    const articles=entries.filter(x=>x._kind==='article'), studies=entries.filter(x=>x._kind==='study');
+    entries.sort((a,b)=>b._date.localeCompare(a._date));
     const articleHost=document.getElementById('blogArticle');
     if(articleHost){
       const params=new URLSearchParams(location.search),wanted=slug(params.get('slug')||''),kind=params.get('kind');
@@ -66,7 +99,7 @@
       if(!item){articleHost.innerHTML='<div class="blog-empty"><span>ARTICLE NOT FOUND</span><h1>This article is unavailable.</h1><p>It may be a draft or the link may have changed.</p><a class="button button-primary" href="blog.html">Back to Blog</a></div>';return;}
       const body=stripFrontMatter(item._kind==='study'?studyBody(item):item.body); document.title=`${item.title} | Darsh Patel`;
       document.getElementById('postCategory').textContent=item._category;document.getElementById('postTitle').textContent=item.title;document.getElementById('postDate').textContent=item.date||item.updated||'';document.getElementById('postExcerpt').textContent=item.excerpt||item.summary||cleanExcerpt(body)||'';
-      const cover=document.getElementById('postCover');if(item.cover){cover.src=item.cover;cover.hidden=false;}else cover.hidden=true;
+      const cover=document.getElementById('postCover');if(item.cover){cover.src=/^(https?:|\/)/i.test(item.cover)?item.cover:resolveContentPath(item.cover);cover.hidden=false;}else cover.hidden=true;
       document.getElementById('postBody').innerHTML=markdown(body);document.getElementById('postTags').innerHTML=(item.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('');
       const read=document.createElement('span');read.className='post-reading-time';read.textContent=`${readingTime(body)} min read`;document.getElementById('postDate').after(read);initDiagrams();return;
     }
