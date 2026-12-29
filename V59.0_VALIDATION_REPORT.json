@@ -1,0 +1,25 @@
+{
+  "version": "59.0",
+  "json_files_validated": 10,
+  "javascript_syntax_checked": [
+    "assets/js/main.js",
+    "assets/js/blog.js",
+    "admin-local/markdown-cms.js"
+  ],
+  "html_checks": {
+    "index.html": {
+      "duplicate_ids": []
+    },
+    "blog.html": {
+      "duplicate_ids": []
+    },
+    "admin-local/index.html": {
+      "duplicate_ids": []
+    },
+    "admin-local/markdown-cms.html": {
+      "duplicate_ids": []
+    }
+  },
+  "missing_static_paths": [],
+  "live_browser_tested": false
+}

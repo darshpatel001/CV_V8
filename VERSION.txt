@@ -1,1 +1,1 @@
-CV_V8 Version 58.0 — Unified Engineering UI + Markdown Thumbnail Studio
+CV_V8 Version 59.0 — Screenshot-Driven Layout & Content Studio Repair
