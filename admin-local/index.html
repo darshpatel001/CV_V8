@@ -363,6 +363,12 @@ html[data-admin-theme="light"] .experience-preview-wrap{background:#f7f4ed}html[
 #panel-certifications .item-row{padding:13px 16px;align-items:center}#panel-certifications .item-row-main{flex:1;line-height:1.55}
 @media(max-width:650px){#panel-markdown iframe{height:1250px}#panel-experience .item-row{flex-direction:column}#panel-experience .item-actions{width:100%}}
 </style>
+<style id="v59-unified-studio-nav">
+/* Projects and Blog editing are routed through the unified Markdown Studio. Keep legacy panels in DOM for backwards-compatible JS handlers. */
+button.tab[data-tab="projects"],button.tab[data-tab="blog"],#panel-projects,#panel-blog{display:none!important}
+#panel-markdown .panel-head{align-items:flex-start}
+#panel-markdown iframe{min-height:calc(100vh - 220px);height:1700px!important}
+</style>
 </head>
 <body>
 <header>
