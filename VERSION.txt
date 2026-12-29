@@ -1,1 +1,1 @@
-V56.0 — Markdown-first CMS migration foundation
+V56.7 — Unified Markdown Content Studio and Project Documentation Editing

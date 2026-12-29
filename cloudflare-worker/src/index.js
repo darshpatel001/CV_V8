@@ -385,6 +385,20 @@ export default {
         return response(JSON.parse(decoded), 200, origin);
       }
 
+      // Read one Markdown document through the authenticated API (avoids stale GitHub Pages cache).
+      if (path === "/api/content/file" && request.method === "GET") {
+        const type = String(url.searchParams.get("type") || "");
+        const slug = String(url.searchParams.get("slug") || "").toLowerCase();
+        const folders = { blog: "content/blog", study: "content/studies", project: "content/projects", research: "content/research" };
+        if (!folders[type] || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+          return response({ error: "Invalid content identifier." }, 400, origin);
+        }
+        const pathName = `${folders[type]}/${slug}.md`;
+        const file = await github(env, pathName);
+        const markdown = new TextDecoder().decode(decodeBase64(file.content.replace(/\\n/g, "")));
+        return response({ ok: true, path: pathName, markdown }, 200, origin);
+      }
+
       if (path === "/api/content" && request.method === "POST") {
         const body = await request.json();
         const type = String(body.type || "blog");

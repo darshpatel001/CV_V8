@@ -139,8 +139,9 @@ function renderProjects(){
     info.append(title,meta);
     const actions=document.createElement('div');actions.className='item-actions';
     const edit=document.createElement('button');edit.textContent='Edit details';edit.addEventListener('click',()=>openProject(i));
+    const md=document.createElement('button');md.textContent='Edit Markdown';md.addEventListener('click',()=>{const slug=blogSlug(p.slug||p.title||'');location.href=`markdown-cms.html?type=project&slug=${encodeURIComponent(slug)}`;});
     const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.addEventListener('click',()=>{if(confirm(`Delete project "${p.title}"?`)){data.projects.splice(i,1);renderProjects();saveData();}});
-    actions.append(edit,del);head.append(info,actions);card.append(head);
+    actions.append(edit,md,del);head.append(info,actions);card.append(head);
 
     const mediaSection=document.createElement('section');mediaSection.className='project-admin-media';
     const mediaHead=document.createElement('div');mediaHead.className='project-admin-media-head';
