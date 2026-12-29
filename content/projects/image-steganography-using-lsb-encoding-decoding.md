@@ -5,7 +5,7 @@ type: "project"
 category: "c"
 date: ""
 excerpt: "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message."
-cover: ""
+cover: "media/a94ce105f0104673.png"
 technologies: ""
 projectUrl: ""
 tags: []
@@ -24,6 +24,9 @@ tags:
 status: "published"---
 
 # Image Steganography using LSB Encoding & Decoding
+
+
+![Darsh Patel Engineering Portfolio Homepage](media/35edb580fb354412.png)
 
 Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.
 
