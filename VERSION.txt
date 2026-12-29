@@ -1,1 +1,1 @@
-V57.0 — Content Architecture & Functional Reliability Release
+CV_V8 Version 58.0 — Unified Engineering UI + Markdown Thumbnail Studio
