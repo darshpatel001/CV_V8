@@ -3,22 +3,6 @@
   "generated": "2026-12-29T10:08:02.428Z",
   "items": [
     {
-      "id": "blog-test",
-      "title": "Test",
-      "slug": "test",
-      "type": "blog",
-      "category": "Embedded Firmware",
-      "date": "2026-12-23",
-      "updated": "2026-12-23",
-      "excerpt": "",
-      "cover": "",
-      "tags": [],
-      "status": "published",
-      "featured": false,
-      "path": "content/blog/test.md",
-      "published": true
-    },
-    {
       "id": "study-ethernet-ip-adapter-architecture-study",
       "title": "EtherNet/IP Adapter Architecture Study",
       "slug": "ethernet-ip-adapter-architecture-study",
