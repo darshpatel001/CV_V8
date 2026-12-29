@@ -481,11 +481,23 @@
       }
     },
     "projectTitles": [
+      "Image Steganography using LSB Encoding & Decoding",
+      "Address Book Contact Log",
+      "Arbitrary Precision Calculator",
+      "Inverted Search Engine",
+      "Car Black Box",
+      "Microwave Oven Simulator",
+      "Home Automation using Firebase",
       "I²C Smart Switch Module — WCH32V003",
       "Smart Capacitive Touch Module — WCH32V003",
-      "Home Automation using Firebase",
-      "Car Black Box",
-      "Wireless Token System"
+      "Wireless Token System",
+      "Image Steganography using LSB Encoding & Decoding",
+      "Image Steganography using LSB Encoding & Decoding",
+      "Image Steganography using LSB Encoding & Decoding",
+      "Image Steganography using LSB Encoding & Decoding",
+      "Image Steganography using LSB Encoding & Decoding",
+      "Image Steganography using LSB Encoding & Decoding",
+      "Image Steganography using LSB Encoding & Decoding"
     ],
     "skillTitles": [
       "Embedded Programming & Systems",
@@ -496,7 +508,8 @@
     ],
     "researchTitles": [
       "EtherNet/IP Adapter Architecture Study"
-    ]
+    ],
+    "defaultProfile": "firmware"
   },
   "certificationMedia": [],
   "blog": [
