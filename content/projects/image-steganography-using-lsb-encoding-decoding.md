@@ -1,4 +1,18 @@
 ---
+title: "Image Steganography using LSB Encoding & Decoding"
+slug: "image-steganography-using-lsb-encoding-decoding"
+type: "project"
+category: "c"
+date: ""
+excerpt: "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message."
+cover: ""
+technologies: ""
+projectUrl: ""
+tags: []
+status: "published"
+---
+
+---
 id: "project-image-steganography-using-lsb-encoding-decoding"
 title: "Image Steganography using LSB Encoding & Decoding"
 slug: "image-steganography-using-lsb-encoding-decoding"
