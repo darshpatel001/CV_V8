@@ -422,7 +422,7 @@
       const featuredMedia=(project.media||[]).find(item=>item&&item.path&&item.enabled!==false);
       const thumb=document.createElement('div');thumb.className='project-card-thumb';
       if(featuredMedia){if(featuredMedia.type==='video'){const video=document.createElement('video');video.src=featuredMedia.path;video.muted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.preload='metadata';thumb.append(video);}else if(featuredMedia.type==='document'||String(featuredMedia.path).toLowerCase().endsWith('.pdf')){thumb.classList.add('project-document-thumb');thumb.textContent='PDF DOCUMENT';}else{const image=document.createElement('img');image.src=featuredMedia.path;image.alt=featuredMedia.title||project.title||'Project preview';image.loading='lazy';thumb.append(image);}}
-      else {const visuals=['assets/blog/images/stm32-development-board.jpg','assets/backgrounds/mcu-architecture.svg','assets/backgrounds/dsp-control-loop.svg','assets/backgrounds/industrial-ethernet.svg','assets/backgrounds/power-electronics.svg','assets/backgrounds/signal-analysis.svg'];const image=document.createElement('img');image.src=visuals[index%visuals.length];image.alt=project.title||'Engineering project';image.loading='lazy';thumb.append(image);}
+      else {const visuals=['media/606abf855b3a452a.png','assets/backgrounds/mcu-architecture.svg','assets/backgrounds/dsp-control-loop.svg','assets/backgrounds/industrial-ethernet.svg','assets/backgrounds/power-electronics.svg','assets/backgrounds/signal-analysis.svg'];const image=document.createElement('img');image.src=visuals[index%visuals.length];image.alt=project.title||'Engineering project';image.loading='lazy';thumb.append(image);}
       card.append(thumb);
       const title = document.createElement('h3');title.textContent = safeText(project.title);
       const description = document.createElement('p');description.textContent = safeText(project.description);
@@ -436,6 +436,16 @@
       fragment.append(card);
     });
     grid.replaceChildren(fragment);
+    // V58: Markdown frontmatter cover is the project-card thumbnail source when supplied.
+    fetch('content-index.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(index => {
+      const covers = new Map((index?.items || []).filter(x => x.type === 'project' && x.cover && x.published !== false && x.status !== 'draft').map(x => [String(x.slug || '').toLowerCase(), x.cover]));
+      grid.querySelectorAll('.project-card').forEach(card => {
+        const title = card.querySelector('h3')?.textContent || '';
+        const key = title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+        const cover = covers.get(key); if (!cover) return;
+        const image = card.querySelector('.project-card-thumb img'); if (image) image.src = cover;
+      });
+    }).catch(() => {});
     const count = document.querySelector('.filter[data-filter="all"] span');
     if (count) count.textContent = projects.length;
     applyFilter(document.querySelector('.filter.active')?.dataset.filter || 'all');
@@ -628,7 +638,7 @@
     renderMoreLinks(data.links || []);
     renderEngineeringQuote(data.quotes || [], !document.documentElement.classList.contains('portfolio-data-ready'));
     renderSkills(data.skills || []);
-    renderTechStack(data.skills || []);
+    // V58: Technology Stack duplicated the Technical Skills data. Keep one authoritative section.
     renderExperience(data.experience || []);
     renderEducation(data.education || [], data.certifications || []);
     renderCertificationGallery(data.certificationMedia || []);

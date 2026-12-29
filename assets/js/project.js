@@ -3,11 +3,11 @@
 const $=s=>document.querySelector(s);
 const slug=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const visuals=["assets/blog/images/stm32-development-board.jpg","assets/backgrounds/mcu-architecture.svg","assets/backgrounds/dsp-control-loop.svg","assets/backgrounds/industrial-ethernet.svg","assets/backgrounds/power-electronics.svg","assets/backgrounds/signal-analysis.svg"];
+const visuals=["media/606abf855b3a452a.png","assets/backgrounds/mcu-architecture.svg","assets/backgrounds/dsp-control-loop.svg","assets/backgrounds/industrial-ethernet.svg","assets/backgrounds/power-electronics.svg","assets/backgrounds/signal-analysis.svg"];
 const year=$("#projectYear");if(year)year.textContent=new Date().getFullYear();
 function card(p,i){
  const media=(p.media||[]).find(m=>m&&m.path&&m.enabled!==false);
- const img=media&&media.type!=="video"&&media.type!=="document"?media.path:visuals[i%visuals.length];
+ const img=p.cover||p.thumbnail||(media&&media.type!=="video"&&media.type!=="document"?media.path:visuals[i%visuals.length]);
  return `<a class="project-catalogue-card" href="project.html?project=${encodeURIComponent(slug(p.title))}">
  <div class="catalogue-image">${media&&media.type==="video"?`<video src="${esc(media.path)}" muted playsinline preload="metadata"></video>`:`<img src="${esc(img)}" alt="" loading="lazy">`}</div>
  <div class="catalogue-card-body"><span class="catalogue-kicker">${esc(p.eyebrow||String(p.category||"ENGINEERING PROJECT").toUpperCase())}</span>
@@ -57,8 +57,9 @@ function renderDetail(p){
   if(window.hljs)body.querySelectorAll("pre code[class*=language-]").forEach(node=>{try{hljs.highlightElement(node);}catch(_){}});
  }).catch(error=>console.warn("Project Markdown could not be loaded:",error));
 }
-fetch("data/portfolio.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(`Portfolio data unavailable (${r.status})`);return r.json();}).then(data=>{
+fetch("data/portfolio.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(`Portfolio data unavailable (${r.status})`);return r.json();}).then(async data=>{
  const projects=Array.isArray(data.projects)?data.projects.filter(project=>project&&project.published!==false):[];
+ try { const idx=await fetch('content-index.json?v='+Date.now(),{cache:'no-store'}); if(idx.ok){const manifest=await idx.json();const covers=new Map((manifest.items||[]).filter(x=>x.type==='project'&&x.cover&&x.published!==false&&x.status!=='draft').map(x=>[slug(x.slug||x.title),x.cover]));projects.forEach(p=>{p.cover=covers.get(slug(p.title))||p.cover||'';});} } catch(_) {}
  const total=$("#projectTotal");if(total)total.textContent=projects.length;
  const host=$("#projectPageContent");
  const wanted=new URLSearchParams(location.search).get("project");
