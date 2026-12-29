@@ -13,16 +13,52 @@ function card(p,i){
  <div class="catalogue-card-body"><span class="catalogue-kicker">${esc(p.eyebrow||String(p.category||"ENGINEERING PROJECT").toUpperCase())}</span>
  <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="catalogue-tags">${String(p.technologies||"").split(/[·,|]/).map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join("")}</div><span class="catalogue-read">View project details ↗</span></div></a>`;
 }
+function renderMarkdown(source){
+ if(window.marked){
+  const renderer=new marked.Renderer();
+  renderer.code=({text,lang})=>lang==="mermaid"?`<pre class="mermaid">${esc(text)}</pre>`:`<pre><code class="language-${esc(lang||"text")}">${esc(text)}</code></pre>`;
+  const html=marked.parse(String(source||""),{gfm:true,breaks:false,renderer});
+  return window.DOMPurify?DOMPurify.sanitize(html,{ADD_TAGS:["video","source","figure","figcaption"],ADD_ATTR:["controls","playsinline","preload","src","type","loading","allowfullscreen"]}):`<pre class="project-markdown-source">${esc(source)}</pre>`;
+ }
+ return `<pre class="project-markdown-source">${esc(source)}</pre>`;
+}
+function resolveMarkdownMedia(html){
+ const template=document.createElement("template");template.innerHTML=html;
+ template.content.querySelectorAll("[src],[href]").forEach(node=>{
+  for(const attr of ["src","href"]){const value=node.getAttribute(attr);if(!value||/^(https?:|mailto:|tel:|#|\/)/i.test(value))continue;node.setAttribute(attr,new URL(value.replace(/^\.\//,""),new URL(".",location.href)).href);}
+ });
+ return template.innerHTML;
+}
+async function loadProjectMarkdown(project){
+ const slugValue=slug(project.title);
+ const indexResponse=await fetch("content-index.json?v="+Date.now(),{cache:"no-store"});
+ if(!indexResponse.ok)throw new Error("Content index unavailable");
+ const index=await indexResponse.json();
+ const doc=(index.items||[]).find(x=>x.type==="project"&&x.published!==false&&x.status!=="draft"&&(x.slug===slugValue||slug(x.title)===slugValue));
+ if(!doc)return "";
+ const response=await fetch(doc.path+"?v="+Date.now(),{cache:"no-store"});
+ if(!response.ok)throw new Error("Project Markdown unavailable");
+ const source=await response.text();
+ return source.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/,"").trim();
+}
 function renderDetail(p){
  $("#projectListingHero").hidden=true;$("#projectCatalogue").hidden=true;$("#projectDetail").hidden=false;
  document.title=`${p.title||"Project"} | Darsh Patel`;
  const host=$("#projectDetailContent");
  const tags=String(p.technologies||"").split(/[·,|]/).map(x=>x.trim()).filter(Boolean);
  const media=(p.media||[]).filter(x=>x&&x.path&&x.enabled!==false);
- host.innerHTML=`<article class="project-detail-card"><p class="content-eyebrow">${esc(p.eyebrow||"ENGINEERING PROJECT")}</p><h1>${esc(p.title)}</h1><p class="project-detail-description">${esc(p.description)}</p><div class="catalogue-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${p.url?`<a class="content-primary-button" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View source repository ↗</a>`:""}<h2>Project photos, GIF demonstrations &amp; videos</h2><div class="project-detail-media">${media.length?media.map(item=>{const path=esc(item.path);let visual;if(item.type==="video")visual=`<video controls playsinline preload="metadata" src="${path}" ${item.poster?`poster="${esc(item.poster)}"`:""}></video>`;else if(item.type==="document"||/\\.pdf$/i.test(item.path))visual=`<a class="project-document-link" href="${path}" target="_blank" rel="noopener">Open project document (PDF) ↗</a>`;else visual=`<img src="${path}" alt="${esc(item.title||p.title)}" loading="lazy">`;return `<figure>${visual}<figcaption>${esc(item.title||item.filename||"Project media")}${item.description?`<small>${esc(item.description)}</small>`:""}</figcaption></figure>`;}).join(""):`<p class="content-empty">No project media has been added yet. Upload photos, GIFs or videos from Admin → Projects → Edit project.</p>`}</div></article>`;
+ host.innerHTML=`<article class="project-detail-card"><p class="content-eyebrow">${esc(p.eyebrow||"ENGINEERING PROJECT")}</p><h1>${esc(p.title)}</h1><p class="project-detail-description">${esc(p.description)}</p><div class="catalogue-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${p.url?`<a class="content-primary-button" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View source repository ↗</a>`:""}<section class="project-documentation" id="projectDocumentation" hidden><h2>Project documentation</h2><div class="project-markdown-content"></div></section><h2>Project photos, GIF demonstrations &amp; videos</h2><div class="project-detail-media">${media.length?media.map(item=>{const path=esc(item.path);let visual;if(item.type==="video")visual=`<video controls playsinline preload="metadata" src="${path}" ${item.poster?`poster="${esc(item.poster)}"`:""}></video>`;else if(item.type==="document"||/\\.pdf$/i.test(item.path))visual=`<a class="project-document-link" href="${path}" target="_blank" rel="noopener">Open project document (PDF) ↗</a>`;else visual=`<img src="${path}" alt="${esc(item.title||p.title)}" loading="lazy">`;return `<figure>${visual}<figcaption>${esc(item.title||item.filename||"Project media")}${item.description?`<small>${esc(item.description)}</small>`:""}</figcaption></figure>`;}).join(""):`<p class="content-empty">No project media has been added yet. Upload photos, GIFs or videos from Admin → Projects → Edit project.</p>`}</div></article>`;
+ loadProjectMarkdown(p).then(source=>{
+  if(!source)return;
+  const section=host.querySelector("#projectDocumentation"),body=section?.querySelector(".project-markdown-content");
+  if(!section||!body)return;
+  body.innerHTML=resolveMarkdownMedia(renderMarkdown(source));section.hidden=false;
+  if(window.mermaid){try{mermaid.initialize({startOnLoad:false,securityLevel:"strict",theme:"default"});mermaid.run({nodes:body.querySelectorAll(".mermaid")});}catch(e){console.warn("Mermaid rendering failed",e);}}
+  if(window.hljs)body.querySelectorAll("pre code[class*=language-]").forEach(node=>{try{hljs.highlightElement(node);}catch(_){}});
+ }).catch(error=>console.warn("Project Markdown could not be loaded:",error));
 }
 fetch("data/portfolio.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(`Portfolio data unavailable (${r.status})`);return r.json();}).then(data=>{
- const projects=Array.isArray(data.projects)?data.projects:[];
+ const projects=Array.isArray(data.projects)?data.projects.filter(project=>project&&project.published!==false):[];
  const total=$("#projectTotal");if(total)total.textContent=projects.length;
  const host=$("#projectPageContent");
  const wanted=new URLSearchParams(location.search).get("project");

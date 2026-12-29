@@ -31,3 +31,8 @@ Follow [`DEPLOY_GITHUB_PAGES_CLOUDFLARE.md`](DEPLOY_GITHUB_PAGES_CLOUDFLARE.md).
 - `files/` — downloadable documents and CV
 - `admin-local/` — browser-based Admin Panel
 - `cloudflare-worker/` — JavaScript authentication and GitHub API backend
+
+
+## Current release
+
+**V57.0 — Content Architecture & Functional Reliability.** See `V57.0_RELEASE_NOTES.md` for the repair scope, deployment steps and validation boundaries.

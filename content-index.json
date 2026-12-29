@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-29T06:49:35.702Z",
+  "generated": "2026-12-29",
   "items": [
     {
       "id": "blog-test",
@@ -24,8 +24,8 @@
       "slug": "ethernet-ip-adapter-architecture-study",
       "type": "study",
       "category": "Industrial Communication",
-      "date": "2026-12",
-      "updated": "2026-12",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
       "excerpt": "Technical study of the EtherNet/IP Adapter role, CIP communication model and the architecture required to evaluate an embedded implementation.",
       "cover": "",
       "tags": [],
@@ -172,13 +172,15 @@
       "published": true
     },
     {
+      "id": "project-wireless-token-system",
       "title": "Wireless Token System",
       "slug": "wireless-token-system",
       "type": "project",
       "category": "embedded",
       "date": "",
+      "updated": "",
       "excerpt": "Wireless queue token management and customer notification system connecting controller and display units.",
-      "cover": "assets/blog/images/stm32-development-board.jpg",
+      "cover": "",
       "tags": [],
       "status": "published",
       "path": "content/projects/wireless-token-system.md",

@@ -190,6 +190,12 @@ async function deleteFile(env, path, message) {
   });
 }
 
+function slugifyProject(value) {
+  return String(value || "").toLowerCase().normalize("NFKD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 function decodeBase64(value) {
   const raw = atob(value);
   const output = new Uint8Array(raw.length);
@@ -395,7 +401,7 @@ export default {
         }
         const pathName = `${folders[type]}/${slug}.md`;
         const file = await github(env, pathName);
-        const markdown = new TextDecoder().decode(decodeBase64(file.content.replace(/\\n/g, "")));
+        const markdown = new TextDecoder().decode(decodeBase64(file.content.replace(/\n/g, "")));
         return response({ ok: true, path: pathName, markdown }, 200, origin);
       }
 
@@ -424,9 +430,42 @@ export default {
         } catch (error) { if (!String(error.message).includes("Not Found")) throw error; }
         index.items = Array.isArray(index.items) ? index.items : [];
         const item = { ...meta, slug, type, path: pathName, published: meta.status !== "draft" };
+        const previousSlug = String(body.previousSlug || "").toLowerCase();
+        if (previousSlug && previousSlug !== slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(previousSlug)) {
+          index.items = index.items.filter(x => !(x.type === type && x.slug === previousSlug));
+        }
         const at = index.items.findIndex(x => x.type === type && x.slug === slug);
         if (at >= 0) index.items[at] = item; else index.items.push(item);
         index.generated = new Date().toISOString();
+
+        // Keep the legacy portfolio catalogue synchronized with Markdown project metadata.
+        if (type === "project") {
+          const portfolioFile = await github(env, "data/portfolio.json");
+          const portfolio = JSON.parse(new TextDecoder().decode(decodeBase64(portfolioFile.content.replace(/\n/g, ""))));
+          portfolio.projects = Array.isArray(portfolio.projects) ? portfolio.projects : [];
+          const oldProjectIndex = portfolio.projects.findIndex(project =>
+            slugifyProject(project.title) === (previousSlug || slug) || slugifyProject(project.title) === slug
+          );
+          let project = oldProjectIndex >= 0 ? portfolio.projects[oldProjectIndex] : null;
+          if (!project) {
+            project = { category: "embedded", title: meta.title || slug, description: "", technologies: "", url: "", media: [] };
+            portfolio.projects.push(project);
+          }
+          project.title = String(meta.title || project.title || slug);
+          if (meta.excerpt) project.description = String(meta.excerpt);
+          else if (meta.description) project.description = String(meta.description);
+          if (meta.category) project.category = String(meta.category).toLowerCase();
+          if (meta.technologies) project.technologies = String(meta.technologies);
+          if (meta.projectUrl) project.url = String(meta.projectUrl);
+          project.published = meta.status !== "draft";
+          const portfolioBytes = enc.encode(JSON.stringify(portfolio, null, 2));
+          let portfolioBinary = "";
+          for (let i = 0; i < portfolioBytes.length; i += 32768) portfolioBinary += String.fromCharCode(...portfolioBytes.subarray(i, i + 32768));
+          await putFile(env, "data/portfolio.json", btoa(portfolioBinary), `Sync project metadata from Markdown: ${slug}`);
+        }
+        if (previousSlug && previousSlug !== slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(previousSlug)) {
+          try { await deleteFile(env, `${folders[type]}/${previousSlug}.md`, `Rename Markdown content: ${previousSlug}`); } catch (_) {}
+        }
         const indexBytes = enc.encode(JSON.stringify(index, null, 2));
         let indexBinary = "";
         for (let i = 0; i < indexBytes.length; i += 32768) indexBinary += String.fromCharCode(...indexBytes.subarray(i, i + 32768));
@@ -444,6 +483,14 @@ export default {
         const current = await github(env, "content-index.json");
         const index = JSON.parse(new TextDecoder().decode(decodeBase64(current.content.replace(/\n/g, ""))));
         index.items = (index.items || []).filter(x => !(x.type === type && x.slug === slug));
+        if (type === "project") {
+          const portfolioFile = await github(env, "data/portfolio.json");
+          const portfolio = JSON.parse(new TextDecoder().decode(decodeBase64(portfolioFile.content.replace(/\n/g, ""))));
+          portfolio.projects = (portfolio.projects || []).filter(project => slugifyProject(project.title) !== slug);
+          const portfolioBytes = enc.encode(JSON.stringify(portfolio, null, 2)); let portfolioBinary = "";
+          for (let i = 0; i < portfolioBytes.length; i += 32768) portfolioBinary += String.fromCharCode(...portfolioBytes.subarray(i, i + 32768));
+          await putFile(env, "data/portfolio.json", btoa(portfolioBinary), `Delete project from portfolio: ${slug}`);
+        }
         const bytes = enc.encode(JSON.stringify(index, null, 2)); let binary = "";
         for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
         await putFile(env, "content-index.json", btoa(binary), `Remove Markdown index entry: ${slug}`);

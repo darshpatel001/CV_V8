@@ -617,7 +617,7 @@
     renderMedia(data.media || []);
     renderHeroMedia(data.media || []);
     const featuredOrder=['Home Automation using Firebase','I²C Smart Switch Module — WCH32V003','Car Black Box','Smart Capacitive Touch Module — WCH32V003'];
-    const allProjects=Array.isArray(data.projects)?data.projects:[];
+    const allProjects=Array.isArray(data.projects)?data.projects.filter(project=>project&&project.published!==false):[];
     document.querySelectorAll('[data-project-count]').forEach(el=>{el.textContent=String(allProjects.length);});
     const featuredProjects=[...allProjects].sort((a,b)=>{
       const ai=featuredOrder.indexOf(a.title),bi=featuredOrder.indexOf(b.title);
