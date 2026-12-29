@@ -408,7 +408,10 @@
       const arrow = document.createElement('span');arrow.textContent = '↗';
       top.append(label, arrow);
       const featuredMedia=(project.media||[]).find(item=>item&&item.path&&item.enabled!==false);
-      if(featuredMedia){const thumb=document.createElement('div');thumb.className='project-card-thumb';if(featuredMedia.type==='video'){const video=document.createElement('video');video.src=featuredMedia.path;video.muted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.preload='metadata';thumb.append(video);}else if(featuredMedia.type==='document'||String(featuredMedia.path).toLowerCase().endsWith('.pdf')){thumb.classList.add('project-document-thumb');thumb.textContent='PDF DOCUMENT';}else{const image=document.createElement('img');image.src=featuredMedia.path;image.alt=featuredMedia.title||project.title||'Project preview';image.loading='lazy';thumb.append(image);}card.append(thumb);}
+      const thumb=document.createElement('div');thumb.className='project-card-thumb';
+      if(featuredMedia){if(featuredMedia.type==='video'){const video=document.createElement('video');video.src=featuredMedia.path;video.muted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.preload='metadata';thumb.append(video);}else if(featuredMedia.type==='document'||String(featuredMedia.path).toLowerCase().endsWith('.pdf')){thumb.classList.add('project-document-thumb');thumb.textContent='PDF DOCUMENT';}else{const image=document.createElement('img');image.src=featuredMedia.path;image.alt=featuredMedia.title||project.title||'Project preview';image.loading='lazy';thumb.append(image);}}
+      else {const visuals=['assets/blog/images/stm32-development-board.jpg','assets/backgrounds/mcu-architecture.svg','assets/backgrounds/dsp-control-loop.svg','assets/backgrounds/industrial-ethernet.svg','assets/backgrounds/power-electronics.svg','assets/backgrounds/signal-analysis.svg'];const image=document.createElement('img');image.src=visuals[index%visuals.length];image.alt=project.title||'Engineering project';image.loading='lazy';thumb.append(image);}
+      card.append(thumb);
       const title = document.createElement('h3');title.textContent = safeText(project.title);
       const description = document.createElement('p');description.textContent = safeText(project.description);
       const tags = document.createElement('div');tags.className = 'project-tags';tags.textContent = safeText(project.technologies);
@@ -601,7 +604,14 @@
     renderAppearance(data.appearance || {});
     renderMedia(data.media || []);
     renderHeroMedia(data.media || []);
-    renderProjects(Array.isArray(data.projects) ? data.projects : []);
+    const featuredOrder=['Home Automation using Firebase','I²C Smart Switch Module — WCH32V003','Car Black Box','Smart Capacitive Touch Module — WCH32V003'];
+    const allProjects=Array.isArray(data.projects)?data.projects:[];
+    document.querySelectorAll('[data-project-count]').forEach(el=>{el.textContent=String(allProjects.length);});
+    const featuredProjects=[...allProjects].sort((a,b)=>{
+      const ai=featuredOrder.indexOf(a.title),bi=featuredOrder.indexOf(b.title);
+      return (ai<0?999:ai)-(bi<0?999:bi);
+    });
+    renderProjects(featuredProjects);
     renderAboutFacts(data.about?.facts || []);
     renderMoreLinks(data.links || []);
     renderEngineeringQuote(data.quotes || [], !document.documentElement.classList.contains('portfolio-data-ready'));

@@ -1,46 +1,32 @@
 (() => {
-'use strict';
-const host=document.getElementById('projectPageContent');
-const slug=value=>String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
-const params=new URLSearchParams(location.search);
-const wanted=params.get('project')||'';
-document.getElementById('projectYear').textContent=new Date().getFullYear();
-fetch('data/portfolio.json?v='+Date.now(),{cache:'no-store'})
-.then(r=>{if(!r.ok)throw new Error('Could not load portfolio data');return r.json();})
-.then(data=>{
- const project=(data.projects||[]).find(p=>slug(p.title)===wanted);
- if(!project)throw new Error('This project could not be found. It may have been renamed or removed.');
- document.title=(project.title||'Project')+' | Darsh Patel';
- host.replaceChildren();
- host.append(el('p','project-page-kicker',project.eyebrow||'ENGINEERING PROJECT'));
- host.append(el('h1','project-page-title',project.title||'Project'));
- host.append(el('p','project-page-description',project.description||''));
- const tags=el('div','project-page-tags');
- String(project.technologies||'').split(/[·,|]/).map(x=>x.trim()).filter(Boolean).forEach(x=>tags.append(el('span','',x)));
- if(tags.children.length)host.append(tags);
- const actions=el('div','project-page-actions');
- if(project.url){const link=el('a','button button-primary','View project source ↗');link.href=project.url;link.target='_blank';link.rel='noopener noreferrer';actions.append(link);}
- const back=el('a','button button-secondary','← All projects');back.href='index.html#projects';actions.append(back);host.append(actions);
- host.append(el('h2','project-page-media-heading','Project photos, GIF demonstrations & videos'));
- const gallery=el('div','project-page-media');
- const items=(project.media||[]).filter(item=>item&&item.path&&item.enabled!==false);
- if(!items.length)gallery.append(el('p','project-page-empty','No project media has been added yet. Open the Admin Panel → Projects → Edit this project to attach photos, animated GIFs or videos.'));
- items.forEach(item=>{
-   const figure=el('figure');
-   const frame=el('div','frame');
-   if(item.type==='video'){
-     const video=el('video');video.src=item.path;video.controls=true;video.preload='metadata';video.playsInline=true;if(item.poster)video.poster=item.poster;frame.append(video);
-   }else if(item.type==='document'||String(item.path).toLowerCase().endsWith('.pdf')){
-     const doc=el('a','project-document-link','Open project document (PDF) ↗');doc.href=item.path;doc.target='_blank';doc.rel='noopener';frame.append(doc);
-   }else{
-     const image=el('img');image.src=item.path;image.alt=item.title||project.title||'Project media';image.loading='lazy';frame.append(image);
-   }
-   const caption=el('figcaption','',item.title||item.filename||'Project media');
-   if(item.description)caption.append(el('small','',item.description));
-   figure.append(frame,caption);gallery.append(figure);
- });
- host.append(gallery);
-})
-.catch(error=>{host.replaceChildren(el('div','project-page-error',error.message));});
+"use strict";
+const $=s=>document.querySelector(s);
+const slug=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const visuals=["assets/blog/images/stm32-development-board.jpg","assets/backgrounds/mcu-architecture.svg","assets/backgrounds/dsp-control-loop.svg","assets/backgrounds/industrial-ethernet.svg","assets/backgrounds/power-electronics.svg","assets/backgrounds/signal-analysis.svg"];
+const year=$("#projectYear");if(year)year.textContent=new Date().getFullYear();
+function card(p,i){
+ const media=(p.media||[]).find(m=>m&&m.path&&m.enabled!==false);
+ const img=media&&media.type!=="video"&&media.type!=="document"?media.path:visuals[i%visuals.length];
+ return `<a class="project-catalogue-card" href="project.html?project=${encodeURIComponent(slug(p.title))}">
+ <div class="catalogue-image">${media&&media.type==="video"?`<video src="${esc(media.path)}" muted playsinline preload="metadata"></video>`:`<img src="${esc(img)}" alt="" loading="lazy">`}</div>
+ <div class="catalogue-card-body"><span class="catalogue-kicker">${esc(p.eyebrow||String(p.category||"ENGINEERING PROJECT").toUpperCase())}</span>
+ <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="catalogue-tags">${String(p.technologies||"").split(/[·,|]/).map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join("")}</div><span class="catalogue-read">View project details ↗</span></div></a>`;
+}
+function renderDetail(p){
+ $("#projectListingHero").hidden=true;$("#projectCatalogue").hidden=true;$("#projectDetail").hidden=false;
+ document.title=`${p.title||"Project"} | Darsh Patel`;
+ const host=$("#projectDetailContent");
+ const tags=String(p.technologies||"").split(/[·,|]/).map(x=>x.trim()).filter(Boolean);
+ const media=(p.media||[]).filter(x=>x&&x.path&&x.enabled!==false);
+ host.innerHTML=`<article class="project-detail-card"><p class="content-eyebrow">${esc(p.eyebrow||"ENGINEERING PROJECT")}</p><h1>${esc(p.title)}</h1><p class="project-detail-description">${esc(p.description)}</p><div class="catalogue-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${p.url?`<a class="content-primary-button" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View source repository ↗</a>`:""}<h2>Project photos, GIF demonstrations &amp; videos</h2><div class="project-detail-media">${media.length?media.map(item=>{const path=esc(item.path);let visual;if(item.type==="video")visual=`<video controls playsinline preload="metadata" src="${path}" ${item.poster?`poster="${esc(item.poster)}"`:""}></video>`;else if(item.type==="document"||/\\.pdf$/i.test(item.path))visual=`<a class="project-document-link" href="${path}" target="_blank" rel="noopener">Open project document (PDF) ↗</a>`;else visual=`<img src="${path}" alt="${esc(item.title||p.title)}" loading="lazy">`;return `<figure>${visual}<figcaption>${esc(item.title||item.filename||"Project media")}${item.description?`<small>${esc(item.description)}</small>`:""}</figcaption></figure>`;}).join(""):`<p class="content-empty">No project media has been added yet. Upload photos, GIFs or videos from Admin → Projects → Edit project.</p>`}</div></article>`;
+}
+fetch("data/portfolio.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(`Portfolio data unavailable (${r.status})`);return r.json();}).then(data=>{
+ const projects=Array.isArray(data.projects)?data.projects:[];
+ const total=$("#projectTotal");if(total)total.textContent=projects.length;
+ const host=$("#projectPageContent");
+ const wanted=new URLSearchParams(location.search).get("project");
+ if(wanted){const p=projects.find(x=>slug(x.title)===wanted);if(!p)throw new Error("This project could not be found.");renderDetail(p);return;}
+ host.innerHTML=projects.map(card).join("")||'<p class="content-empty">No projects have been published yet.</p>';
+}).catch(err=>{const host=$("#projectPageContent");if(host)host.innerHTML=`<p class="content-error">${esc(err.message)}</p>`;});
 })();

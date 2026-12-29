@@ -1,1 +1,28 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151a20"><title>Project | Darsh Patel</title><script src="assets/js/theme-init.js?v=52.7"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/felipe-redesign-v44.css?v=51"><link rel="stylesheet" href="assets/css/project-v44.css?v=51"><link rel="stylesheet" href="assets/css/theme-pages-v52-7.css?v=52.9"></head><body class="project-detail-page"><header class="site-header"><a class="brand" href="index.html#home">Darsh Patel</a><a class="button button-ghost" href="index.html#projects">← Back to Projects</a></header><main class="project-page-shell"><a class="project-page-back" href="index.html#projects">← BACK TO ALL PROJECTS</a><div id="projectPageContent"><p class="project-page-kicker">LOADING PROJECT</p></div></main><footer class="footer"><a class="brand" href="index.html#home">// Darsh Patel</a><span>© <span id="projectYear"></span> Darsh Patel · Engineering Portfolio</span><a href="index.html#projects">All projects ↑</a></footer><script src="assets/js/project.js?v=44"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8ff"><meta name="description" content="Embedded systems and electronics engineering projects by Darsh Patel.">
+<title>Engineering Projects | Darsh Patel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/home-v56.css?v=56.2"><link rel="stylesheet" href="assets/css/light-content-pages-v56.css?v=56.2">
+</head>
+<body class="light-content-page project-detail-page">
+<header class="site-header">
+ <a class="brand" href="index.html#home"><span class="brand-mark">DP</span><span class="brand-copy"><strong>Darsh Patel</strong><small>Embedded Systems Engineer</small></span></a>
+ <button class="menu-toggle" aria-expanded="false" aria-label="Open navigation">☰</button>
+ <nav class="nav" aria-label="Main navigation"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a class="active" href="project.html">Projects</a><a href="blog.html">Blog</a><a href="index.html#experience">Experience</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a><a href="leetcode-rewind/">LeetCode</a></nav>
+ <a class="header-cta" href="files/Darsh_Patel_Resume.pdf" download>↓ <span>Download CV</span></a>
+ <div class="header-links"><a href="https://www.linkedin.com/in/darsh-patel-b34365204/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://github.com/darshpatel001" target="_blank" rel="noopener" aria-label="GitHub">GH</a></div>
+</header>
+<main class="content-page-shell">
+ <section class="content-page-hero" id="projectListingHero"><p class="content-eyebrow">ENGINEERING PORTFOLIO / PROJECTS</p><h1>Projects built<br><span>from concept to hardware.</span></h1><p>Embedded firmware, electronics, IoT and software projects — with implementation details, technologies and media.</p></section>
+ <section id="projectCatalogue" class="content-page-section"><div class="content-section-heading"><div><h2>Engineering Projects</h2><p><span id="projectTotal">Loading</span> documented projects from the portfolio.</p></div><a class="content-back-link" href="index.html#projects">← Homepage</a></div><div id="projectPageContent" class="project-catalogue-grid"><p class="content-loading">Loading projects…</p></div></section>
+ <section id="projectDetail" class="content-page-section" hidden><a class="content-back-link" href="project.html">← All projects</a><div id="projectDetailContent"></div></section>
+</main>
+<footer class="content-footer"><a class="brand" href="index.html#home"><span class="brand-mark">DP</span><span><strong>Darsh Patel</strong><small>Embedded Systems Engineer</small></span></a><nav><a href="index.html#home">Home</a><a href="blog.html">Blog</a><a href="index.html#contact">Contact</a><a href="leetcode-rewind/">LeetCode</a></nav><small>© <span id="projectYear"></span> Darsh Patel · Engineering Portfolio</small></footer>
+<script src="assets/js/project.js?v=56.2" defer></script><script>
+document.querySelector('.menu-toggle')?.addEventListener('click',()=>{const b=document.querySelector('.menu-toggle'),n=document.querySelector('.nav'),o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));n.classList.toggle('is-open',o);});
+</script>
+</body></html>
