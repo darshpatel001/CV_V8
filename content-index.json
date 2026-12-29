@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-29",
+  "generated": "2026-12-29T06:49:35.702Z",
   "items": [
     {
       "id": "blog-test",
@@ -172,15 +172,13 @@
       "published": true
     },
     {
-      "id": "project-wireless-token-system",
       "title": "Wireless Token System",
       "slug": "wireless-token-system",
       "type": "project",
       "category": "embedded",
       "date": "",
-      "updated": "",
       "excerpt": "Wireless queue token management and customer notification system connecting controller and display units.",
-      "cover": "",
+      "cover": "assets/blog/images/stm32-development-board.jpg",
       "tags": [],
       "status": "published",
       "path": "content/projects/wireless-token-system.md",
