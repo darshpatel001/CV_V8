@@ -4,13 +4,10 @@ title: "Address Book Contact Log"
 slug: "address-book-contact-log"
 type: "project"
 category: "c"
-date: ""
-updated: ""
 excerpt: "Console-based contact manager with add, search, edit, delete, display, sort and file-based persistence features."
 cover: ""
 tags:
-status: "published"
----
+status: "published"---
 
 # Address Book Contact Log
 

@@ -4,13 +4,10 @@ title: "Wireless Token System"
 slug: "wireless-token-system"
 type: "project"
 category: "embedded"
-date: ""
-updated: ""
 excerpt: "Wireless queue token management and customer notification system connecting controller and display units."
 cover: ""
 tags:
-status: "published"
----
+status: "published"---
 
 # Wireless Token System
 

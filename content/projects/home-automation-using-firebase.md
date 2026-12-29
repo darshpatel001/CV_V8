@@ -4,13 +4,10 @@ title: "Home Automation using Firebase"
 slug: "home-automation-using-firebase"
 type: "project"
 category: "iot"
-date: ""
-updated: ""
 excerpt: "ESP32-based dual-mode home automation with offline local control, remote control through Firebase Realtime Database and environmental monitoring."
 cover: ""
 tags:
-status: "published"
----
+status: "published"---
 
 # Home Automation using Firebase
 

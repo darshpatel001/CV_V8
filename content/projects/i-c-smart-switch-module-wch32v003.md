@@ -4,13 +4,10 @@ title: "I²C Smart Switch Module — WCH32V003"
 slug: "i-c-smart-switch-module-wch32v003"
 type: "project"
 category: "embedded"
-date: ""
-updated: ""
 excerpt: "Developed an I²C slave relay module that communicates with an external master controller to control multiple relay outputs."
 cover: ""
 tags:
-status: "published"
----
+status: "published"---
 
 # I²C Smart Switch Module — WCH32V003
 

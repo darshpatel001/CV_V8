@@ -4,13 +4,10 @@ title: "Arbitrary Precision Calculator"
 slug: "arbitrary-precision-calculator"
 type: "project"
 category: "c"
-date: ""
-updated: ""
 excerpt: "Arithmetic calculator for integers beyond native data type limits using doubly linked lists. Supports addition, subtraction, multiplication and division."
 cover: ""
 tags:
-status: "published"
----
+status: "published"---
 
 # Arbitrary Precision Calculator
 

@@ -4,13 +4,10 @@ title: "Car Black Box"
 slug: "car-black-box"
 type: "project"
 category: "embedded"
-date: ""
-updated: ""
 excerpt: "Automotive event logger on PIC16F877A, recording events with timestamps and speed information using RTC and EEPROM storage."
 cover: ""
 tags:
-status: "published"
----
+status: "published"---
 
 # Car Black Box
 

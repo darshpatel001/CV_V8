@@ -4,16 +4,17 @@ title: "EtherNet/IP Adapter Architecture Study"
 slug: "ethernet-ip-adapter-architecture-study"
 type: "study"
 category: "Industrial Communication"
-date: "2026-12"
-updated: "2026-12"
+date: "2026-12-01"
+date_precision: month
+updated: "2026-12-01"
+updated_precision: month
 excerpt: "Technical study of the EtherNet/IP Adapter role, CIP communication model and the architecture required to evaluate an embedded implementation."
 cover: ""
 tags:
 status: "published"
 featured: true
 domain: "Industrial Communication"
-work_status: "research"
----
+work_status: "research"---
 
 ## Scope of study
 

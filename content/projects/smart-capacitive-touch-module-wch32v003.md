@@ -4,13 +4,10 @@ title: "Smart Capacitive Touch Module — WCH32V003"
 slug: "smart-capacitive-touch-module-wch32v003"
 type: "project"
 category: "embedded"
-date: ""
-updated: ""
 excerpt: "Designed a TTP223 capacitive touch module that reports touch status over I²C slave communication, including interrupt-driven communication."
 cover: ""
 tags:
-status: "published"
----
+status: "published"---
 
 # Smart Capacitive Touch Module — WCH32V003
 
