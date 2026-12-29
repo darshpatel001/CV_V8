@@ -162,6 +162,15 @@
       "url": "",
       "media": [],
       "published": true
+    },
+    {
+      "category": "c",
+      "title": "Image Steganography using LSB Encoding & Decoding",
+      "description": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
+      "technologies": "",
+      "url": "",
+      "media": [],
+      "published": true
     }
   ],
   "skills": [
