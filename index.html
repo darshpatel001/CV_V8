@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/home-v56.css?v=56.1">
+  <link rel="stylesheet" href="assets/css/home-v56.css?v=56.6">
 </head>
 <body>
 <header class="site-header">
@@ -44,10 +44,10 @@
 </header>
 
 <main>
-<section class="hero" id="home">
-  <div class="hero-visual" aria-hidden="true"><img src="assets/blog/images/stm32-development-board.jpg" alt="" fetchpriority="high"></div>
+<section class="hero hero-v56-6" id="home">
+  <div class="hero-circuit-art" aria-hidden="true"></div>
   <div class="hero-copy">
-    <p class="hero-kicker">DESIGN <i>·</i> DEVELOP <i>·</i> INNOVATE</p>
+    <p class="hero-kicker"><span class="hero-kicker-icon">▦</span> Embedded Systems &amp; Firmware</p>
     <h1>Hi, I’m <span data-bind="profile.name">Darsh Patel</span> 👋</h1>
     <h2>Embedded Systems &amp; Firmware Engineer</h2>
     <p class="hero-description" data-bind="profile.description">Passionate about designing complete embedded solutions — from mathematics and hardware architecture to PCB design and robust firmware.</p>
@@ -55,8 +55,19 @@
       <span>⚙ STM32</span><span>◉ ESP32</span><span>✣ DSP</span><span>⌁ IoT</span><span>▦ PCB Design</span><span>▣ Embedded Linux</span>
     </div>
     <div class="hero-actions">
-      <a class="button button-primary" href="#projects">Explore My Projects <b>→</b></a>
+      <a class="button button-primary" href="#projects">🚀 Explore My Projects <b>→</b></a>
       <a class="button button-outline" href="blog.html">▤ Read My Blog</a>
+    </div>
+  </div>
+  <div class="hero-visual hero-profile-visual hero-portrait-stage" aria-label="Darsh Patel profile photograph">
+    <div class="portrait-orbit portrait-orbit-one" aria-hidden="true"></div>
+    <div class="portrait-orbit portrait-orbit-two" aria-hidden="true"></div>
+    <img data-src-bind="profile.photo" src="media/3f634ac64c9b4dbe.png" alt="Darsh Patel" fetchpriority="high">
+    <div class="hero-expertise" aria-label="Engineering specialties">
+      <div class="hero-expertise-card"><span>▦</span><strong>Firmware<br>Development</strong></div>
+      <div class="hero-expertise-card"><span>⚙</span><strong>Embedded<br>Systems</strong></div>
+      <div class="hero-expertise-card"><span>⌘</span><strong>Industrial<br>Communication</strong></div>
+      <div class="hero-expertise-card"><span>ϟ</span><strong>Power &amp; Control<br>Electronics</strong></div>
     </div>
   </div>
 </section>

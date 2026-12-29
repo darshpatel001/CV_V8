@@ -35,6 +35,18 @@
       for (const key of path) value = value?.[key];
       if (value !== undefined) el.textContent = value;
     });
+    document.querySelectorAll('[data-src-bind]').forEach(el => {
+      const path = el.dataset.srcBind.split('.');
+      let value = data;
+      for (const key of path) value = value?.[key];
+      if (typeof value === 'string' && value.trim()) {
+        // Portfolio media paths are repository-relative; allow only local paths or HTTPS URLs.
+        const clean = value.trim();
+        if (/^https:\/\//i.test(clean) || !/^[a-z][a-z0-9+.-]*:/i.test(clean)) {
+          el.src = clean;
+        }
+      }
+    });
     document.querySelectorAll('[data-href-bind]').forEach(el => {
       const path = el.dataset.hrefBind.split('.');
       let value = data;
