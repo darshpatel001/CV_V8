@@ -7,3 +7,175 @@
 
 /* The home page highlights four existing projects; all remain available from the projects page. */
 .home-project-grid .project-card:nth-child(n+5){display:none}
+
+
+/* V56.5: polished profile portrait treatment for the light engineering portfolio.
+   The source portrait has black square corner pixels; a circular mask removes them. */
+.hero-profile-visual{
+  width:43%;
+  right:1.5%;
+  top:0;
+  bottom:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:visible;
+  clip-path:none;
+  background:transparent;
+}
+.hero-profile-visual:after{display:none}
+.hero-profile-visual img{
+  display:block;
+  width:clamp(250px,29vw,390px);
+  height:auto;
+  aspect-ratio:1/1;
+  max-height:calc(100% - 28px);
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  clip-path:circle(50% at 50% 50%);
+  border:5px solid #ffffff;
+  outline:2px solid #d7e5f6;
+  box-shadow:0 14px 36px rgba(18,48,87,.18),0 0 0 7px rgba(36,112,196,.07);
+  mix-blend-mode:normal;
+  filter:none;
+}
+@media(max-width:1050px){
+ .hero-profile-visual{width:39%;right:1%;}
+ .hero-profile-visual img{width:clamp(220px,30vw,330px)}
+}
+@media(max-width:760px){
+ .hero{padding-bottom:205px}
+ .hero-profile-visual{width:100%;height:190px;top:auto;bottom:0;right:0;opacity:1;clip-path:none;}
+ .hero-profile-visual img{width:174px;height:174px;max-height:none;border-width:4px;outline-width:1px;}
+}
+
+
+/* V56.6 — complete light engineering hero redesign, based on the approved preview. */
+.hero.hero-v56-6{
+  min-height:480px;
+  padding:48px clamp(30px,4.2vw,72px) 44px;
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(184,218,255,.62),transparent 34%),
+    linear-gradient(112deg,#f8fbff 0%,#eef5ff 56%,#e3efff 100%);
+  isolation:isolate;
+}
+.hero-v56-6:before{
+  right:39%;top:-35%;width:230px;height:170%;
+  background:rgba(255,255,255,.48);
+  border-left:1px solid rgba(165,195,232,.28);
+  border-right:1px solid rgba(165,195,232,.28);
+  z-index:0;
+}
+.hero-v56-6:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 72% 18%,rgba(30,125,219,.18) 0 2px,transparent 3px),
+    radial-gradient(circle at 94% 76%,rgba(30,125,219,.16) 0 2px,transparent 3px);
+}
+.hero-v56-6 .hero-copy{max-width:57%;width:57%;z-index:3}
+.hero-v56-6 .hero-kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:9px 16px;margin:0 0 22px;border-radius:30px;
+  background:rgba(220,235,255,.85);border:1px solid #cbdffb;
+  color:#153b6d;font-size:13px;font-weight:800;letter-spacing:.1px;
+}
+.hero-v56-6 .hero-kicker-icon{font-size:19px;color:#1266c2}
+.hero-v56-6 h1{font-size:clamp(38px,3.5vw,56px);line-height:1.08;letter-spacing:-2px;margin-bottom:8px}
+.hero-v56-6 h2{font-size:clamp(25px,2.5vw,39px);line-height:1.16;max-width:850px;margin-bottom:16px}
+.hero-v56-6 .hero-description{font-size:clamp(15px,1.2vw,19px);line-height:1.58;max-width:740px;margin-bottom:18px}
+.hero-v56-6 .hero-tags{gap:9px;margin:18px 0 20px}
+.hero-v56-6 .hero-tags span{padding:9px 14px;border-radius:24px;background:rgba(222,235,255,.86);border:1px solid #d4e4fa;font-size:13px;color:#17385f}
+.hero-v56-6 .hero-actions{gap:14px;margin-top:22px}
+.hero-v56-6 .hero-actions .button{min-height:52px;padding:13px 21px;border-radius:28px;font-size:15px}
+.hero-v56-6 .button-primary{background:linear-gradient(135deg,#0872d5,#0753ad);box-shadow:0 9px 20px rgba(10,91,177,.2)}
+.hero-v56-6 .button-outline{border:2px solid #176cc5;color:#102b50;background:rgba(255,255,255,.88)}
+.hero-v56-6 .hero-portrait-stage{
+  width:49%;right:0;top:0;bottom:0;overflow:visible;clip-path:none;
+  display:block;background:transparent;z-index:2;
+}
+.hero-v56-6 .hero-portrait-stage:after{display:none}
+.hero-v56-6 .hero-portrait-stage img{
+  position:absolute;left:43%;top:50%;transform:translate(-50%,-50%);
+  width:clamp(270px,24vw,390px);height:auto;aspect-ratio:1/1;
+  max-height:none;object-fit:cover;object-position:center;
+  border-radius:50%;clip-path:circle(50% at 50% 50%);
+  border:6px solid #fff;outline:4px solid #1876ca;
+  box-shadow:0 18px 46px rgba(20,75,135,.19),0 0 0 13px rgba(53,144,231,.08);
+  mix-blend-mode:normal;filter:none;z-index:3;
+}
+.hero-v56-6 .portrait-orbit{
+  position:absolute;left:43%;top:50%;width:clamp(300px,26vw,420px);
+  aspect-ratio:1;border:2px solid transparent;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:2;
+}
+.hero-v56-6 .portrait-orbit-one{border-top-color:#1481d9;border-right-color:#1481d9;transform:translate(-50%,-50%) rotate(24deg)}
+.hero-v56-6 .portrait-orbit-two{width:clamp(326px,28vw,452px);border-bottom-color:rgba(35,137,224,.55);border-left-color:rgba(35,137,224,.35);transform:translate(-50%,-50%) rotate(-22deg)}
+.hero-v56-6 .hero-expertise{
+  position:absolute;right:1.5%;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:14px;z-index:4;
+}
+.hero-v56-6 .hero-expertise-card{
+  display:flex;align-items:center;gap:12px;min-width:168px;
+  padding:11px 13px;border:1px solid rgba(207,224,245,.95);
+  border-radius:15px;background:rgba(255,255,255,.84);
+  box-shadow:0 7px 20px rgba(34,82,135,.09);backdrop-filter:blur(8px);
+  color:#122b4d;font-size:13px;line-height:1.35;
+}
+.hero-v56-6 .hero-expertise-card span{
+  width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+  border-radius:13px;background:#f0f6ff;color:#0870cf;font-size:23px;
+  box-shadow:0 3px 10px rgba(31,103,180,.09)
+}
+.hero-v56-6 .hero-expertise-card strong{font-weight:800}
+.hero-v56-6 + .quick-strip{
+  position:relative;z-index:5;margin:0 clamp(20px,3.5vw,56px);
+  width:calc(100% - clamp(40px,7vw,112px));
+  border:1px solid #e0eaf7;border-radius:22px;
+  box-shadow:0 12px 30px rgba(36,84,140,.09);
+}
+.hero-circuit-art{
+  position:absolute;right:0;top:0;width:54%;height:100%;pointer-events:none;z-index:1;opacity:.5;
+  background:
+    linear-gradient(135deg,transparent 0 47%,rgba(42,143,226,.25) 47.15% 47.4%,transparent 47.55%) 0 0/180px 150px,
+    linear-gradient(45deg,transparent 0 48%,rgba(42,143,226,.22) 48.15% 48.4%,transparent 48.55%) 30px 35px/210px 170px;
+  mask-image:linear-gradient(90deg,transparent,#000 24%,#000);
+}
+@media(max-width:1250px){
+ .hero-v56-6 .hero-copy{width:55%;max-width:55%}
+ .hero-v56-6 .hero-portrait-stage{width:47%}
+ .hero-v56-6 .hero-portrait-stage img{left:40%;width:clamp(245px,25vw,330px)}
+ .hero-v56-6 .portrait-orbit{left:40%}
+ .hero-v56-6 .hero-expertise{right:0}
+ .hero-v56-6 .hero-expertise-card{min-width:145px;padding:9px;font-size:11px}
+ .hero-v56-6 .hero-expertise-card span{width:36px;height:36px;flex-basis:36px}
+}
+@media(max-width:900px){
+ .hero.hero-v56-6{min-height:0;padding:38px 28px 34px}
+ .hero-v56-6 .hero-copy{width:100%;max-width:100%;padding-right:0}
+ .hero-v56-6 .hero-portrait-stage{position:relative;right:auto;top:auto;bottom:auto;width:100%;height:310px;margin-top:24px}
+ .hero-v56-6 .hero-portrait-stage img{left:50%;width:260px}
+ .hero-v56-6 .portrait-orbit{left:50%;width:285px}
+ .hero-v56-6 .portrait-orbit-two{width:310px}
+ .hero-v56-6 .hero-expertise{right:2%;gap:8px}
+ .hero-v56-6 .hero-expertise-card{min-width:145px}
+ .hero-v56-6 + .quick-strip{margin:0 16px;width:calc(100% - 32px)}
+}
+@media(max-width:600px){
+ .hero.hero-v56-6{padding:30px 18px 24px}
+ .hero-v56-6 .hero-kicker{font-size:11px;margin-bottom:16px}
+ .hero-v56-6 h1{font-size:36px}
+ .hero-v56-6 h2{font-size:24px}
+ .hero-v56-6 .hero-description{font-size:14px}
+ .hero-v56-6 .hero-tags span{font-size:11px;padding:7px 10px}
+ .hero-v56-6 .hero-actions{display:grid;grid-template-columns:1fr}
+ .hero-v56-6 .hero-actions .button{width:100%}
+ .hero-v56-6 .hero-portrait-stage{height:290px;margin-top:10px}
+ .hero-v56-6 .hero-portrait-stage img{width:210px}
+ .hero-v56-6 .portrait-orbit{width:232px}
+ .hero-v56-6 .portrait-orbit-two{width:252px}
+ .hero-v56-6 .hero-expertise{right:0;gap:6px}
+ .hero-v56-6 .hero-expertise-card{min-width:0;width:112px;padding:6px;border-radius:10px;font-size:9px;gap:6px}
+ .hero-v56-6 .hero-expertise-card span{width:28px;height:28px;flex-basis:28px;font-size:16px;border-radius:8px}
+ .hero-v56-6 + .quick-strip{margin:0 10px;width:calc(100% - 20px)}
+}

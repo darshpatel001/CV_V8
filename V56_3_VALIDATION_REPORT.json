@@ -1,0 +1,11 @@
+{
+  "homepage_hero_uses_profile_photo": true,
+  "profile_photo_file_exists": true,
+  "blog_post_uses_light_theme": true,
+  "blog_and_project_pages_share_light_styles": true,
+  "admin_media_contrast_override": true,
+  "project_records": 10,
+  "markdown_content_records": 12,
+  "javascript_files_checked": 17,
+  "javascript_failures": {}
+}
