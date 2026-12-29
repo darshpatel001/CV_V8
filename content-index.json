@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-29T10:00:10.795Z",
+  "generated": "2026-12-29T10:01:44.345Z",
   "items": [
     {
       "id": "blog-test",
@@ -43,7 +43,7 @@
       "category": "c",
       "date": "",
       "excerpt": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
-      "cover": "",
+      "cover": "media/a94ce105f0104673.png",
       "technologies": "",
       "projectUrl": "",
       "tags": [],
