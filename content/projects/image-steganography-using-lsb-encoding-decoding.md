@@ -21,7 +21,8 @@ category: "c"
 excerpt: "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message."
 cover: ""
 tags:
-status: "published"---
+status: "published"
+---
 
 # Image Steganography using LSB Encoding & Decoding
 
