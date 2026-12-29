@@ -5,7 +5,7 @@ type: "project"
 category: "c"
 date: ""
 excerpt: "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message."
-cover: "media/a94ce105f0104673.png"
+cover: "media/3dbd0df7f9564a5e.png"
 technologies: ""
 projectUrl: ""
 tags: []
