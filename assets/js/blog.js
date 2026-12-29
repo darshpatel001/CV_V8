@@ -59,7 +59,7 @@
   }
   const readingTime = body => Math.max(1,Math.ceil(String(body||'').trim().split(/\s+/).length/220));
   function coverMarkup(item){
-    if(!item.cover)return '<div class="blog-cover-placeholder"><b>DP</b><span>ENGINEERING JOURNAL</span></div>';
+    if(!item.cover)return `<div class="blog-cover-placeholder"><b>${item._kind==='study'?'TECH':'DP'}</b><span>${esc(item._category||'ENGINEERING JOURNAL').toUpperCase()}</span></div>`;
     const src=esc(/^(https?:|\/)/i.test(item.cover)?item.cover:resolveContentPath(item.cover)),type=mediaType(item.cover);
     if(type==='video')return `<video class="blog-card-video" muted playsinline preload="metadata" src="${src}"></video>`;
     return `<img src="${src}" alt="${esc(item.title||'Article cover')}" loading="lazy">`;

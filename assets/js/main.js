@@ -23,6 +23,9 @@
       if(statusText)statusText.textContent=employment.currentlyWorking===true?active:inactive;
       status.setAttribute('aria-label',statusText?.textContent||'Employment status');
     }
+    document.querySelectorAll('[data-company]').forEach(node=>node.textContent=employment.company||'Employer');
+    const summary=document.querySelector('[data-employment-summary]');
+    if(summary)summary.textContent=employment.currentlyWorking===true?'Currently working there':'Previous employment';
   }
 
   function setBoundContent(data) {
@@ -315,7 +318,7 @@
     if(!host)return;
     host.replaceChildren();
     (items||[]).forEach(item=>{
-      const wrap=document.createElement('div');
+      const wrap=document.createElement('div');wrap.className='quick-fact-item';
       const value=document.createElement('strong');value.textContent=item.value||'';
       const label=document.createElement('span');label.textContent=item.label||'';
       wrap.append(value,label);host.append(wrap);
