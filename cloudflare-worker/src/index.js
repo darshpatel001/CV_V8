@@ -443,13 +443,24 @@ export default {
           const portfolioFile = await github(env, "data/portfolio.json");
           const portfolio = JSON.parse(new TextDecoder().decode(decodeBase64(portfolioFile.content.replace(/\n/g, ""))));
           portfolio.projects = Array.isArray(portfolio.projects) ? portfolio.projects : [];
-          const oldProjectIndex = portfolio.projects.findIndex(project =>
-            slugifyProject(project.title) === (previousSlug || slug) || slugifyProject(project.title) === slug
-          );
-          let project = oldProjectIndex >= 0 ? portfolio.projects[oldProjectIndex] : null;
+          // Match by stable normalized title slug and collapse historical duplicates.
+          const matches = [];
+          portfolio.projects = portfolio.projects.filter(candidate => {
+            const candidateSlug = slugifyProject(candidate.title);
+            const isMatch = candidateSlug === (previousSlug || slug) || candidateSlug === slug;
+            if (isMatch) matches.push(candidate);
+            return !isMatch;
+          });
+          let project = matches.shift() || null;
           if (!project) {
             project = { category: "embedded", title: meta.title || slug, description: "", technologies: "", url: "", media: [] };
-            portfolio.projects.push(project);
+          }
+          // Preserve attachments from any duplicate records before removing them.
+          project.media = Array.isArray(project.media) ? project.media : [];
+          for (const duplicate of matches) {
+            for (const media of (Array.isArray(duplicate.media) ? duplicate.media : [])) {
+              if (!project.media.some(existing => existing.path && existing.path === media.path)) project.media.push(media);
+            }
           }
           project.title = String(meta.title || project.title || slug);
           if (meta.excerpt) project.description = String(meta.excerpt);
@@ -458,6 +469,8 @@ export default {
           if (meta.technologies) project.technologies = String(meta.technologies);
           if (meta.projectUrl) project.url = String(meta.projectUrl);
           project.published = meta.status !== "draft";
+          // Reinsert one canonical record at the original catalogue position (append if new).
+          portfolio.projects.push(project);
           const portfolioBytes = enc.encode(JSON.stringify(portfolio, null, 2));
           let portfolioBinary = "";
           for (let i = 0; i < portfolioBytes.length; i += 32768) portfolioBinary += String.fromCharCode(...portfolioBytes.subarray(i, i + 32768));

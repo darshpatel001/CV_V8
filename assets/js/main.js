@@ -629,14 +629,16 @@
     renderAppearance(data.appearance || {});
     renderMedia(data.media || []);
     renderHeroMedia(data.media || []);
-    const featuredOrder=['Home Automation using Firebase','I²C Smart Switch Module — WCH32V003','Car Black Box','Smart Capacitive Touch Module — WCH32V003'];
+    const featuredOrder=['Home Automation using Firebase','I²C Smart Switch Module — WCH32V003','Car Black Box','Smart Capacitive Touch Module — WCH32V003','Wireless Token System'];
     const allProjects=Array.isArray(data.projects)?data.projects.filter(project=>project&&project.published!==false):[];
     document.querySelectorAll('[data-project-count]').forEach(el=>{el.textContent=String(allProjects.length);});
     const featuredProjects=[...allProjects].sort((a,b)=>{
       const ai=featuredOrder.indexOf(a.title),bi=featuredOrder.indexOf(b.title);
       return (ai<0?999:ai)-(bi<0?999:bi);
     });
-    renderProjects(featuredProjects);
+    // Homepage and project catalogue share data/portfolio.json as their single source.
+    // Show five featured entries on the homepage; project.html lists the complete catalogue.
+    renderProjects(featuredProjects.slice(0, 5));
     renderAboutFacts(data.about?.facts || []);
     renderMoreLinks(data.links || []);
     renderEngineeringQuote(data.quotes || [], !document.documentElement.classList.contains('portfolio-data-ready'));

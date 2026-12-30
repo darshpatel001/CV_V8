@@ -55,15 +55,54 @@ function renderDetail(p){
   body.innerHTML=resolveMarkdownMedia(renderMarkdown(source));section.hidden=false;
   if(window.mermaid){try{mermaid.initialize({startOnLoad:false,securityLevel:"strict",theme:"default"});mermaid.run({nodes:body.querySelectorAll(".mermaid")});}catch(e){console.warn("Mermaid rendering failed",e);}}
   if(window.hljs)body.querySelectorAll("pre code[class*=language-]").forEach(node=>{try{hljs.highlightElement(node);}catch(_){}});
- }).catch(error=>console.warn("Project Markdown could not be loaded:",error));
+ }).catch(error=>{
+  console.warn("Project Markdown could not be loaded:",error);
+  const section=host.querySelector("#projectDocumentation"),body=section?.querySelector(".project-markdown-content");
+  if(section&&body){section.hidden=false;body.innerHTML=`<p class="content-error">Project Markdown could not be loaded: ${esc(error.message)}. Open Markdown Studio and verify that this document is saved and published.</p>`;}
+ });
 }
 fetch("data/portfolio.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(`Portfolio data unavailable (${r.status})`);return r.json();}).then(async data=>{
- const projects=Array.isArray(data.projects)?data.projects.filter(project=>project&&project.published!==false):[];
- try { const idx=await fetch('content-index.json?v='+Date.now(),{cache:'no-store'}); if(idx.ok){const manifest=await idx.json();const covers=new Map((manifest.items||[]).filter(x=>x.type==='project'&&x.cover&&x.published!==false&&x.status!=='draft').map(x=>[slug(x.slug||x.title),x.cover]));projects.forEach(p=>{p.cover=covers.get(slug(p.title))||p.cover||'';});} } catch(_) {}
+ const fromPortfolio=Array.isArray(data.projects)?data.projects.filter(project=>project&&project.published!==false):[];
+ let manifest={items:[]};
+ try {
+  const idx=await fetch("content-index.json?v="+Date.now(),{cache:"no-store"});
+  if(idx.ok)manifest=await idx.json();
+ } catch(error){console.warn("Markdown content index unavailable:",error);}
+ const docs=(Array.isArray(manifest.items)?manifest.items:[]).filter(x=>x&&x.type==="project"&&x.published!==false&&x.status!=="draft");
+ const bySlug=new Map();
+ // Preserve rich project metadata from portfolio.json as the canonical card data.
+ fromPortfolio.forEach(project=>{
+  const key=slug(project.title);
+  if(key&&!bySlug.has(key))bySlug.set(key,project);
+ });
+ // Add Markdown-only projects (created in Markdown Studio) if they are not already represented.
+ docs.forEach(doc=>{
+  const key=slug(doc.slug||doc.title);
+  if(!key)return;
+  const existing=bySlug.get(key);
+  if(existing){
+   existing.cover=doc.cover||existing.cover||"";
+   if(!existing.description&&doc.excerpt)existing.description=doc.excerpt;
+   if(!existing.technologies&&doc.technologies)existing.technologies=doc.technologies;
+  }else{
+   bySlug.set(key,{
+    title:doc.title||doc.slug,
+    description:doc.excerpt||"Project documentation and engineering notes.",
+    category:doc.category||"engineering",
+    technologies:doc.technologies||((doc.tags||[]).join(" · ")),
+    cover:doc.cover||"",
+    media:[],
+    published:true,
+    markdownOnly:true
+   });
+  }
+ });
+ const projects=[...bySlug.values()];
  const total=$("#projectTotal");if(total)total.textContent=projects.length;
  const host=$("#projectPageContent");
  const wanted=new URLSearchParams(location.search).get("project");
  if(wanted){const p=projects.find(x=>slug(x.title)===wanted);if(!p)throw new Error("This project could not be found.");renderDetail(p);return;}
  host.innerHTML=projects.map(card).join("")||'<p class="content-empty">No projects have been published yet.</p>';
 }).catch(err=>{const host=$("#projectPageContent");if(host)host.innerHTML=`<p class="content-error">${esc(err.message)}</p>`;});
+
 })();

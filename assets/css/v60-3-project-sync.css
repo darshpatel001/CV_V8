@@ -1,0 +1,28 @@
+/* V60.3 — consistent project catalogue density across homepage and full listing. */
+.home-project-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:stretch;
+}
+.home-project-grid .project-card{min-width:0;height:100%}
+.home-project-grid .project-card-thumb{height:auto;aspect-ratio:16/9;flex:0 0 auto}
+.home-project-grid .project-card h3{font-size:clamp(12px,1vw,15px);line-height:1.32}
+.home-project-grid .project-card p{font-size:12px;line-height:1.5;-webkit-line-clamp:3}
+.project-catalogue-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:stretch;
+}
+.project-catalogue-card{height:100%}
+.catalogue-image{height:auto;aspect-ratio:16/9;flex:0 0 auto}
+.catalogue-card-body h3{font-size:clamp(14px,1.05vw,17px);line-height:1.3}
+.catalogue-card-body p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:1200px){
+  .home-project-grid,.project-catalogue-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .home-project-grid,.project-catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .home-project-grid .project-card{padding:8px}
+  .catalogue-card-body{padding:12px}
+}
+@media (max-width:480px){
+  .home-project-grid,.project-catalogue-grid{grid-template-columns:1fr}
+}
