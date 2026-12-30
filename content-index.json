@@ -154,21 +154,6 @@
       "status": "published",
       "path": "content/projects/wireless-token-system.md",
       "published": true
-    },
-    {
-      "title": "aAdsda",
-      "slug": "aadsda",
-      "type": "project",
-      "category": "Embedded Systems",
-      "date": "2026-12-29",
-      "excerpt": "saasda",
-      "cover": "",
-      "technologies": "",
-      "projectUrl": "",
-      "tags": [],
-      "status": "published",
-      "path": "content/projects/aadsda.md",
-      "published": true
     }
   ]
 }
