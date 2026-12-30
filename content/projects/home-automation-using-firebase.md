@@ -7,8 +7,8 @@ category: "iot"
 excerpt: "ESP32-based dual-mode home automation with offline local control, remote control through Firebase Realtime Database and environmental monitoring."
 cover: ""
 tags:
-status: "published"---
-
+status: "published"
+---
 # Home Automation using Firebase
 
 ESP32-based dual-mode home automation with offline local control, remote control through Firebase Realtime Database and environmental monitoring.

@@ -7,8 +7,8 @@ category: "embedded"
 excerpt: "Simulated microwave, grill and convection modes with timer-based cooking control, keypad input and character LCD."
 cover: ""
 tags:
-status: "published"---
-
+status: "published"
+---
 # Microwave Oven Simulator
 
 Simulated microwave, grill and convection modes with timer-based cooking control, keypad input and character LCD.

@@ -7,8 +7,8 @@ category: "c"
 excerpt: "Built an inverted index to search words across multiple files using hashing and linked-list data structures."
 cover: ""
 tags:
-status: "published"---
-
+status: "published"
+---
 # Inverted Search Engine
 
 Built an inverted index to search words across multiple files using hashing and linked-list data structures.

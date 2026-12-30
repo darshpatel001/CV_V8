@@ -5,8 +5,6 @@
 @media(max-width:760px){.site-header{height:62px;padding:0 16px;justify-content:space-between}.brand{min-width:0}.brand-mark{width:42px;font-size:22px}.brand-copy strong{font-size:14px}.brand-copy small{font-size:9px}.menu-toggle{display:block;border:1px solid var(--line);background:white;border-radius:8px;padding:7px 10px;color:var(--ink)}.nav{display:none;position:absolute;top:61px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.nav.is-open{display:flex}.nav a{height:auto;padding:10px;border:0}.header-cta{padding:9px 10px;font-size:10px}.hero{min-height:0;padding:34px 20px 190px}.hero-visual{width:100%;height:180px;top:auto;clip-path:none;opacity:.9}.hero-visual img{object-position:center 48%}.hero:before{display:none}.hero-copy{max-width:100%}.hero h1{font-size:34px}.hero h2{font-size:22px}.hero-description{font-size:14px}.hero-tags{gap:6px}.hero-tags span{font-size:10px;padding:5px 8px}.quick-strip{grid-template-columns:repeat(2,1fr);padding:13px 16px}.quick-item{padding:6px 8px;border:0}.quick-item:first-child{padding-left:8px}.quick-item:last-child{grid-column:1/-1}.section{padding:23px 16px}.section-title-row{align-items:flex-start}.section-title-row h2{font-size:20px}.section-title-row p{max-width:340px}.small-link{font-size:10px;padding:6px 9px}.home-project-grid{grid-template-columns:1fr 1fr;gap:9px}.project-card{padding:7px}.project-card-thumb{height:90px}.project-card h3{font-size:12px}.project-card p{font-size:10px}.project-tags{font-size:9px}.latest-grid{grid-template-columns:1fr}.latest-card{min-height:100px}.about-two-col,.contact-layout,.education-grid{grid-template-columns:1fr}.footer{align-items:flex-start}.footer nav{order:3;width:100%;gap:12px}.footer>small{text-align:left}}
 @media(max-width:420px){.home-project-grid{grid-template-columns:1fr}.project-card-thumb{height:130px}.section-title-row{flex-direction:column}.quick-strip{grid-template-columns:1fr}.quick-item{border-bottom:1px solid #e4ebf5}.quick-item:last-child{border:0}.hero-actions .button{width:100%}}
 
-/* The home page highlights four existing projects; all remain available from the projects page. */
-.home-project-grid .project-card:nth-child(n+5){display:none}
 
 
 /* V56.5: polished profile portrait treatment for the light engineering portfolio.
@@ -186,3 +184,9 @@
 @media (min-width: 901px) and (max-width:1500px){.home-project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media (min-width: 601px) and (max-width:900px){.home-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media (max-width:600px){.home-project-grid{grid-template-columns:1fr;gap:12px}}
+
+/* V60.5 — show five editable featured projects without hiding the fifth card. */
+@media (min-width: 1200px){.home-project-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
+@media (min-width: 761px) and (max-width:1199px){.home-project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width: 501px) and (max-width:760px){.home-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.project-thumb-empty{display:grid;place-items:center;background:linear-gradient(135deg,#10263b,#174b66);color:#b9d9ee;font-size:11px;font-weight:800;letter-spacing:.12em}

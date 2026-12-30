@@ -7,8 +7,8 @@ category: "embedded"
 excerpt: "Wireless queue token management and customer notification system connecting controller and display units."
 cover: ""
 tags:
-status: "published"---
-
+status: "published"
+---
 # Wireless Token System
 
 Wireless queue token management and customer notification system connecting controller and display units.

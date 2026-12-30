@@ -2,14 +2,15 @@
 "use strict";
 const $=s=>document.querySelector(s);
 const slug=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const canonical=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const visuals=["media/606abf855b3a452a.webp","assets/backgrounds/mcu-architecture.svg","assets/backgrounds/dsp-control-loop.svg","assets/backgrounds/industrial-ethernet.svg","assets/backgrounds/power-electronics.svg","assets/backgrounds/signal-analysis.svg"];
+
 const year=$("#projectYear");if(year)year.textContent=new Date().getFullYear();
 function card(p,i){
  const media=(p.media||[]).find(m=>m&&m.path&&m.enabled!==false);
- const img=p.cover||p.thumbnail||(media&&media.type!=="video"&&media.type!=="document"?media.path:visuals[i%visuals.length]);
+ const img=p.cover||p.thumbnail||(media&&media.type!=="video"&&media.type!=="document"?media.path:"");
  return `<a class="project-catalogue-card" href="project.html?project=${encodeURIComponent(slug(p.title))}">
- <div class="catalogue-image">${media&&media.type==="video"?`<video src="${esc(media.path)}" muted playsinline preload="metadata"></video>`:`<img src="${esc(img)}" alt="${esc(p.title||'Engineering project')}" width="640" height="360" loading="lazy" decoding="async">`}</div>
+ <div class="catalogue-image">${media&&media.type==="video"?`<video src="${esc(media.path)}" muted playsinline preload="metadata"></video>`:(img?`<img src="${esc(img)}" alt="${esc(p.title||'Engineering project')}" width="640" height="360" loading="lazy" decoding="async">`:`<div class="project-thumb-empty">PROJECT PREVIEW</div>`)}</div>
  <div class="catalogue-card-body"><span class="catalogue-kicker">${esc(p.eyebrow||String(p.category||"ENGINEERING PROJECT").toUpperCase())}</span>
  <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="catalogue-tags">${String(p.technologies||"").split(/[·,|]/).map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join("")}</div><span class="catalogue-read">View project details ↗</span></div></a>`;
 }
@@ -22,10 +23,19 @@ function renderMarkdown(source){
  }
  return `<pre class="project-markdown-source">${esc(source)}</pre>`;
 }
-function resolveMarkdownMedia(html){
+function resolveMarkdownMedia(html,documentPath){
  const template=document.createElement("template");template.innerHTML=html;
+ const rootBase=new URL("./",location.href);
+ const docBase=documentPath?new URL(".",new URL(documentPath,rootBase)):rootBase;
  template.content.querySelectorAll("[src],[href]").forEach(node=>{
-  for(const attr of ["src","href"]){const value=node.getAttribute(attr);if(!value||/^(https?:|mailto:|tel:|#|\/)/i.test(value))continue;node.setAttribute(attr,new URL(value.replace(/^\.\//,""),new URL(".",location.href)).href);}
+  for(const attr of ["src","href"]){
+   const value=node.getAttribute(attr);if(!value||/^(https?:|mailto:|tel:|#|data:|blob:)/i.test(value))continue;
+   const clean=value.replace(/^\.\//,"").replace(/^\//,"");
+   // Uploaded media paths are repository-root relative, never relative to content/projects/.
+   const rootAsset=/^(media|assets|files|cv)\//i.test(clean);
+   const target=rootAsset?new URL(clean,rootBase):new URL(clean,docBase);
+   node.setAttribute(attr,target.href);
+  }
  });
  return template.innerHTML;
 }
@@ -39,7 +49,7 @@ async function loadProjectMarkdown(project){
  const response=await fetch(doc.path+"?v="+Date.now(),{cache:"no-store"});
  if(!response.ok)throw new Error("Project Markdown unavailable");
  const source=await response.text();
- return source.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/,"").trim();
+ return {source:source.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/,"").trim(),path:doc.path};
 }
 function renderDetail(p){
  $("#projectListingHero").hidden=true;$("#projectCatalogue").hidden=true;$("#projectDetail").hidden=false;
@@ -52,7 +62,7 @@ function renderDetail(p){
   if(!source)return;
   const section=host.querySelector("#projectDocumentation"),body=section?.querySelector(".project-markdown-content");
   if(!section||!body)return;
-  body.innerHTML=resolveMarkdownMedia(renderMarkdown(source));section.hidden=false;
+  body.innerHTML=resolveMarkdownMedia(renderMarkdown(source.source),source.path);section.hidden=false;
   if(window.mermaid){try{mermaid.initialize({startOnLoad:false,securityLevel:"strict",theme:"default"});mermaid.run({nodes:body.querySelectorAll(".mermaid")});}catch(e){console.warn("Mermaid rendering failed",e);}}
   if(window.hljs)body.querySelectorAll("pre code[class*=language-]").forEach(node=>{try{hljs.highlightElement(node);}catch(_){}});
  }).catch(error=>{
@@ -70,22 +80,29 @@ fetch("data/portfolio.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)
  } catch(error){console.warn("Markdown content index unavailable:",error);}
  const docs=(Array.isArray(manifest.items)?manifest.items:[]).filter(x=>x&&x.type==="project"&&x.published!==false&&x.status!=="draft");
  const bySlug=new Map();
- // Preserve rich project metadata from portfolio.json as the canonical card data.
+ const aliases=new Map();
+ // Portfolio records are canonical for media; index records enrich by exact title/slug aliases.
  fromPortfolio.forEach(project=>{
-  const key=slug(project.title);
+  const keys=[canonical(project.title),canonical(project.slug),canonical(slug(project.title))].filter(Boolean);
+  const key=keys[0];
   if(key&&!bySlug.has(key))bySlug.set(key,project);
+  keys.forEach(alias=>{if(!aliases.has(alias))aliases.set(alias,project);});
  });
- // Add Markdown-only projects (created in Markdown Studio) if they are not already represented.
  docs.forEach(doc=>{
-  const key=slug(doc.slug||doc.title);
-  if(!key)return;
-  const existing=bySlug.get(key);
+  const candidates=[canonical(doc.slug),canonical(doc.title)].filter(Boolean);
+  let existing=candidates.map(key=>aliases.get(key)).find(Boolean);
   if(existing){
-   existing.cover=doc.cover||existing.cover||"";
-   if(!existing.description&&doc.excerpt)existing.description=doc.excerpt;
-   if(!existing.technologies&&doc.technologies)existing.technologies=doc.technologies;
+   if(doc.cover)existing.cover=doc.cover;
+   // Keep the portfolio title as the canonical display title; Markdown remains authoritative for body content.
+   if(doc.excerpt)existing.description=doc.excerpt;
+   if(doc.technologies)existing.technologies=doc.technologies;
+   if(doc.projectUrl||doc.url)existing.url=doc.projectUrl||doc.url;
+   if(doc.category)existing.category=doc.category;
+   candidates.forEach(key=>aliases.set(key,existing));
   }else{
-   bySlug.set(key,{
+   const key=candidates[0]||canonical(doc.title);
+   if(!key||aliases.has(key))return;
+   const item={
     title:doc.title||doc.slug,
     description:doc.excerpt||"Project documentation and engineering notes.",
     category:doc.category||"engineering",
@@ -94,7 +111,9 @@ fetch("data/portfolio.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)
     media:[],
     published:true,
     markdownOnly:true
-   });
+   };
+   bySlug.set(key,item);
+   candidates.forEach(alias=>aliases.set(alias,item));
   }
  });
  const projects=[...bySlug.values()];

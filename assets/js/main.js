@@ -425,7 +425,7 @@
       const featuredMedia=(project.media||[]).find(item=>item&&item.path&&item.enabled!==false);
       const thumb=document.createElement('div');thumb.className='project-card-thumb';
       if(featuredMedia){if(featuredMedia.type==='video'){const video=document.createElement('video');video.src=featuredMedia.path;video.muted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.preload='metadata';thumb.append(video);}else if(featuredMedia.type==='document'||String(featuredMedia.path).toLowerCase().endsWith('.pdf')){thumb.classList.add('project-document-thumb');thumb.textContent='PDF DOCUMENT';}else{const image=document.createElement('img');image.src=featuredMedia.path;image.alt=featuredMedia.title||project.title||'Project preview';image.loading='lazy';thumb.append(image);}}
-      else {const visuals=['media/606abf855b3a452a.webp','assets/backgrounds/mcu-architecture.svg','assets/backgrounds/dsp-control-loop.svg','assets/backgrounds/industrial-ethernet.svg','assets/backgrounds/power-electronics.svg','assets/backgrounds/signal-analysis.svg'];const image=document.createElement('img');image.src=visuals[index%visuals.length];image.alt=project.title||'Engineering project';image.loading='lazy';image.decoding='async';image.width=640;image.height=360;thumb.append(image);}
+      else if(project.cover||project.thumbnail){const image=document.createElement('img');image.src=project.cover||project.thumbnail;image.alt=project.title||'Engineering project';image.loading='lazy';image.decoding='async';image.width=640;image.height=360;thumb.append(image);}else{thumb.classList.add('project-thumb-empty');thumb.setAttribute('aria-label','No project preview image uploaded');thumb.textContent='PROJECT PREVIEW';}
       card.append(thumb);
       const title = document.createElement('h3');title.textContent = safeText(project.title);
       const description = document.createElement('p');description.textContent = safeText(project.description);
@@ -441,12 +441,17 @@
     grid.replaceChildren(fragment);
     // V58: Markdown frontmatter cover is the project-card thumbnail source when supplied.
     fetch('content-index.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(index => {
-      const covers = new Map((index?.items || []).filter(x => x.type === 'project' && x.cover && x.published !== false && x.status !== 'draft').map(x => [String(x.slug || '').toLowerCase(), x.cover]));
+      const docs = new Map((index?.items || []).filter(x => x.type === 'project' && x.published !== false && x.status !== 'draft').map(x => [String(x.slug || '').toLowerCase(), x]));
       grid.querySelectorAll('.project-card').forEach(card => {
-        const title = card.querySelector('h3')?.textContent || '';
-        const key = title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-        const cover = covers.get(key); if (!cover) return;
-        const image = card.querySelector('.project-card-thumb img'); if (image) image.src = cover;
+        const titleNode=card.querySelector('h3');
+        const title=titleNode?.textContent||'';
+        const key=title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+        const doc=docs.get(key); if (!doc) return;
+        if(doc.title&&titleNode)titleNode.textContent=doc.title;
+        const description=card.querySelector('p');if(doc.excerpt&&description)description.textContent=doc.excerpt;
+        const tags=card.querySelector('.project-tags');if(doc.technologies&&tags)tags.textContent=doc.technologies;
+        const cover=doc.cover;
+        if(cover){const thumb=card.querySelector('.project-card-thumb');let image=thumb?.querySelector('img');if(!image&&thumb){thumb.replaceChildren();image=document.createElement('img');image.alt=doc.title||title;image.loading='lazy';image.decoding='async';thumb.append(image);}if(image)image.src=cover;}
       });
     }).catch(() => {});
     const count = document.querySelector('.filter[data-filter="all"] span');
@@ -629,12 +634,12 @@
     renderAppearance(data.appearance || {});
     renderMedia(data.media || []);
     renderHeroMedia(data.media || []);
-    const featuredOrder=['Home Automation using Firebase','I²C Smart Switch Module — WCH32V003','Car Black Box','Smart Capacitive Touch Module — WCH32V003','Wireless Token System'];
     const allProjects=Array.isArray(data.projects)?data.projects.filter(project=>project&&project.published!==false):[];
     document.querySelectorAll('[data-project-count]').forEach(el=>{el.textContent=String(allProjects.length);});
     const featuredProjects=[...allProjects].sort((a,b)=>{
-      const ai=featuredOrder.indexOf(a.title),bi=featuredOrder.indexOf(b.title);
-      return (ai<0?999:ai)-(bi<0?999:bi);
+      const af=Number.isFinite(Number(a.featuredOrder))?Number(a.featuredOrder):9999;
+      const bf=Number.isFinite(Number(b.featuredOrder))?Number(b.featuredOrder):9999;
+      return af-bf;
     });
     // Homepage and project catalogue share data/portfolio.json as their single source.
     // Show five featured entries on the homepage; project.html lists the complete catalogue.
