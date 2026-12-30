@@ -29,11 +29,14 @@ Console-based contact manager with add, search, edit, delete, display, sort and 
 
 ## Technologies
 
-Advanced C · Structures · File handling · Dynamic memory
+Advanced C · Structures · File handling · Dynamic memory · Darsh Patel
 
 ## Project link
 
 https://github.com/darshpatel001/AddressBook_Management_System_C
 
 
-![Leaf_earbud_X121](media/67fed694eb3f4f0d.jpeg)
+
+
+![WhatsApp Image 2026-12-12 at 6.22.21 PM](media/65715cbabe2d4f0c.jpeg)
+
