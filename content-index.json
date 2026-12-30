@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-30T12:20:01.418Z",
+  "generated": "2026-12-29T10:08:02.428Z",
   "items": [
     {
       "id": "study-ethernet-ip-adapter-architecture-study",
@@ -21,15 +21,15 @@
       "published": true
     },
     {
+      "id": "project-address-book-contact-log",
       "title": "Address Book Contact Log",
       "slug": "address-book-contact-log",
       "type": "project",
       "category": "c",
       "date": "",
+      "updated": "",
       "excerpt": "Console-based contact manager with add, search, edit, delete, display, sort and file-based persistence features.",
       "cover": "",
-      "technologies": "",
-      "projectUrl": "",
       "tags": [],
       "status": "published",
       "path": "content/projects/address-book-contact-log.md",
@@ -153,6 +153,41 @@
       "tags": [],
       "status": "published",
       "path": "content/projects/wireless-token-system.md",
+      "published": true
+    },
+    {
+      "title": "aAdsda",
+      "slug": "aadsda",
+      "type": "project",
+      "category": "Embedded Systems",
+      "date": "2026-12-29",
+      "excerpt": "saasda",
+      "cover": "",
+      "technologies": "",
+      "projectUrl": "",
+      "tags": [],
+      "status": "published",
+      "path": "content/projects/aadsda.md",
+      "published": true
+    },
+    {
+      "id": "project-image-steganography-using-lsb-encoding-decoding",
+      "title": "Image Steganography using LSB Encoding & Decoding",
+      "slug": "image-steganography-using-lsb-encoding-decoding",
+      "type": "project",
+      "category": "c",
+      "date": "",
+      "updated": "",
+      "excerpt": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
+      "cover": "",
+      "tags": [
+        "Embedded C",
+        "File I/O",
+        "Pointers",
+        "Bitwise operations"
+      ],
+      "status": "published",
+      "path": "content/projects/image-steganography-using-lsb-encoding-decoding.md",
       "published": true
     }
   ]
