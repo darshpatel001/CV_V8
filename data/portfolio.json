@@ -67,15 +67,6 @@
     },
     {
       "category": "c",
-      "eyebrow": "02 / C PROGRAMMING ↗",
-      "title": "Address Book Contact Log",
-      "description": "Console-based contact manager with add, search, edit, delete, display, sort and file-based persistence features.",
-      "technologies": "Advanced C · Structures · File handling · Dynamic memory",
-      "url": "https://github.com/darshpatel001/AddressBook_Management_System_C",
-      "media": []
-    },
-    {
-      "category": "c",
       "eyebrow": "03 / C PROGRAMMING ↗",
       "title": "Arbitrary Precision Calculator",
       "description": "Arithmetic calculator for integers beyond native data type limits using doubly linked lists. Supports addition, subtraction, multiplication and division.",
@@ -145,6 +136,16 @@
       "technologies": "Embedded C · STM8 · NRF24LNA · LCD · 7-segment · P10",
       "url": "https://github.com/darshpatel001/Wireless_Token_Display_System_STM8_NRF24",
       "media": []
+    },
+    {
+      "category": "c",
+      "eyebrow": "02 / C PROGRAMMING ↗",
+      "title": "Address Book Contact Log",
+      "description": "Console-based contact manager with add, search, edit, delete, display, sort and file-based persistence features.",
+      "technologies": "Advanced C · Structures · File handling · Dynamic memory",
+      "url": "https://github.com/darshpatel001/AddressBook_Management_System_C",
+      "media": [],
+      "published": true
     }
   ],
   "skills": [
