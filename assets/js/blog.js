@@ -13,7 +13,7 @@
       const type=mediaType(url); const caption=title?`<figcaption>${esc(title)}</figcaption>`:'';
       if(type==='video') return `<figure class="blog-media"><video controls preload="metadata" playsinline src="${src}"></video>${caption}</figure>`;
       if(type==='pdf') return `<figure class="blog-pdf"><a href="${src}" target="_blank" rel="noopener">Open PDF: ${esc(alt||'Document')} ↗</a><iframe loading="lazy" title="${esc(alt||'PDF document')}" src="${src}"></iframe></figure>`;
-      return `<figure class="blog-media"><img loading="lazy" alt="${esc(alt)}" src="${src}">${caption}</figure>`;
+      return `<figure class="blog-media"><img loading="lazy" decoding="async" width="1200" height="800" alt="${esc(alt)}" src="${src}">${caption}</figure>`;
     });
     out=out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_m,label,url)=>{const href=esc(/^(https?:|mailto:|tel:|\/)/i.test(url)?safeUrl(url):resolveContentPath(url));return href==='#'?label:`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;});
     return out.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/~~([^~]+)~~/g,'<del>$1</del>');
@@ -62,7 +62,7 @@
     if(!item.cover)return `<div class="blog-cover-placeholder"><b>${item._kind==='study'?'TECH':'DP'}</b><span>${esc(item._category||'ENGINEERING JOURNAL').toUpperCase()}</span></div>`;
     const src=esc(/^(https?:|\/)/i.test(item.cover)?item.cover:resolveContentPath(item.cover)),type=mediaType(item.cover);
     if(type==='video')return `<video class="blog-card-video" muted playsinline preload="metadata" src="${src}"></video>`;
-    return `<img src="${src}" alt="${esc(item.title||'Article cover')}" loading="lazy">`;
+    return `<img src="${src}" alt="${esc(item.title||'Article cover')}" width="640" height="360" loading="lazy" decoding="async">`;
   }
   function initDiagrams(){
     if(window.mermaid){try{window.mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme==='light'?'default':'dark'});window.mermaid.run({querySelector:'.post-body .mermaid, .blog-rich-content .mermaid'});}catch(_){}}
@@ -99,7 +99,7 @@
       if(!item){articleHost.innerHTML='<div class="blog-empty"><span>ARTICLE NOT FOUND</span><h1>This article is unavailable.</h1><p>It may be a draft or the link may have changed.</p><a class="button button-primary" href="blog.html">Back to Blog</a></div>';return;}
       const body=stripFrontMatter(item._kind==='study'?studyBody(item):item.body); document.title=`${item.title} | Darsh Patel`;
       document.getElementById('postCategory').textContent=item._category;document.getElementById('postTitle').textContent=item.title;document.getElementById('postDate').textContent=item.date||item.updated||'';document.getElementById('postExcerpt').textContent=item.excerpt||item.summary||cleanExcerpt(body)||'';
-      const cover=document.getElementById('postCover');if(item.cover){cover.src=/^(https?:|\/)/i.test(item.cover)?item.cover:resolveContentPath(item.cover);cover.hidden=false;}else cover.hidden=true;
+      const cover=document.getElementById('postCover');if(item.cover){cover.src=/^(https?:|\/)/i.test(item.cover)?item.cover:resolveContentPath(item.cover);cover.width=1200;cover.height=675;cover.loading='lazy';cover.decoding='async';cover.hidden=false;}else cover.hidden=true;
       document.getElementById('postBody').innerHTML=markdown(body);document.getElementById('postTags').innerHTML=(item.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('');
       const read=document.createElement('span');read.className='post-reading-time';read.textContent=`${readingTime(body)} min read`;document.getElementById('postDate').after(read);initDiagrams();return;
     }

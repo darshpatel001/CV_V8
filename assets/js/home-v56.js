@@ -40,7 +40,7 @@
         const slug = encodeURIComponent(item.slug || "");
         const kind = String(item.type || "blog").toUpperCase();
         return `<a class="latest-card" href="blog-post.html?kind=${encodeURIComponent(String(item.type || "blog") === "study" ? "study" : "article")}&slug=${slug}">
-          <img src="${cover}" alt="" loading="lazy" onerror="this.style.display='none'">
+          <img src="${cover}" alt="${title}" width="640" height="360" loading="lazy" decoding="async" onerror="this.style.display='none'">
           <span class="latest-copy"><h3>${title}</h3><p>${excerpt}</p><span class="latest-meta">▣ ${formatDate(item.date || item.updated)} &nbsp; · &nbsp; ${esc(kind)}</span></span>
         </a>`;
       }).join("");

@@ -1,0 +1,5 @@
+/* V60 performance: reserve image geometry to prevent layout shifts. */
+.hero-portrait-stage > img { display:block; width:100%; height:auto; aspect-ratio:1 / 1; object-fit:cover; }
+.project-card img, .project-card .project-thumb img, .home-project-grid img, .latest-grid img, .catalogue-image img { display:block; width:100%; height:100%; aspect-ratio:16 / 9; object-fit:cover; }
+.certification-gallery img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:cover; }
+.blog-media img, .post-cover { display:block; max-width:100%; height:auto; }
