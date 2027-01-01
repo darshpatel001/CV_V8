@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2027-01-01T11:33:33.418Z",
+  "generated": "2027-01-01T11:35:20.410Z",
   "items": [
     {
       "id": "study-ethernet-ip-adapter-architecture-study",
@@ -71,12 +71,13 @@
       "slug": "car-black-box",
       "type": "project",
       "category": "embedded",
-      "date": "",
-      "updated": "",
       "excerpt": "Automotive event logger on PIC16F877A, recording events with timestamps and speed information using RTC and EEPROM storage.",
       "cover": "",
       "tags": [],
       "status": "published",
+      "date": "",
+      "technologies": "",
+      "projectUrl": "",
       "path": "content/projects/car-black-box.md",
       "published": true
     },
