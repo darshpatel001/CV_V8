@@ -13,7 +13,7 @@ date: ""
 cover: ""
 ---
 
-# Image Steganography using LSB Encoding & Decoding
+# Darsh patel Image Steganography using LSB Encoding & Decoding
 
 Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.
 
