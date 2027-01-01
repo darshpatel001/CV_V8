@@ -94,15 +94,6 @@
     },
     {
       "category": "embedded",
-      "eyebrow": "05 / EMBEDDED SYSTEMS ↗",
-      "title": "Car Black Box",
-      "description": "Automotive event logger on PIC16F877A, recording events with timestamps and speed information using RTC and EEPROM storage.",
-      "technologies": "PIC16F877A · EEPROM · RTC · I²C · UART · ADC",
-      "url": "https://github.com/darshpatel001/Car_Black_Box_PIC16F877A",
-      "media": []
-    },
-    {
-      "category": "embedded",
       "eyebrow": "06 / EMBEDDED SYSTEMS ↗",
       "title": "Microwave Oven Simulator",
       "description": "Simulated microwave, grill and convection modes with timer-based cooking control, keypad input and character LCD.",
@@ -170,6 +161,16 @@
       "description": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
       "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
       "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
+      "media": [],
+      "published": true
+    },
+    {
+      "category": "embedded",
+      "eyebrow": "05 / EMBEDDED SYSTEMS ↗",
+      "title": "Car Black Box",
+      "description": "Automotive event logger on PIC16F877A, recording events with timestamps and speed information using RTC and EEPROM storage.",
+      "technologies": "PIC16F877A · EEPROM · RTC · I²C · UART · ADC",
+      "url": "https://github.com/darshpatel001/Car_Black_Box_PIC16F877A",
       "media": [],
       "published": true
     }
