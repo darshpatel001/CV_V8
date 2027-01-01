@@ -9,7 +9,7 @@ technologies: "Embedded C · File I/O · Pointers · Bitwise operations"
 projectUrl: "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C"
 tags: ["Embedded C", "File I/O", "Pointers", "Bitwise operations"]
 status: "published"
-date: ""
+date: "2027-01-05"
 cover: ""
 ---
 
