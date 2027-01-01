@@ -6,10 +6,14 @@ type: "project"
 category: "embedded"
 excerpt: "Automotive event logger on PIC16F877A, recording events with timestamps and speed information using RTC and EEPROM storage."
 cover: ""
-tags:
+tags: []
 status: "published"
+date: ""
+technologies: ""
+projectUrl: ""
 ---
-# Car Black Box
+
+# Car Black Box Developed by Darsh Patel
 
 Automotive event logger on PIC16F877A, recording events with timestamps and speed information using RTC and EEPROM storage.
 
