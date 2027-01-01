@@ -1,6 +1,6 @@
 ---
 id: "project-image-steganography-using-lsb-encoding-decoding"
-title: "Image Steganography using LSB Encoding & Decoding"
+title: "Image Steganography using LSB"
 slug: "image-steganography-using-lsb-encoding-decoding"
 type: "project"
 category: "c"
@@ -9,6 +9,8 @@ technologies: "Embedded C · File I/O · Pointers · Bitwise operations"
 projectUrl: "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C"
 tags: ["Embedded C", "File I/O", "Pointers", "Bitwise operations"]
 status: "published"
+date: ""
+cover: ""
 ---
 
 # Image Steganography using LSB Encoding & Decoding
