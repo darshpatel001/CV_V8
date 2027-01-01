@@ -3,24 +3,6 @@
   "generated": "2027-01-01T11:38:27.298Z",
   "items": [
     {
-      "id": "study-ethernet-ip-adapter-architecture-study",
-      "title": "EtherNet/IP Adapter Architecture Study",
-      "slug": "ethernet-ip-adapter-architecture-study",
-      "type": "study",
-      "category": "Industrial Communication",
-      "date": "2026-12-01",
-      "updated": "2026-12-01",
-      "excerpt": "Technical study of the EtherNet/IP Adapter role, CIP communication model and the architecture required to evaluate an embedded implementation.",
-      "cover": "",
-      "tags": [],
-      "status": "published",
-      "featured": true,
-      "domain": "Industrial Communication",
-      "work_status": "research",
-      "path": "content/studies/ethernet-ip-adapter-architecture-study.md",
-      "published": true
-    },
-    {
       "id": "project-address-book-contact-log",
       "title": "Address Book Contact Log",
       "slug": "address-book-contact-log",
