@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2027-01-01T11:32:05.043Z",
+  "generated": "2027-01-01T11:33:33.418Z",
   "items": [
     {
       "id": "study-ethernet-ip-adapter-architecture-study",
@@ -171,7 +171,7 @@
         "Bitwise operations"
       ],
       "status": "published",
-      "date": "",
+      "date": "2027-01-05",
       "cover": "",
       "path": "content/projects/image-steganography-using-lsb-encoding-decoding.md",
       "published": true
