@@ -13,7 +13,7 @@ technologies: ""
 projectUrl: ""
 ---
 
-# Car Black Box Developed by Darsh Patel
+# Car Black Box
 
 Automotive event logger on PIC16F877A, recording events with timestamps and speed information using RTC and EEPROM storage.
 
