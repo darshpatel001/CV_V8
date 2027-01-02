@@ -238,7 +238,8 @@ function openProject(i){
 }
 async function saveProject(){
   const i=editors.project;
-  const p={category:$('pCategory').value,eyebrow:`${String(i<0?data.projects.length+1:i+1).padStart(2,'0')} / ${$('pCategory').selectedOptions[0].text.toUpperCase()}`,title:$('pTitle').value.trim(),description:$('pDescription').value.trim(),technologies:$('pTech').value.trim(),url:$('pUrl').value.trim(),media:projectMediaDraft};
+  const existing=i<0?{}:data.projects[i];
+  const p={id:existing.id,slug:existing.slug,category:$('pCategory').value,eyebrow:`${String(i<0?data.projects.length+1:i+1).padStart(2,'0')} / ${$('pCategory').selectedOptions[0].text.toUpperCase()}`,title:$('pTitle').value.trim(),description:$('pDescription').value.trim(),technologies:$('pTech').value.trim(),url:$('pUrl').value.trim(),media:projectMediaDraft};
   if(!p.title)return alert('Enter a project title.');
   const files=Array.from($('projectMediaFiles').files||[]);
   try{
