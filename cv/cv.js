@@ -50,10 +50,14 @@ function render(data,profile,length){
  summary.append(el('p','cv-summary',chosen.summary||cv.summary||p.summary||profiles[profile].fallback));first.main.append(summary);
  const ex=data.experience||[];
  addSection(first.main,'Professional Experience','experience',ex,x=>entry(x.role,x.organization,x.period,(x.description||'')+(x.note?' '+x.note:'')));
- const projects=(data.projects||[]).filter(x=>(cv.projectTitles||[]).includes(x.title)).slice(0,6);
+ const projectSeen=new Set();
+ const projects=(data.projects||[]).filter(x=>{
+  if(!(cv.projectTitles||[]).includes(x.title)||projectSeen.has(x.title))return false;
+  projectSeen.add(x.title);return true;
+ });
  const research=cv.includeResearch!==false?(data.research||[]).filter(x=>x.enabled!==false&&(cv.researchTitles||[]).includes(x.title)):[];
  const certs=cv.includeCertifications!==false?(data.certifications||[]).slice(0,12):[];
- const [page1Projects,page2Projects]=weightedSplit(projects,x=>(String(x.title||'').length+String(x.technologies||'').length+String(x.description||'').length*0.9+100));
+ const [page1Projects,page2Projects]=length==='one'?[projects.slice(0,6),[]]:weightedSplit(projects,x=>(String(x.title||'').length+String(x.technologies||'').length+String(x.description||'').length*0.9+100));
  if(page1Projects.length)addSection(first.main,'Selected Engineering Projects','projects',page1Projects,projectEntry);
  const page2=makePage(doc,'cv-page-two');makeHeader(page2,name,role);
  const second=makeLayout(page2);
@@ -75,6 +79,15 @@ function render(data,profile,length){
  document.title=`${name} — ${role} CV`;
 }
 function update(){const profile=$('profileSelect').value,length=$('lengthSelect').value;if(source)render(source,profile,length);const url=new URL(location.href);url.searchParams.set('profile',profile);url.searchParams.set('length',length);history.replaceState({},'',url);}
-const params=new URLSearchParams(location.search);$('profileSelect').value=profiles[params.get('profile')]?params.get('profile'):'firmware';$('lengthSelect').value=params.get('length')==='one'?'one':'two';$('profileSelect').addEventListener('change',update);$('lengthSelect').addEventListener('change',update);$('printCv').addEventListener('click',()=>window.print());
-fetch('../data/portfolio.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Could not load shared portfolio data. Start the local preview server or check the published data path.');return r.json();}).then(data=>{source=data;update();}).catch(error=>{$('cvDocument').replaceChildren(el('div','loading',error.message));});
+const params=new URLSearchParams(location.search);
+$('profileSelect').addEventListener('change',update);$('lengthSelect').addEventListener('change',update);$('printCv').addEventListener('click',()=>window.print());
+fetch('../data/portfolio.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Could not load shared portfolio data. Start the local preview server or check the published data path.');return r.json();}).then(data=>{
+ source=data;
+ const settings=data.cv||{};
+ const requestedProfile=params.get('profile');
+ const requestedLength=params.get('length');
+ $('profileSelect').value=profiles[requestedProfile]?requestedProfile:(profiles[settings.defaultProfile]?settings.defaultProfile:'firmware');
+ $('lengthSelect').value=['one','two'].includes(requestedLength)?requestedLength:(settings.defaultLength==='one'?'one':'two');
+ update();
+}).catch(error=>{$('cvDocument').replaceChildren(el('div','loading',error.message));});
 })();

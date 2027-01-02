@@ -156,6 +156,8 @@
 
 
 
+  document.getElementById('quoteNext')?.addEventListener('click',()=>renderEngineeringQuote(window.__portfolioQuotes||[],true));
+
   let heroSlideTimer = null;
   let activeHeroSlide = 0;
   function renderAppearance(appearance={}) {
@@ -357,51 +359,51 @@
     const timeline=document.querySelector('#experience .timeline');
     if (!timeline) return;
     timeline.replaceChildren();
-    (items || []).forEach((item,index)=>{
-      const entry=document.createElement('article');entry.className='career-entry';entry.dataset.index=String(index);
-      const summary=document.createElement('section');summary.className='career-summary';
-      const org=document.createElement('h3');org.className='career-org';org.textContent=item.organization||item.role||'Experience';summary.append(org);
-      const logoArea=document.createElement('div');logoArea.className='career-logos';
-      const logos=Array.isArray(item.logos)&&item.logos.length?item.logos:(item.logo?[item.logo]:[]);
-      if(logos.length){logos.forEach(logo=>{
-        if(typeof logo==='string'){const wordmark=document.createElement('span');wordmark.className='career-wordmark';wordmark.textContent=logo;logoArea.append(wordmark);}
-        else if(logo&&logo.src){const img=document.createElement('img');img.src=logo.src;img.alt=logo.alt||item.organization||'Organization logo';img.loading='lazy';img.onerror=()=>{const fallback=document.createElement('span');fallback.className='career-wordmark';fallback.textContent=item.logoFallback||item.organization||'Organization';img.replaceWith(fallback);};logoArea.append(img);}
-      });}
-      else {const wordmark=document.createElement('span');wordmark.className='career-wordmark';wordmark.textContent=item.logoFallback||item.organization||item.role||'Organization';logoArea.append(wordmark);}
-      summary.append(logoArea);
-      const role=document.createElement('p');role.className='career-role';role.textContent=item.role||'';summary.append(role);
-      const badges=document.createElement('div');badges.className='career-badges';
-      if(item.domain){const domain=document.createElement('span');domain.className='career-badge career-domain';const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent='▦';domain.append(icon,document.createTextNode(' '+item.domain));badges.append(domain);}
-      if(item.location){const location=document.createElement('span');location.className='career-badge career-location';const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent='⌖';location.append(icon,document.createTextNode(' '+item.location));badges.append(location);}
-      if(badges.childElementCount)summary.append(badges);
-      if(item.summary||item.description){const quote=document.createElement('p');quote.className='career-summary-quote';quote.textContent=item.summary||item.description;summary.append(quote);}
-
-      const axis=document.createElement('div');axis.className='career-axis';axis.setAttribute('aria-hidden','true');
-      const details=document.createElement('section');details.className='career-details';
-      const date=document.createElement('div');date.className='career-date';const calendar=document.createElement('span');calendar.setAttribute('aria-hidden','true');calendar.textContent='▦';date.append(calendar,document.createTextNode(' '+(item.period||'')));details.append(date);
-      const detailCard=document.createElement('div');detailCard.className='career-detail-card';
-      const label=document.createElement('h4');label.className='career-achievements-title';const listIcon=document.createElement('span');listIcon.setAttribute('aria-hidden','true');listIcon.textContent='☷';label.append(listIcon,document.createTextNode(' Key Achievements'));detailCard.append(label);
+    (items || []).forEach(item=>{
+      const card=document.createElement('article');card.className='career-entry';
+      const header=document.createElement('div');header.className='career-card-header';
+      const identity=document.createElement('div');identity.className='career-identity';
+      const org=document.createElement('h3');org.className='career-org';org.textContent=item.organization||'Organization';
+      const role=document.createElement('p');role.className='career-role';role.textContent=item.role||'';
+      identity.append(org,role);
+      const period=document.createElement('span');period.className='career-date';period.textContent=item.period||'';
+      header.append(identity,period);card.append(header);
+      const meta=document.createElement('div');meta.className='career-badges';
+      [item.domain,item.location].filter(Boolean).forEach(value=>{const badge=document.createElement('span');badge.className='career-badge';badge.textContent=value;meta.append(badge);});
+      if(meta.childElementCount)card.append(meta);
+      if(item.summary||item.description){const summary=document.createElement('p');summary.className='career-summary-quote';summary.textContent=item.summary||item.description;card.append(summary);}
       const achievements=Array.isArray(item.achievements)?item.achievements.filter(Boolean):[];
-      if(achievements.length){const list=document.createElement('ul');list.className='career-achievements';achievements.forEach(value=>{const li=document.createElement('li');const check=document.createElement('span');check.className='career-check';check.textContent='✓';const text=document.createElement('span');text.textContent=value;li.append(check,text);list.append(li);});detailCard.append(list);}
-      else {const desc=document.createElement('p');desc.className='career-detail-description';desc.textContent=item.detailDescription||item.description||'Experience details will be added soon.';detailCard.append(desc);}
-      if(item.note){const note=document.createElement('p');note.className='career-note';note.textContent=item.note;detailCard.append(note);}
-      details.append(detailCard);
-      entry.append(summary,axis,details);timeline.append(entry);
+      if(achievements.length){const heading=document.createElement('h4');heading.className='career-achievements-title';heading.textContent='Key achievements';card.append(heading);
+        const list=document.createElement('ul');list.className='career-achievements';
+        achievements.forEach(value=>{const li=document.createElement('li');li.textContent=value;list.append(li);});card.append(list);}
+      if(item.note){const note=document.createElement('p');note.className='career-note';note.textContent=item.note;card.append(note);}
+      timeline.append(card);
     });
     if (!prefersReduced) observeReveal(timeline.querySelectorAll('.career-entry'));
   }
 
-  function renderEducation(items, certifications) {
+  function renderEducation(items) {
     const list=document.querySelector('#education .education-list');
-    const cert=document.querySelector('#education .cert-list ul');
-    if(list){list.replaceChildren();(items||[]).forEach(item=>{
+    if(!list)return;
+    list.replaceChildren();
+    (items||[]).forEach(item=>{
       const article=document.createElement('article');
       const period=document.createElement('span');period.textContent=item.period||'';
       const title=document.createElement('h3');title.textContent=item.qualification||'';
       const desc=document.createElement('p');desc.textContent=[item.institution,item.result].filter(Boolean).join(' · ');
       article.append(period,title,desc);list.append(article);
-    });}
-    if(cert){cert.replaceChildren();(certifications||[]).forEach(value=>{const li=document.createElement('li');li.textContent=value;cert.append(li);});}
+    });
+  }
+
+  function renderPublicCertifications(items) {
+    const list=document.querySelector('#certifications .certification-list');
+    if(!list)return;
+    list.replaceChildren();
+    (items||[]).forEach(value=>{
+      const li=document.createElement('li');
+      li.textContent=typeof value==='string'?value:[value.title,value.organization,value.date].filter(Boolean).join(' · ');
+      list.append(li);
+    });
   }
 
 
@@ -650,7 +652,8 @@
     renderSkills(data.skills || []);
     // V58: Technology Stack duplicated the Technical Skills data. Keep one authoritative section.
     renderExperience(data.experience || []);
-    renderEducation(data.education || [], data.certifications || []);
+    renderEducation(data.education || []);
+    renderPublicCertifications(data.certifications || []);
     renderCertificationGallery(data.certificationMedia || []);
     document.documentElement.classList.add('portfolio-data-ready');
   }

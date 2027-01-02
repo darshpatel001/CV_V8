@@ -1,4 +1,5 @@
 ---
+project_id: project-smart-capacitive-touch-module-wch32v003
 id: "project-smart-capacitive-touch-module-wch32v003"
 title: "Smart Capacitive Touch Module — WCH32V003"
 slug: "smart-capacitive-touch-module-wch32v003"

@@ -1,4 +1,5 @@
 ---
+project_id: project-arbitrary-precision-calculator
 id: "project-arbitrary-precision-calculator"
 title: "Arbitrary Precision Calculator"
 slug: "arbitrary-precision-calculator"

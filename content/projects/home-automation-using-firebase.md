@@ -1,4 +1,5 @@
 ---
+project_id: project-home-automation-using-firebase
 id: "project-home-automation-using-firebase"
 title: "Home Automation using Firebase"
 slug: "home-automation-using-firebase"

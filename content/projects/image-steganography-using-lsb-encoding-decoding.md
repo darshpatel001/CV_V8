@@ -1,4 +1,5 @@
 ---
+project_id: project-image-steganography-using-lsb-encoding-decoding
 id: "project-image-steganography-using-lsb-encoding-decoding"
 title: "Image Steganography using LSB"
 slug: "image-steganography-using-lsb-encoding-decoding"

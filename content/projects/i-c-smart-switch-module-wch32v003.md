@@ -1,4 +1,5 @@
 ---
+project_id: project-i-c-smart-switch-module-wch32v003
 id: "project-i-c-smart-switch-module-wch32v003"
 title: "I²C Smart Switch Module — WCH32V003"
 slug: "i-c-smart-switch-module-wch32v003"

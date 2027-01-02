@@ -1,4 +1,5 @@
 ---
+project_id: project-microwave-oven-simulator
 id: "project-microwave-oven-simulator"
 title: "Microwave Oven Simulator"
 slug: "microwave-oven-simulator"

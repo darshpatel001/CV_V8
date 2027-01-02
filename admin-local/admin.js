@@ -6,13 +6,36 @@ let data=null;
 let projectMediaDraft=[];
 const editors={fact:-1,skill:-1,project:-1,research:-1,experience:-1,education:-1,certification:-1,link:-1,quote:-1,blog:-1};
 const status=text=>$('saveStatus').textContent=text;
+const projectKey=value=>{
+  const key=String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return ['image-steganography-using-lsb','image-steganography-using-lsb-encoding-decoding'].includes(key)?'image-steganography-using-lsb-encoding-decoding':key;
+};
 const ensureShape=next=>{
   next.profile ||= {}; next.about ||= {}; next.contacts ||= {}; next.cv ||= {defaultLength:'two',includeResearch:true,includeCertifications:true,profiles:{},projectTitles:[],skillTitles:[],researchTitles:[]};
-  next.projects ||= []; next.blog ||= []; if(!Array.isArray(next.certificationMedia)) next.certificationMedia=[]; if(!Array.isArray(next.research)) next.research=[{"title": "EtherNet/IP Adapter Architecture Study", "domain": "Industrial Communication", "type": "Protocol & Architecture Study", "status": "research", "summary": "Technical study of the EtherNet/IP Adapter role, CIP communication model and the architecture required to evaluate an embedded implementation.", "scope": "Reviewed the distinction between Explicit Messaging and Implicit I/O communication; explored CIP object concepts, connection management, adapter responsibilities and the role of an industrial PLC such as Rockwell CompactLogix.", "findings": "The study identified the main software and integration areas that would need to be addressed: Ethernet interface and socket handling, encapsulation and CIP services, identity and communication objects, I/O assembly data, connection configuration, timing behaviour and interoperability testing.", "nextSteps": "Implementation has not yet been completed. Potential next steps include selecting or evaluating a suitable stack, preparing a target-specific porting plan, implementing a minimal adapter profile, and validating it against a PLC or conformance test setup.", "references": [], "updated": "Dec 2026", "featured": true, "enabled": true}]; next.skills ||= []; next.experience ||= []; next.education ||= [];
+  next.projects ||= [];
+  const uniqueProjects=[], projectPositions=new Map();
+  next.projects.forEach(project=>{
+    if(!project || !project.title)return;
+    const key=projectKey(project.slug||project.title);
+    if(projectPositions.has(key)){
+      const existing=uniqueProjects[projectPositions.get(key)];
+      existing.media=[...(existing.media||[]),...(project.media||[])].filter((m,i,a)=>m&&m.path&&a.findIndex(x=>x.path===m.path)===i);
+      ['description','technologies','url','cover'].forEach(field=>{if(!existing[field]&&project[field])existing[field]=project[field];});
+      return;
+    }
+    project.id=project.id||'project-'+key;project.slug=project.slug||key;
+    projectPositions.set(key,uniqueProjects.length);uniqueProjects.push(project);
+  });
+  next.projects=uniqueProjects;
+  next.blog ||= []; if(!Array.isArray(next.certificationMedia)) next.certificationMedia=[]; if(!Array.isArray(next.research)) next.research=[{"title": "EtherNet/IP Adapter Architecture Study", "domain": "Industrial Communication", "type": "Protocol & Architecture Study", "status": "research", "summary": "Technical study of the EtherNet/IP Adapter role, CIP communication model and the architecture required to evaluate an embedded implementation.", "scope": "Reviewed the distinction between Explicit Messaging and Implicit I/O communication; explored CIP object concepts, connection management, adapter responsibilities and the role of an industrial PLC such as Rockwell CompactLogix.", "findings": "The study identified the main software and integration areas that would need to be addressed: Ethernet interface and socket handling, encapsulation and CIP services, identity and communication objects, I/O assembly data, connection configuration, timing behaviour and interoperability testing.", "nextSteps": "Implementation has not yet been completed. Potential next steps include selecting or evaluating a suitable stack, preparing a target-specific porting plan, implementing a minimal adapter profile, and validating it against a PLC or conformance test setup.", "references": [], "updated": "Dec 2026", "featured": true, "enabled": true}]; next.skills ||= []; next.experience ||= []; next.education ||= [];
   next.certifications ||= []; next.about.facts ||= []; next.links ||= []; next.quotes ||= []; next.media ||= []; next.profile.photo ||= ''; next.appearance ||= {}; next.appearance.background ||= ''; next.appearance.slides ||= []; if(!next.appearance.slides.length) next.appearance.slides=[{"path": "assets/backgrounds/dsp-control-loop.svg", "kind": "background", "projectName": "", "enabled": true}, {"path": "assets/backgrounds/mcu-architecture.svg", "kind": "background", "projectName": "", "enabled": true}, {"path": "assets/backgrounds/power-electronics.svg", "kind": "background", "projectName": "", "enabled": true}, {"path": "assets/backgrounds/industrial-ethernet.svg", "kind": "background", "projectName": "", "enabled": true}, {"path": "assets/backgrounds/signal-analysis.svg", "kind": "background", "projectName": "", "enabled": true}]; next.appearance.overlayOpacity ??= 68; next.appearance.profilePhotoPosition ||= '50% 35%'; next.appearance.siteTheme ||= 'light';
   return next;
 };
 const saveData=async()=>{
+  data.projects=ensureShape(data).projects;
+  const validProjectTitles=new Set(data.projects.map(project=>project.title));
+  data.cv ||= {};
+  data.cv.projectTitles=[...new Set((data.cv.projectTitles||[]).filter(title=>validProjectTitles.has(title)))];
   const snapshot=JSON.stringify(data);
   localStorage.setItem('darshPortfolioDraft',snapshot);
   status('Saving all portfolio sections…');
@@ -20,7 +43,7 @@ const saveData=async()=>{
     const response=await window.PORTFOLIO_API('/api/portfolio',{method:'POST',headers:{'Content-Type':'application/json'},body:snapshot});
     if(!response.ok)throw new Error(`Server returned ${response.status}`);
     const result=await response.json();
-    status(`Saved · ${result.projects} projects · all sections synced`);
+    status(`Saved to GitHub · ${result.projects} projects · Pages deployment queued`);
     return true;
   }catch(error){
     console.error(error);status('Save failed · check Worker connection and login session.');return false;
@@ -262,8 +285,10 @@ function saveResearch(){
 
 function renderCvChoices(id,items,selected){
   const host=$(id);if(!host)return;host.replaceChildren();
+  const seen=new Set();
   (items||[]).forEach(item=>{
     const title=item.title||item.qualification||item.role||'Untitled';
+    if(seen.has(title))return;seen.add(title);
     const label=document.createElement('label');label.className='cv-choice';
     const input=document.createElement('input');input.type='checkbox';input.value=title;input.checked=(selected||[]).includes(title);
     const span=document.createElement('span');span.textContent=title;
@@ -273,7 +298,8 @@ function renderCvChoices(id,items,selected){
 function renderCvPanel(){
   data.cv||={defaultLength:'two',includeResearch:true,includeCertifications:true,profiles:{},projectTitles:[],skillTitles:[],researchTitles:[]};
   data.cv.profiles||={};
-  const profile=$('cvProfile').value||'firmware';
+  const profile=data.cv.defaultProfile||$('cvProfile').value||'firmware';
+  $('cvProfile').value=profile;
   const defaults={
     firmware:'Embedded firmware engineer focused on Embedded C, microcontroller peripherals, DSP platforms, device-level debugging and reliable firmware development.',
     systems:'Embedded systems engineer focused on hardware-software integration, electronics, firmware architecture, testing and connected embedded devices.',
@@ -286,8 +312,10 @@ function renderCvPanel(){
   renderCvChoices('cvProjectChoices',data.projects,data.cv.projectTitles||[]);
   renderCvChoices('cvSkillChoices',data.skills,data.cv.skillTitles||[]);
   renderCvChoices('cvResearchChoices',data.research,data.cv.researchTitles||[]);
+  const preview=document.querySelector('#panel-cv a[href^="../cv/"]');
+  if(preview)preview.href=`../cv/?profile=${encodeURIComponent(profile)}&length=${encodeURIComponent(data.cv.defaultLength)}`;
 }
-function saveCvSettings(){
+async function saveCvSettings(){
   data.cv||={};data.cv.profiles||={};
   const profile=$('cvProfile').value;
   const labels={firmware:'Embedded Firmware Engineer',systems:'Embedded Systems Engineer',industrial:'Industrial IoT Engineer'};
@@ -300,7 +328,10 @@ function saveCvSettings(){
   data.cv.projectTitles=selected('cvProjectChoices');
   data.cv.skillTitles=selected('cvSkillChoices');
   data.cv.researchTitles=selected('cvResearchChoices');
-  saveData();
+  await saveData();
+  const preview=document.querySelector('#panel-cv a[href^="../cv/"]');
+  if(preview)preview.href=`../cv/?profile=${encodeURIComponent(profile)}&length=${encodeURIComponent(data.cv.defaultLength)}`;
+  status('CV settings saved. Open Preview CV to verify the selected content before printing.');
 }
 
 function renderExperience(){renderList('experienceList',data.experience,(x,i)=>row(x.role,`${x.organization||''} · ${x.period||''} · ${x.domain||'No domain'} · ${x.location||'No location'} · ${(x.achievements||[]).length} achievements`,()=>openExperience(i),()=>{if(confirm(`Delete \"${x.role}\"?`)){data.experience.splice(i,1);renderExperience();saveData();}}));}

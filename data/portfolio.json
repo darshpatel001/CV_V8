@@ -63,7 +63,9 @@
       "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
       "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
       "media": [],
-      "published": true
+      "published": true,
+      "id": "project-image-steganography-using-lsb-encoding-decoding",
+      "slug": "image-steganography-using-lsb-encoding-decoding"
     },
     {
       "category": "c",
@@ -72,7 +74,9 @@
       "description": "Console-based contact manager with add, search, edit, delete, display, sort and file-based persistence features.",
       "technologies": "Advanced C · Structures · File handling · Dynamic memory",
       "url": "https://github.com/darshpatel001/AddressBook_Management_System_C",
-      "media": []
+      "media": [],
+      "id": "project-address-book-contact-log",
+      "slug": "address-book-contact-log"
     },
     {
       "category": "c",
@@ -81,7 +85,9 @@
       "description": "Arithmetic calculator for integers beyond native data type limits using doubly linked lists. Supports addition, subtraction, multiplication and division.",
       "technologies": "Advanced C · Doubly linked list · DSA",
       "url": "https://github.com/darshpatel001/Arbitrary_Precision_Calculator_Using_DLL_C",
-      "media": []
+      "media": [],
+      "id": "project-arbitrary-precision-calculator",
+      "slug": "arbitrary-precision-calculator"
     },
     {
       "category": "c",
@@ -90,7 +96,9 @@
       "description": "Built an inverted index to search words across multiple files using hashing and linked-list data structures.",
       "technologies": "Advanced C · Hash tables · Linked lists · File handling",
       "url": "https://github.com/darshpatel001/Inverted_Search_Using_Data_Structures_C",
-      "media": []
+      "media": [],
+      "id": "project-inverted-search-engine",
+      "slug": "inverted-search-engine"
     },
     {
       "category": "embedded",
@@ -99,7 +107,9 @@
       "description": "Simulated microwave, grill and convection modes with timer-based cooking control, keypad input and character LCD.",
       "technologies": "PIC16F877A · CLCD · Matrix keypad · Timers",
       "url": "https://github.com/darshpatel001/Microwave_Oven_Simulator_PIC16F877A",
-      "media": []
+      "media": [],
+      "id": "project-microwave-oven-simulator",
+      "slug": "microwave-oven-simulator"
     },
     {
       "category": "iot",
@@ -108,7 +118,9 @@
       "description": "ESP32-based dual-mode home automation with offline local control, remote control through Firebase Realtime Database and environmental monitoring.",
       "technologies": "ESP32 · Embedded C/C++ · Firebase · Wi-Fi · DHT11/22",
       "url": "https://github.com/darshpatel001/Smart_Home_Automation_ESP32_Firebase",
-      "media": []
+      "media": [],
+      "id": "project-home-automation-using-firebase",
+      "slug": "home-automation-using-firebase"
     },
     {
       "category": "embedded",
@@ -117,7 +129,9 @@
       "description": "Developed an I²C slave relay module that communicates with an external master controller to control multiple relay outputs.",
       "technologies": "WCH32V003 · Embedded C · Relay · I²C slave",
       "url": "https://github.com/darshpatel001/I2C_Smart_Switch_Module_WCH32V003",
-      "media": []
+      "media": [],
+      "id": "project-i-c-smart-switch-module-wch32v003",
+      "slug": "i-c-smart-switch-module-wch32v003"
     },
     {
       "category": "embedded",
@@ -126,7 +140,9 @@
       "description": "Designed a TTP223 capacitive touch module that reports touch status over I²C slave communication, including interrupt-driven communication.",
       "technologies": "WCH32V003 · TTP223 · Embedded C · I²C",
       "url": "https://github.com/darshpatel001/I2C_Smart_Capacitive_Touch_Module_CH32V003",
-      "media": []
+      "media": [],
+      "id": "project-smart-capacitive-touch-module-wch32v003",
+      "slug": "smart-capacitive-touch-module-wch32v003"
     },
     {
       "category": "embedded",
@@ -135,34 +151,9 @@
       "description": "Wireless queue token management and customer notification system connecting controller and display units.",
       "technologies": "Embedded C · STM8 · NRF24LNA · LCD · 7-segment · P10",
       "url": "https://github.com/darshpatel001/Wireless_Token_Display_System_STM8_NRF24",
-      "media": []
-    },
-    {
-      "category": "c",
-      "title": "Image Steganography using LSB",
-      "description": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
-      "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
-      "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
       "media": [],
-      "published": true
-    },
-    {
-      "category": "c",
-      "title": "Image Steganography using LSB",
-      "description": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
-      "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
-      "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
-      "media": [],
-      "published": true
-    },
-    {
-      "category": "c",
-      "title": "Image Steganography using LSB",
-      "description": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
-      "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
-      "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
-      "media": [],
-      "published": true
+      "id": "project-wireless-token-system",
+      "slug": "wireless-token-system"
     },
     {
       "category": "embedded",
@@ -172,7 +163,9 @@
       "technologies": "PIC16F877A · EEPROM · RTC · I²C · UART · ADC",
       "url": "https://github.com/darshpatel001/Car_Black_Box_PIC16F877A",
       "media": [],
-      "published": true
+      "published": true,
+      "id": "project-car-black-box",
+      "slug": "car-black-box"
     }
   ],
   "skills": [
@@ -456,14 +449,7 @@
       "Home Automation using Firebase",
       "I²C Smart Switch Module — WCH32V003",
       "Smart Capacitive Touch Module — WCH32V003",
-      "Wireless Token System",
-      "Image Steganography using LSB Encoding & Decoding",
-      "Image Steganography using LSB Encoding & Decoding",
-      "Image Steganography using LSB Encoding & Decoding",
-      "Image Steganography using LSB Encoding & Decoding",
-      "Image Steganography using LSB Encoding & Decoding",
-      "Image Steganography using LSB Encoding & Decoding",
-      "Image Steganography using LSB Encoding & Decoding"
+      "Wireless Token System"
     ],
     "skillTitles": [
       "Embedded Programming & Systems",

@@ -1,4 +1,5 @@
 ---
+project_id: project-inverted-search-engine
 id: "project-inverted-search-engine"
 title: "Inverted Search Engine"
 slug: "inverted-search-engine"
