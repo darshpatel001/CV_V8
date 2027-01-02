@@ -1,28 +1,7 @@
 {
   "version": 1,
-  "generated": "2027-01-01T11:38:27.298Z",
+  "generated": "2027-01-02T05:45:10.078Z",
   "items": [
-    {
-      "id": "project-image-steganography-using-lsb-encoding-decoding",
-      "title": "Image Steganography using LSB Encoding & Decoding",
-      "slug": "image-steganography-using-lsb-encoding-decoding",
-      "type": "project",
-      "category": "c",
-      "excerpt": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
-      "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
-      "projectUrl": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
-      "tags": [
-        "Embedded C",
-        "File I/O",
-        "Pointers",
-        "Bitwise operations"
-      ],
-      "status": "published",
-      "date": "2027-01-05",
-      "cover": "",
-      "path": "content/projects/image-steganography-using-lsb-encoding-decoding.md",
-      "published": true
-    },
     {
       "id": "project-address-book-contact-log",
       "title": "Address Book Contact Log",
@@ -165,6 +144,28 @@
       "technologies": "PIC16F877A · EEPROM · RTC · I²C · UART · ADC",
       "projectUrl": "",
       "path": "content/projects/car-black-box.md",
+      "published": true
+    },
+    {
+      "project_id": "project-image-steganography-using-lsb-encoding-decoding",
+      "id": "project-image-steganography-using-lsb-encoding-decoding",
+      "title": "Image Steganography using LSB",
+      "slug": "image-steganography-using-lsb-encoding-decoding",
+      "type": "project",
+      "category": "c",
+      "excerpt": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
+      "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
+      "projectUrl": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
+      "tags": [
+        "Embedded C",
+        "File I/O",
+        "Pointers",
+        "Bitwise operations"
+      ],
+      "status": "published",
+      "date": "2027-01-05",
+      "cover": "",
+      "path": "content/projects/image-steganography-using-lsb-encoding-decoding.md",
       "published": true
     }
   ]

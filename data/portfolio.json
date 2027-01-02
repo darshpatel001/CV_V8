@@ -57,18 +57,6 @@
   "projects": [
     {
       "category": "c",
-      "eyebrow": "01 / C PROGRAMMING ↗",
-      "title": "Image Steganography using LSB Encoding & Decoding",
-      "description": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
-      "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
-      "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
-      "media": [],
-      "published": true,
-      "id": "project-image-steganography-using-lsb-encoding-decoding",
-      "slug": "image-steganography-using-lsb-encoding-decoding"
-    },
-    {
-      "category": "c",
       "eyebrow": "02 / C PROGRAMMING ↗",
       "title": "Address Book Contact Log",
       "description": "Console-based contact manager with add, search, edit, delete, display, sort and file-based persistence features.",
@@ -166,6 +154,18 @@
       "published": true,
       "id": "project-car-black-box",
       "slug": "car-black-box"
+    },
+    {
+      "category": "c",
+      "eyebrow": "01 / C PROGRAMMING ↗",
+      "title": "Image Steganography using LSB",
+      "description": "Encoded secret text inside BMP image bytes using least significant bit manipulation, then decoded the embedded message.",
+      "technologies": "Embedded C · File I/O · Pointers · Bitwise operations",
+      "url": "https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C",
+      "media": [],
+      "published": true,
+      "id": "project-image-steganography-using-lsb-encoding-decoding",
+      "slug": "image-steganography-using-lsb-encoding-decoding"
     }
   ],
   "skills": [

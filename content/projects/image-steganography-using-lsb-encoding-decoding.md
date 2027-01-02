@@ -1,5 +1,5 @@
 ---
-project_id: project-image-steganography-using-lsb-encoding-decoding
+project_id: "project-image-steganography-using-lsb-encoding-decoding"
 id: "project-image-steganography-using-lsb-encoding-decoding"
 title: "Image Steganography using LSB"
 slug: "image-steganography-using-lsb-encoding-decoding"
@@ -27,5 +27,8 @@ Embedded C · File I/O · Pointers · Bitwise operations
 [View project repository](https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C)
 
 ## Project documentation
+
+
+![Darsh Patel Embedded Engineering Portfolio](media/c4c42d492b5e4e1b.png)
 
 Add the implementation details, encoding and decoding flow, BMP file format notes, test results, and screenshots here. This section is editable in Markdown Studio.
