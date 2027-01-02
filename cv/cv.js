@@ -39,17 +39,16 @@ function render(data,profile,length){
  };
  addContact('Location',p.location,'');addContact('Email',p.email,p.email?'mailto:'+p.email:'');
  addContact('Phone',p.phone,p.phone?'tel:'+p.phone:'');addContact('LinkedIn',p.linkedin?'LinkedIn profile':'',safeUrl(p.linkedin));
- addContact('GitHub',p.github?'GitHub profile':'',safeUrl(p.github));first.side.append(contacts);
+ addContact('GitHub',p.github?'GitHub profile':'',safeUrl(p.github));first.main.append(contacts);
  const edu=data.education||[];
- addSection(first.side,'Education','education',edu,x=>entry(x.qualification,x.institution,x.period,x.result));
  const skills=(data.skills||[]).filter(x=>(cv.skillTitles||[]).includes(x.title));
- addSection(first.side,'Technical Expertise','skills',skills,x=>{
-  const item=el('div','cv-skill');item.append(el('b','',x.title),el('span','',Array.isArray(x.items)?x.items.join(' · '):String(x.items||'')));return item;
- });
  const summary=section('Professional Profile','profile');
  summary.append(el('p','cv-summary',chosen.summary||cv.summary||p.summary||profiles[profile].fallback));first.main.append(summary);
+ addSection(first.main,'Technical Expertise','skills',skills,x=>{
+  const item=el('div','cv-skill');item.append(el('b','',x.title),el('span','',Array.isArray(x.items)?x.items.join(' · '):String(x.items||'')));return item;
+ });
  const ex=data.experience||[];
- addSection(first.main,'Professional Experience','experience',ex,x=>entry(x.role,x.organization,x.period,(x.description||'')+(x.note?' '+x.note:'')));
+ addSection(first.main,'Professional Experience','experience',ex,x=>entry(x.role,x.organization,x.period,(x.summary||x.description||'')+(x.note?' '+x.note:'')));
  const projectSeen=new Set();
  const projects=(data.projects||[]).filter(x=>{
   if(!(cv.projectTitles||[]).includes(x.title)||projectSeen.has(x.title))return false;
@@ -58,7 +57,8 @@ function render(data,profile,length){
  const research=cv.includeResearch!==false?(data.research||[]).filter(x=>x.enabled!==false&&(cv.researchTitles||[]).includes(x.title)):[];
  const certs=cv.includeCertifications!==false?(data.certifications||[]).slice(0,12):[];
  const [page1Projects,page2Projects]=length==='one'?[projects.slice(0,6),[]]:weightedSplit(projects,x=>(String(x.title||'').length+String(x.technologies||'').length+String(x.description||'').length*0.9+100));
- if(page1Projects.length)addSection(first.main,'Selected Engineering Projects','projects',page1Projects,projectEntry);
+ if(page1Projects.length)addSection(first.main,'Engineering Projects','projects',page1Projects,projectEntry);
+ addSection(first.main,'Education','education',edu,x=>entry(x.qualification,x.institution,x.period,x.result));
  const page2=makePage(doc,'cv-page-two');makeHeader(page2,name,role);
  const second=makeLayout(page2);
  addSection(second.side,'Certifications & Training','certifications',certs,certEntry);
@@ -67,13 +67,13 @@ function render(data,profile,length){
   if(url){const row=el('div','cv-contact-line');row.append(el('b','',label));const a=el('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';row.append(a);links.append(row);}
  });
  second.side.append(links);
- if(page2Projects.length)addSection(second.main,'Selected Engineering Projects','projects',page2Projects,projectEntry);
+ if(page2Projects.length)addSection(second.main,'Engineering Projects','projects',page2Projects,projectEntry);
  if(research.length)addSection(second.main,'Technical Research & Engineering Studies','research',research,x=>entry(x.title,x.domain,x.status==='implemented'?'Implemented & Tested':'Research / Study',(x.summary||'')+(x.nextSteps?' '+x.nextSteps:''),'cv-research'));
  const footer=el('footer','cv-footer');footer.append(el('span','',`${name.toUpperCase()} · ENGINEERING CV`),el('span','',role.toUpperCase()));page2.append(footer);
  if(length==='one'){
   page2.classList.add('is-hidden');
   if(page1Projects.length===0&&page2Projects.length){
-   addSection(first.main,'Selected Projects','projects',page2Projects.slice(0,2),projectEntry);
+   addSection(first.main,'Engineering Projects','projects',page2Projects.slice(0,2),projectEntry);
   }
  }
  document.title=`${name} — ${role} CV`;

@@ -32,13 +32,19 @@ function isAllowedOrigin(origin, env) {
   ].join(",").split(",").map(value => value.trim()).filter(Boolean);
   const defaults = [
     "https://darshpatel001.github.io",
-    "https://cv-v8-preview.pages.dev"
+    "https://cv-v8-preview.pages.dev",
+    "http://localhost",
+    "http://127.0.0.1"
   ];
   if ([...new Set([...configured, ...defaults])].includes(origin)) return true;
   // Cloudflare Pages gives each preview deployment a unique subdomain.
   // Accept only HTTPS subdomains belonging to this exact Pages project.
   try {
     const parsed = new URL(origin);
+    if (parsed.protocol === "http:" &&
+        ["localhost", "127.0.0.1"].includes(parsed.hostname)) {
+      return true;
+    }
     return parsed.protocol === "https:" &&
       (parsed.hostname === "cv-v8-preview.pages.dev" ||
        parsed.hostname.endsWith(".cv-v8-preview.pages.dev"));
@@ -244,9 +250,16 @@ async function deleteFile(env, path, message) {
 }
 
 function slugifyProject(value) {
-  return String(value || "").toLowerCase().normalize("NFKD")
+  const key = String(value || "").toLowerCase().normalize("NFKD")
     .replace(/[\\u0300-\\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (["i2c-smart-switch-module-wch32v003", "i-c-smart-switch-module-wch32v003"].includes(key)) {
+    return "i-c-smart-switch-module-wch32v003";
+  }
+  if (["image-steganography-using-lsb", "image-steganography-using-lsb-encoding-decoding"].includes(key)) {
+    return "image-steganography-using-lsb-encoding-decoding";
+  }
+  return key;
 }
 
 function decodeBase64(value) {
@@ -503,8 +516,7 @@ export default {
         index.items = Array.isArray(index.items) ? index.items : [];
         const identity = value => {
           const key = slugifyProject(value);
-          return ["image-steganography-using-lsb", "image-steganography-using-lsb-encoding-decoding"].includes(key)
-            ? "image-steganography-using-lsb-encoding-decoding" : key;
+          return key;
         };
         const targetKeys = new Set([identity(slug), identity(previousSlug), identity(meta.title)].filter(Boolean));
         index.items = index.items.filter(x => !(x.type === type && (
@@ -576,15 +588,23 @@ export default {
 
       if (path === "/api/media/list" && request.method === "GET") {
         const files = await github(env, "media");
-        const images = Array.isArray(files)
+        const media = Array.isArray(files)
           ? files.filter(file =>
             file.type === "file" &&
             /^media\/[a-zA-Z0-9._-]+$/.test(file.path) &&
-            /\.(?:jpe?g|png|webp|gif|svg)$/i.test(file.name)
-          ).map(file => ({ name: file.name, path: file.path, size: file.size }))
+            /\.(?:jpe?g|png|webp|gif|svg|mp4|webm|pdf)$/i.test(file.name)
+          ).map(file => {
+            const ext = "." + file.name.split(".").pop().toLowerCase();
+            const type = [".mp4", ".webm"].includes(ext) ? "video"
+              : ext === ".pdf" ? "document"
+              : ext === ".svg" ? "svg"
+              : ext === ".gif" ? "gif"
+              : "image";
+            return { name: file.name, path: file.path, size: file.size, type };
+          })
             .sort((a, b) => a.name.localeCompare(b.name))
           : [];
-        return response({ items: images }, 200, origin);
+        return response({ items: media }, 200, origin);
       }
 
       // Upload media
@@ -615,6 +635,30 @@ export default {
           return response({
             error: "File content does not match its extension or contains unsafe SVG content."
           }, 400, origin);
+        }
+
+        try {
+          const existingFiles = await github(env, "media");
+          if (Array.isArray(existingFiles)) {
+            for (const file of existingFiles) {
+              if (file.type !== "file") continue;
+              const existing = await github(env, file.path);
+              const existingData = String(existing.content || "").replace(/\n/g, "");
+              if (existingData === String(body.data || "").replace(/\n/g, "")) {
+                const existingExt = "." + (file.name.split(".").pop() || "").toLowerCase();
+                const type = [".mp4", ".webm"].includes(existingExt)
+                  ? "video"
+                  : existingExt === ".pdf"
+                    ? "document"
+                    : existingExt === ".gif"
+                      ? "gif"
+                      : "photo";
+                return response({ ok: true, path: file.path, type, filename, bytes: bytes.length, duplicate: true }, 200, origin);
+              }
+            }
+          }
+        } catch (error) {
+          if (!String(error.message).includes("Not Found")) throw error;
         }
 
         const safe = crypto.randomUUID()

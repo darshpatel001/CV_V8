@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certifications | Darsh Patel</title>
+<link rel="stylesheet" href="assets/css/home-v56.css?v=62.0">
+<link rel="stylesheet" href="assets/css/light-content-pages-v56.css?v=62.0">
+<link rel="stylesheet" href="assets/css/v59-portfolio-repair.css?v=62.0">
+<style>
+.certifications-page{background:#f4f7fc}
+.certifications-shell{max-width:1320px;margin:0 auto;padding:28px 24px 48px}
+.certifications-heading{margin-bottom:18px}.certifications-heading h1{margin:0;font:800 clamp(28px,4vw,42px) "Space Grotesk",Inter,sans-serif;color:#142744}.certifications-heading p{margin:6px 0 0;color:#65758a}
+.certifications-list{list-style:disc;margin:0;padding:0 0 0 20px;display:grid;gap:9px}
+.certifications-list li{padding:10px 12px;border-bottom:1px solid #e1e8f1;color:#26384e;font-size:14px;line-height:1.5}
+.certifications-list button{border:0;background:none;padding:0;color:#1759a7;font:700 14px/1.5 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.certifications-list button:hover{text-decoration:underline}
+.certificate-preview-modal{width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid #d4dfeb;border-radius:14px;box-shadow:0 24px 70px #10243e44}.certificate-preview-modal::backdrop{background:#071524aa}
+.certificate-preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #dfe7f0}.certificate-preview-head strong{font-size:14px}.certificate-preview-head button{width:34px;height:34px;border:1px solid #d8e2ec;border-radius:50%;background:#fff;cursor:pointer;font-size:20px}
+.certificate-preview-body{min-height:240px;max-height:calc(100vh - 150px);overflow:auto;padding:14px;background:#f7f9fc}.certificate-preview-body img{display:block;max-width:100%;max-height:68vh;margin:auto}.certificate-preview-body iframe{width:100%;height:68vh;border:0}.certificate-preview-empty{margin:60px auto;text-align:center;color:#5e6d80}
+@media(max-width:760px){.certifications-shell{padding:20px 14px 36px}.certifications-list li{font-size:13px}}
+</style>
+</head>
+<body class="certifications-page">
+<header class="site-header">
+<a class="brand" href="index.html#home"><span class="brand-mark">DP</span><span class="brand-copy"><strong>Darsh Patel</strong><small>Embedded Systems Engineer</small></span></a>
+<button class="menu-toggle" aria-expanded="false" aria-label="Open navigation">☰</button>
+<nav class="nav" aria-label="Main navigation"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="project.html">Projects</a><a href="blog.html">Blog</a><a href="index.html#experience">Experience</a><a href="index.html#education">Education &amp; Certifications</a><a class="active" href="certifications.html">Certifications</a><a href="index.html#contact">Contact</a><a href="leetcode-rewind/">LeetCode</a></nav>
+</header>
+<main class="certifications-shell">
+<div class="certifications-heading"><h1>Certifications</h1><p>Selected courses, internships and professional training.</p></div>
+<ul class="certifications-list" id="certificationsList"><li>Loading certifications…</li></ul>
+</main>
+<footer class="footer"><div class="footer-brand"><span class="brand-mark">DP</span><span><strong>Darsh Patel</strong><small>Embedded Systems Engineer</small></span></div><nav><a href="index.html#home">Home</a><a href="project.html">Projects</a><a href="blog.html">Blog</a><a href="index.html#contact">Contact</a></nav></footer>
+<script>
+(()=>{'use strict';
+const key=value=>String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ');
+function preview(title,media){
+ let dialog=document.getElementById('certificatePreviewModal');
+ if(!dialog){dialog=document.createElement('dialog');dialog.id='certificatePreviewModal';dialog.className='certificate-preview-modal';dialog.innerHTML='<div class="certificate-preview-head"><strong></strong><button type="button" aria-label="Close certificate preview">×</button></div><div class="certificate-preview-body"></div>';document.body.append(dialog);dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});}
+ dialog.querySelector('.certificate-preview-head strong').textContent=title;const body=dialog.querySelector('.certificate-preview-body');body.replaceChildren();
+ if(!media){body.innerHTML='<p class="certificate-preview-empty">Certificate preview is unavailable. No matching image or PDF has been uploaded.</p>';}
+ else if(media.type==='document'||/\.pdf$/i.test(media.path)){const frame=document.createElement('iframe');frame.src=media.path;frame.title=title;body.append(frame);}
+ else{const img=document.createElement('img');img.src=media.path;img.alt=title;img.onerror=()=>{body.innerHTML='<p class="certificate-preview-empty">Certificate preview could not be loaded.</p>';};body.append(img);}
+ if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+}
+fetch('data/portfolio.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Portfolio data unavailable');return r.json();}).then(data=>{
+ const list=document.getElementById('certificationsList');list.replaceChildren();
+ const media=Array.isArray(data.certificationMedia)?data.certificationMedia.filter(x=>x&&x.enabled!==false&&x.path):[];
+ (data.certifications||[]).forEach(value=>{
+  const title=typeof value==='string'?value:[value.title,value.organization,value.date].filter(Boolean).join(' · ');
+  const li=document.createElement('li');const button=document.createElement('button');button.type='button';button.textContent=title;
+  const titleKey=key(title);const match=media.find(item=>{const candidate=key(item.title||item.filename||'');return candidate&&(titleKey.includes(candidate)||candidate.includes(titleKey));});
+  button.addEventListener('click',()=>preview(title,match));li.append(button);list.append(li);
+ });
+}).catch(error=>{document.getElementById('certificationsList').innerHTML='<li>Certifications could not be loaded.</li>';console.error(error);});
+document.querySelector('.menu-toggle')?.addEventListener('click',()=>{const b=document.querySelector('.menu-toggle'),n=document.querySelector('.nav'),open=n.classList.toggle('is-open');b.setAttribute('aria-expanded',String(open));});
+})();
+</script>
+</body>
+</html>

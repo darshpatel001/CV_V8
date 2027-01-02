@@ -35,4 +35,4 @@ Follow [`DEPLOY_GITHUB_PAGES_CLOUDFLARE.md`](DEPLOY_GITHUB_PAGES_CLOUDFLARE.md).
 
 ## Current release
 
-**V57.0 — Content Architecture & Functional Reliability.** See `V57.0_RELEASE_NOTES.md` for the repair scope, deployment steps and validation boundaries.
+**V62.0 — Portfolio repair and media/CMS reliability.** See `V62.0_RELEASE_NOTES.md` for the scope and validation boundaries.

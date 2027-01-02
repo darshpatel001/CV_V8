@@ -3,13 +3,24 @@
 const $=s=>document.querySelector(s);
 const slug=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const canonical=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+const projectKey=value=>{
+ const key=slug(value);
+ if(["image-steganography-using-lsb","image-steganography-using-lsb-encoding-decoding"].includes(key))return "image-steganography-using-lsb-encoding-decoding";
+ if(["i2c-smart-switch-module-wch32v003","i-c-smart-switch-module-wch32v003"].includes(key))return "i-c-smart-switch-module-wch32v003";
+ return key;
+};
+const projectIdentity=p=>{
+ if(!p)return "";
+ return projectKey(p.slug||p.id?.replace(/^project-/,"")||p.title||"");
+};
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const year=$("#projectYear");if(year)year.textContent=new Date().getFullYear();
 function card(p,i){
  const media=(p.media||[]).find(m=>m&&m.path&&m.enabled!==false);
  const img=p.cover||p.thumbnail||(media&&media.type!=="video"&&media.type!=="document"?media.path:"");
- return `<a class="project-catalogue-card" href="project.html?project=${encodeURIComponent(slug(p.title))}">
+ const identity=projectIdentity(p)||slug(p.title);
+ return `<a class="project-catalogue-card" href="project.html?project=${encodeURIComponent(identity)}">
  <div class="catalogue-image">${media&&media.type==="video"?`<video src="${esc(media.path)}" muted playsinline preload="metadata"></video>`:(img?`<img src="${esc(img)}" alt="${esc(p.title||'Engineering project')}" width="640" height="360" loading="lazy" decoding="async">`:`<div class="project-thumb-empty">PROJECT PREVIEW</div>`)}</div>
  <div class="catalogue-card-body"><span class="catalogue-kicker">${esc(p.eyebrow||String(p.category||"ENGINEERING PROJECT").toUpperCase())}</span>
  <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="catalogue-tags">${String(p.technologies||"").split(/[·,|]/).map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join("")}</div><span class="catalogue-read">View project details ↗</span></div></a>`;
@@ -40,11 +51,15 @@ function resolveMarkdownMedia(html,documentPath){
  return template.innerHTML;
 }
 async function loadProjectMarkdown(project){
- const slugValue=slug(project.title);
+ const slugValue=projectIdentity(project)||slug(project.title);
  const indexResponse=await fetch("content-index.json?v="+Date.now(),{cache:"no-store"});
  if(!indexResponse.ok)throw new Error("Content index unavailable");
  const index=await indexResponse.json();
- const doc=(index.items||[]).find(x=>x.type==="project"&&x.published!==false&&x.status!=="draft"&&(x.slug===slugValue||slug(x.title)===slugValue));
+ const doc=(index.items||[]).find(x=>{
+  if(x.type!=="project"||x.published===false||x.status==="draft")return false;
+  const candidates=[projectKey(x.slug),projectKey(x.id?.replace(/^project-/,"")),projectKey(x.title)].filter(Boolean);
+  return candidates.includes(slugValue)||candidates.includes(projectKey(project.title))||[slugValue,projectKey(project.title)].includes(projectKey(x.title));
+ });
  if(!doc)return "";
  const response=await fetch(doc.path+"?v="+Date.now(),{cache:"no-store"});
  if(!response.ok)throw new Error("Project Markdown unavailable");
@@ -92,6 +107,8 @@ fetch("data/portfolio.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)
   const candidates=[canonical(doc.slug),canonical(doc.title)].filter(Boolean);
   let existing=candidates.map(key=>aliases.get(key)).find(Boolean);
   if(existing){
+   existing.id=existing.id||`project-${projectKey(doc.slug||doc.title)}`;
+   existing.slug=existing.slug||projectKey(doc.slug||doc.title);
    if(doc.cover)existing.cover=doc.cover;
    // Keep the portfolio title as the canonical display title; Markdown remains authoritative for body content.
    if(doc.excerpt)existing.description=doc.excerpt;
@@ -120,7 +137,12 @@ fetch("data/portfolio.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)
  const total=$("#projectTotal");if(total)total.textContent=projects.length;
  const host=$("#projectPageContent");
  const wanted=new URLSearchParams(location.search).get("project");
- if(wanted){const p=projects.find(x=>slug(x.title)===wanted);if(!p)throw new Error("This project could not be found.");renderDetail(p);return;}
+ if(wanted){
+  const wantedKey=projectKey(wanted);
+  const p=projects.find(x=>projectIdentity(x)===wantedKey||projectKey(x.slug||x.title)===wantedKey||slug(x.title)===wanted);
+  if(!p)throw new Error("This project could not be found.");
+  renderDetail(p);return;
+ }
  host.innerHTML=projects.map(card).join("")||'<p class="content-empty">No projects have been published yet.</p>';
 }).catch(err=>{const host=$("#projectPageContent");if(host)host.innerHTML=`<p class="content-error">${esc(err.message)}</p>`;});
 

@@ -3,7 +3,12 @@
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const safeText = value => String(value ?? '');
-  const projectSlug = value => String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const projectSlug = value => {
+    const key=String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    if(['image-steganography-using-lsb','image-steganography-using-lsb-encoding-decoding'].includes(key))return 'image-steganography-using-lsb-encoding-decoding';
+    if(['i2c-smart-switch-module-wch32v003','i-c-smart-switch-module-wch32v003'].includes(key))return 'i-c-smart-switch-module-wch32v003';
+    return key;
+  };
 
   function renderHeroProfileTags(profile={}) {
     const status=document.getElementById('employmentStatus');
@@ -256,20 +261,68 @@
     });
   }
 
+  function certificateKey(value) {
+    return String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ');
+  }
+
+  function openCertificatePreview(title) {
+    let dialog=document.getElementById('certificatePreviewModal');
+    if(!dialog){
+      dialog=document.createElement('dialog');
+      dialog.id='certificatePreviewModal';
+      dialog.className='certificate-preview-modal';
+      dialog.innerHTML='<div class="certificate-preview-head"><strong id="certificatePreviewTitle"></strong><button type="button" id="certificatePreviewClose" aria-label="Close certificate preview">×</button></div><div class="certificate-preview-body" id="certificatePreviewBody"></div>';
+      document.body.append(dialog);
+      dialog.querySelector('#certificatePreviewClose')?.addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+    }
+    const body=dialog.querySelector('#certificatePreviewBody');
+    const heading=dialog.querySelector('#certificatePreviewTitle');
+    heading.textContent=title;
+    body.replaceChildren();
+    const all=window.__certificationMedia||[];
+    const key=certificateKey(title);
+    const media=all.find(item=>{
+      if(!item||item.enabled===false||!item.path)return false;
+      const candidate=certificateKey(item.title||item.filename||'');
+      return candidate && (key.includes(candidate)||candidate.includes(key));
+    });
+    if(!media){
+      const empty=document.createElement('p');
+      empty.className='certificate-preview-empty';
+      empty.textContent='Certificate preview is unavailable. No matching image or PDF has been uploaded.';
+      body.append(empty);
+    }else if(media.type==='document'||/\.pdf$/i.test(media.path)){
+      const frame=document.createElement('iframe');
+      frame.src=media.path;
+      frame.title=title;
+      body.append(frame);
+    }else{
+      const img=document.createElement('img');
+      img.src=media.path;
+      img.alt=title;
+      img.onerror=()=>{body.replaceChildren();const empty=document.createElement('p');empty.className='certificate-preview-empty';empty.textContent='Certificate preview could not be loaded.';body.append(empty);};
+      body.append(img);
+    }
+    if(typeof dialog.showModal==='function')dialog.showModal();
+    else dialog.setAttribute('open','');
+  }
+
   function renderCertificationGallery(items) {
     const host=document.getElementById('certificationGallery');
     if(!host)return;
     host.replaceChildren();
+    const wrap=host.closest('.certificate-media-wrap');
     const visible=(items||[]).filter(item=>item && item.enabled!==false && item.path);
     if(!visible.length){
-      const empty=document.createElement('p');empty.className='certification-empty';
-      empty.textContent='Certificate images will appear here when uploaded through the Admin Panel.';
-      host.append(empty);return;
+      wrap?.remove();
+      return;
     }
     visible.forEach((item,index)=>{
       const card=document.createElement('article');card.className='certification-card';
-      const link=document.createElement('a');link.className='certification-image-link';link.href=item.path;link.target='_blank';link.rel='noopener';
+      const link=document.createElement('button');link.type='button';link.className='certification-image-link';
       link.setAttribute('aria-label',`Open certificate: ${item.title||`Certificate ${index+1}`}`);
+      link.addEventListener('click',()=>openCertificatePreview(item.title||`Certificate ${index+1}`));
       if(item.type==='document'||String(item.path).toLowerCase().endsWith('.pdf')){link.classList.add('certificate-pdf-link');link.textContent='PDF ↗';}
       else{const img=document.createElement('img');img.src=item.path;img.alt=item.title||'Certificate image';img.loading='lazy';link.append(img);}
       const details=document.createElement('div');details.className='certification-details';
@@ -401,7 +454,13 @@
     list.replaceChildren();
     (items||[]).forEach(value=>{
       const li=document.createElement('li');
-      li.textContent=typeof value==='string'?value:[value.title,value.organization,value.date].filter(Boolean).join(' · ');
+      const title=typeof value==='string'?value:[value.title,value.organization,value.date].filter(Boolean).join(' · ');
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='certification-title-button';
+      button.textContent=title;
+      button.addEventListener('click',()=>openCertificatePreview(title));
+      li.append(button);
       list.append(li);
     });
   }
@@ -436,8 +495,9 @@
       const count=(project.media||[]).length;
       mediaCount.textContent=count?`▣ ${count} project media item${count===1?'':'s'} · View details`:'View project details ↗';
       card.append(top, title, description, tags, mediaCount);
-      card.addEventListener('click',()=>{window.location.href=`project.html?project=${encodeURIComponent(projectSlug(project.title))}`;});
-      card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href=`project.html?project=${encodeURIComponent(projectSlug(project.title))}`;}});
+      const projectIdentity=project.slug||project.id?.replace(/^project-/,'')||project.title||'';
+      card.addEventListener('click',()=>{window.location.href=`project.html?project=${encodeURIComponent(projectSlug(projectIdentity))}`;});
+      card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href=`project.html?project=${encodeURIComponent(projectSlug(projectIdentity))}`;}});
       fragment.append(card);
     });
     grid.replaceChildren(fragment);
@@ -625,7 +685,7 @@
     return response.json();
   }
 
-  function applyPortfolioData(data) {
+  async function applyPortfolioData(data) {
     const selectedTheme = data.appearance?.siteTheme || 'pcb';
     document.documentElement.dataset.theme = selectedTheme;
 
@@ -636,7 +696,27 @@
     renderAppearance(data.appearance || {});
     renderMedia(data.media || []);
     renderHeroMedia(data.media || []);
-    const allProjects=Array.isArray(data.projects)?data.projects.filter(project=>project&&project.published!==false):[];
+    const portfolioProjects=Array.isArray(data.projects)?data.projects.filter(project=>project&&project.published!==false):[];
+    const allProjects=[...portfolioProjects];
+    try{
+      const indexResponse=await fetch(`content-index.json?v=${Date.now()}`,{cache:'no-store'});
+      if(indexResponse.ok){
+        const index=await indexResponse.json();
+        const docs=(index.items||[]).filter(doc=>doc.type==='project'&&doc.published!==false&&doc.status!== 'draft');
+        docs.forEach(doc=>{
+          const identity=projectSlug(doc.slug||doc.title);
+          const existing=allProjects.find(project=>projectSlug(project.slug||project.id?.replace(/^project-/,'')||project.title)===identity);
+          if(existing){
+            if(doc.cover)existing.cover=doc.cover;
+            if(doc.excerpt)existing.description=doc.excerpt;
+            if(doc.technologies)existing.technologies=doc.technologies;
+            if(doc.projectUrl||doc.url)existing.url=doc.projectUrl||doc.url;
+          }else{
+            allProjects.push({id:`project-${identity}`,slug:identity,title:doc.title||doc.slug,description:doc.excerpt||'',technologies:doc.technologies||'',category:doc.category||'embedded',url:doc.projectUrl||doc.url||'',cover:doc.cover||'',media:[],published:true,markdownOnly:true});
+          }
+        });
+      }
+    }catch(error){console.warn('Could not merge published Markdown projects.',error);}
     document.querySelectorAll('[data-project-count]').forEach(el=>{el.textContent=String(allProjects.length);});
     const featuredProjects=[...allProjects].sort((a,b)=>{
       const af=Number.isFinite(Number(a.featuredOrder))?Number(a.featuredOrder):9999;
@@ -653,6 +733,7 @@
     // V58: Technology Stack duplicated the Technical Skills data. Keep one authoritative section.
     renderExperience(data.experience || []);
     renderEducation(data.education || []);
+    window.__certificationMedia=Array.isArray(data.certificationMedia)?data.certificationMedia:[];
     renderPublicCertifications(data.certifications || []);
     renderCertificationGallery(data.certificationMedia || []);
     document.documentElement.classList.add('portfolio-data-ready');

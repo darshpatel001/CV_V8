@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const fileInput=$('fileInput');
 let data=null;
 let projectMediaDraft=[];
+let saveInFlight=false;
 const editors={fact:-1,skill:-1,project:-1,research:-1,experience:-1,education:-1,certification:-1,link:-1,quote:-1,blog:-1};
 const status=text=>$('saveStatus').textContent=text;
 const projectKey=value=>{
@@ -32,6 +33,8 @@ const ensureShape=next=>{
   return next;
 };
 const saveData=async()=>{
+  if(saveInFlight){status('Save already in progress…');return false;}
+  saveInFlight=true;
   data.projects=ensureShape(data).projects;
   const validProjectTitles=new Set(data.projects.map(project=>project.title));
   data.cv ||= {};
@@ -47,6 +50,8 @@ const saveData=async()=>{
     return true;
   }catch(error){
     console.error(error);status('Save failed · check Worker connection and login session.');return false;
+  }finally{
+    saveInFlight=false;
   }
 };
 const download=()=>{
@@ -350,7 +355,13 @@ function openEducation(i){editors.education=i;const x=i<0?{}:data.education[i];$
 function saveEducation(){const i=editors.education,x={period:$('edPeriod').value.trim(),qualification:$('edQualification').value.trim(),institution:$('edInstitution').value.trim(),result:$('edResult').value.trim()};if(!x.qualification)return alert('Enter a qualification.');if(i<0)data.education.push(x);else data.education[i]=x;closeEditor('educationEditor');renderEducation();saveData();}
 function renderCertifications(){renderList('certificationList',data.certifications,(x,i)=>row(x,'Certification / course',()=>openCertification(i),()=>{if(confirm('Delete this certification?')){data.certifications.splice(i,1);renderCertifications();saveData();}}));}
 function openCertification(i){editors.certification=i;$('certificationEditorTitle').textContent=i<0?'Add certification':'Edit certification';$('certText').value=i<0?'':data.certifications[i];$('certificationEditor').hidden=false;}
-function saveCertification(){const x=$('certText').value.trim(),i=editors.certification;if(!x)return alert('Enter certification details.');if(i<0)data.certifications.push(x);else data.certifications[i]=x;closeEditor('certificationEditor');renderCertifications();saveData();}
+function saveCertification(){const x=$('certText').value.trim(),i=editors.certification;if(!x)return alert('Enter certification details.');
+  const normalized=x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const duplicate=data.certifications.some((item,index)=>index!==i&&String(typeof item==='string'?item:[item.title,item.organization,item.date].filter(Boolean).join(' · ')).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()===normalized);
+  if(duplicate)return alert('This certification already exists.');
+  if(i<0)data.certifications.push(x);else data.certifications[i]=x;
+  closeEditor('certificationEditor');renderCertifications();saveData();
+}
 function renderCertificateMedia(){
   renderList('certificateMediaList',data.certificationMedia||[],(item,i)=>row(item.title||item.filename||`Certificate ${i+1}`,`${item.issuer||'Issuer not set'} · ${item.date||'Date not set'} · ${item.enabled===false?'Hidden':'Visible'}`,()=>{
     const title=prompt('Certificate title:',item.title||'');if(title===null)return;
@@ -380,10 +391,11 @@ async function uploadCertificateImages(){
       if(!['.jpg','.jpeg','.png','.webp','.pdf'].includes(ext))throw new Error('Use JPG, PNG, WEBP or PDF certificate files.');
       const result=await uploadMediaFile(file);
       data.certificationMedia.push({title:title||file.name.replace(/\\.[^.]+$/,''),issuer,date,path:result.path,type:ext==='.pdf'?'document':'image',filename:result.filename,enabled:true});
-      await saveData();success++;
+      success++;
     }catch(e){console.error(e);statusNode.textContent=`Upload failed: ${e.message}`;}
   }
   $('certificateFiles').value='';renderCertificateMedia();
+  if(success)await saveData();
   statusNode.textContent=`Uploaded ${success} of ${files.length} certificate image(s).`;
 }
 function renderLinks(){
@@ -601,9 +613,9 @@ async function uploadSelectedMedia(){
       const result=await uploadMediaFile(files[i]);
       data.media.push({title:title||files[i].name.replace(/\.[^.]+$/,''),description,path:result.path,type:result.type,filename:result.filename,enabled:true});
       success++;
-      await saveData();
     }catch(e){console.error(e);statusNode.textContent=e.message;}
   }
+  if(success)await saveData();
   renderMediaList();$('mediaFiles').value='';
   statusNode.textContent=`Uploaded ${success} of ${files.length} file(s).`;
   if(success)status(`Media library updated · ${data.media.length} item(s)`);
