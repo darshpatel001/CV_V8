@@ -386,6 +386,10 @@
     {
       "text": "Design the failure path as carefully as the happy path.",
       "category": "ROBUSTNESS"
+    },
+    {
+      "text": "Wings need sky to prove their ability.",
+      "category": "Ambition & Growth"
     }
   ],
   "media": [],
