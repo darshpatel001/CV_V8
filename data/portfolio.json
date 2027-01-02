@@ -297,6 +297,12 @@
       "qualification": "CHNA — Computer Hardware & Networking Administration",
       "institution": "IANT",
       "result": "Grade : A+"
+    },
+    {
+      "period": "2028-2030",
+      "qualification": "Mtech in Embedded Systems",
+      "institution": "Bits Pilani",
+      "result": "CGPA 8.5"
     }
   ],
   "certifications": [
@@ -439,7 +445,6 @@
       }
     },
     "projectTitles": [
-      "Image Steganography using LSB Encoding & Decoding",
       "Address Book Contact Log",
       "Arbitrary Precision Calculator",
       "Inverted Search Engine",
