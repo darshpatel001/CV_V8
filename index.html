@@ -17,6 +17,28 @@
 <link rel="stylesheet" href="assets/css/v59-portfolio-repair.css?v=59.1">
 <link rel="stylesheet" href="assets/css/performance-v60.css?v=60.0">
 <link rel="stylesheet" href="assets/css/v60-3-project-sync.css?v=60.3">
+<style id="v61-experience-certification-quotes">
+/* V61: consistent experience cards and independent certification / quote sections */
+#experience .timeline{display:grid;grid-template-columns:1fr;gap:16px}
+#experience .career-entry{display:block;background:var(--card-bg,#fff);border:1px solid var(--line,#dce5ef);border-radius:16px;padding:22px 24px;box-shadow:0 8px 24px rgba(18,48,83,.06);margin:0;min-width:0}
+#experience .career-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#experience .career-org{margin:0 0 5px;font-size:19px;line-height:1.35}
+#experience .career-role{margin:0;color:var(--accent,#1765c3);font-weight:700}
+#experience .career-date{display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;background:#eaf2fc;color:#164f91;font-size:12px;font-weight:700;white-space:normal}
+#experience .career-badges{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+#experience .career-badge{display:inline-flex;padding:6px 10px;border:1px solid #dce7f4;border-radius:999px;background:#f5f8fc;color:#43566e;font-size:12px}
+#experience .career-summary-quote{margin:12px 0;color:#43536a;line-height:1.65}
+#experience .career-achievements-title{margin:17px 0 8px;font-size:13px}
+#experience .career-achievements{margin:0;padding-left:20px;display:grid;gap:8px}
+#experience .career-achievements li{line-height:1.6;color:#40516b}
+#certifications .certification-list{margin:0;padding:18px 22px 18px 42px;background:var(--card-bg,#fff);border:1px solid var(--line,#dce5ef);border-radius:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+#certifications .certification-list li{line-height:1.55;color:var(--text,#26384e)}
+.engineering-quote-card{max-width:900px;margin:0 auto;padding:clamp(24px,4vw,42px);border-radius:20px;background:linear-gradient(135deg,#102b45,#164f80);color:#fff;box-shadow:0 14px 38px rgba(10,42,73,.16)}
+.engineering-quote-card .quote-category{display:inline-block;font-size:11px;letter-spacing:.12em;font-weight:800;color:#8fd5ff}
+.engineering-quote-card blockquote{margin:18px 0 22px;font-size:clamp(20px,3vw,30px);line-height:1.45;font-weight:650}
+.engineering-quote-card .quote-next{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 15px;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:700px){#experience .career-entry{padding:17px}#experience .career-card-header{display:block}#experience .career-date{margin-top:12px}#certifications .certification-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -33,6 +55,8 @@
     <a href="blog.html">▤ <span>Blog</span></a>
     <a href="#experience">▧ <span>Experience</span></a>
     <a href="#education">◆ <span>Education</span></a>
+    <a href="#certifications">✦ <span>Certifications</span></a>
+    <a href="#engineering-quotes">✎ <span>Engineering Notes</span></a>
     <a href="#contact">✉ <span>Contact</span></a>
     <a href="leetcode-rewind/">LeetCode</a>
   </nav>
@@ -102,13 +126,13 @@
 <section class="section skills-section" id="skills"><div class="section-title-row"><div><h2>Technical Skills</h2><p>Embedded development, firmware architecture and hardware integration.</p></div></div><div class="skill-grid"></div></section>
 
 <section class="section experience-section" id="experience"><div class="section-title-row"><div><h2>Experience</h2><p>Professional experience and engineering development.</p></div></div><div class="timeline"></div></section>
-<section class="section education-section" id="education"><div class="section-title-row"><div><h2>Education &amp; Certifications</h2><p>Academic qualifications and industry-oriented learning.</p></div></div><div class="education-grid"><div class="education-list"></div><div class="cert-list"><h3>Certifications &amp; training</h3><ul></ul></div></div><div class="certificate-media-wrap"><h3>Certificate gallery</h3><div class="certification-gallery" id="certificationGallery"></div></div></section>
+<section class="section education-section" id="education"><div class="section-title-row"><div><h2>Education</h2><p>Academic qualifications and engineering foundations.</p></div></div><div class="education-list"></div></section><section class="section certifications-section" id="certifications"><div class="section-title-row"><div><h2>Certifications &amp; Training</h2><p>Professional courses, technical training and industry-oriented learning.</p></div></div><ul class="certification-list"></ul><div class="certificate-media-wrap"><h3>Certificate gallery</h3><div class="certification-gallery" id="certificationGallery"></div></div></section><section class="section engineering-quotes-section" id="engineering-quotes"><div class="section-title-row"><div><h2>Engineering Notes</h2><p>Ideas and principles that guide practical engineering.</p></div></div><article class="engineering-quote-card" id="engineeringQuote"><span class="quote-category" id="quoteCategory">ENGINEERING NOTE</span><blockquote id="quoteText"></blockquote><button type="button" class="quote-next" id="quoteNext">Another thought ↗</button></article></section>
 <section class="section contact-section" id="contact"><div class="section-title-row"><div><h2>Let’s Connect</h2><p>For embedded firmware, IoT, DSP and electronics opportunities.</p></div></div><div class="contact-layout"><form class="contact-form" id="contactForm"><label>Your name<input name="name" required autocomplete="name"></label><label>Email address<input type="email" name="email" required autocomplete="email"></label><label>Subject<input name="subject" required></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="button button-primary" type="submit">Prepare email →</button><p class="form-note">Opens your configured email application so you can review and send the message.</p></form><aside class="contact-card"><span class="card-kicker">GET IN TOUCH</span><h3 data-bind="profile.name">Darsh Patel</h3><p data-bind="profile.role">Embedded Systems Engineer</p><a data-href-bind="profile.email" href="mailto:darshpatel15092000@gmail.com">darshpatel15092000@gmail.com</a><a data-href-bind="profile.linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a><a data-href-bind="profile.github" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a><span data-bind="profile.location">Gujarat, India</span></aside></div></section>
 </main>
 
 <footer class="footer footer-compact"><div class="footer-brand"><span class="brand-mark">DP</span><span><strong>Darsh Patel</strong><small>Embedded Systems Engineer</small></span></div><nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="blog.html">Blog</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a><a href="leetcode-rewind/">LeetCode</a></nav><div class="footer-social"><a data-href-bind="profile.github" href="https://github.com/" aria-label="GitHub">GH</a><a data-href-bind="profile.linkedin" href="https://www.linkedin.com/" aria-label="LinkedIn">in</a><a data-href-bind="profile.email" href="mailto:darshpatel15092000@gmail.com" aria-label="Email">✉</a></div><small>© <span id="year"></span> Darsh Patel · Built with care for engineering.</small></footer>
 <a aria-label="Back to top" class="back-to-top" href="#home">↑</a>
-<script src="assets/js/main.js?v=60.5" defer></script>
+<script src="assets/js/main.js?v=61.0" defer></script>
 <script src="assets/js/home-v56.js?v=58.0" defer></script>
 </body>
 </html>
