@@ -574,6 +574,19 @@ export default {
         return response({ ok: true, deleted: `${folders[type]}/${slug}.md`, commit: commitSha }, 200, origin);
       }
 
+      if (path === "/api/media/list" && request.method === "GET") {
+        const files = await github(env, "media");
+        const images = Array.isArray(files)
+          ? files.filter(file =>
+            file.type === "file" &&
+            /^media\/[a-zA-Z0-9._-]+$/.test(file.path) &&
+            /\.(?:jpe?g|png|webp|gif|svg)$/i.test(file.name)
+          ).map(file => ({ name: file.name, path: file.path, size: file.size }))
+            .sort((a, b) => a.name.localeCompare(b.name))
+          : [];
+        return response({ items: images }, 200, origin);
+      }
+
       // Upload media
       if (path === "/api/media" && request.method === "POST") {
         const body = await request.json();
