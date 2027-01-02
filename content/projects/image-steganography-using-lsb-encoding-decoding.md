@@ -26,9 +26,6 @@ Embedded C · File I/O · Pointers · Bitwise operations
 
 [View project repository](https://github.com/darshpatel001/Image_Steganography_Using_LSB_Encoding_Decoding_C)
 
-## Project documentation
-
-
-![Darsh Patel Embedded Engineering Portfolio](media/c4c42d492b5e4e1b.png)
+## Project documentation![d43dedecd2fc4e93](media/d43dedecd2fc4e93.png)
 
 Add the implementation details, encoding and decoding flow, BMP file format notes, test results, and screenshots here. This section is editable in Markdown Studio.
